@@ -378,3 +378,7 @@ select.sel { height: 33px; border: 1px solid var(--line); border-radius: 5px; ba
 .nbtn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border: 0; border-radius: var(--r); background: var(--grad); color: #fff; font-weight: 600; cursor: pointer; }
 .nbtn:hover { filter: brightness(1.07); }
 @media (max-width: 640px) { .news-it { grid-template-columns: 1fr; gap: 0; } .news-img { aspect-ratio: 16 / 9; min-height: 0; } .news-b { padding: 10px 12px 12px; } .news-a span { display: none; } }
+
+/* ---------------- реклама: баннер с зарезервированной высотой (страница не прыгает) ---------------- */
+.ad-slot { margin: 22px 0; min-height: 110px; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); padding: 8px; overflow: hidden; }
+.ad-lbl { display: block; font-size: 10.5px; color: var(--mut); text-transform: uppercase; letter-spacing: .5px; margin: 0 0 4px 2px; }

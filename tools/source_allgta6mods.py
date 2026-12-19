@@ -172,9 +172,11 @@ def main():
                 d["images"] = ["img/mods/%s/1.webp" % d["id"]]
             except Exception:
                 pass
-        for k in ("gh", "ghChecked"):
+        for k in ("gh", "ghChecked", "readmeChecked"):
             if old_ag.get(d["id"], {}).get(k):
                 d[k] = old_ag[d["id"]][k]
+        if old_ag.get(d["id"], {}).get("readmeChecked") and old_ag[d["id"]].get("images"):
+            d["images"] = old_ag[d["id"]]["images"]  # скриншоты из README (tools/readme_images.py) не затираем
         d["agChecked"] = now.isoformat()
         new.append(d)
         time.sleep(0.3)

@@ -33,7 +33,7 @@
       thumbs: im.map(f => `/img/mods/${c.id}/t${f.replace(/\.\w+$/, "")}.webp`),
       adult: !!c.adult,
       exclusive: !!(c.exclusive || String(c.id).startsWith("vx-")),
-      desc: "", descLang: LANG, files: [], detail: false, short: c.short || "",
+      desc: "", descLang: LANG, files: [], detail: false, short: (LANG === "ru" && c.shortRu) || c.short || "",
       category: o.category || c.category,
       type: o.type || (c.category === "saves" ? "save" : c.category === "tools" ? "tool" : "file"),
       required: !!o.required, featured: !!o.featured, subtitle: (LANG === "ru" && o.subtitle) ? o.subtitle : "",
@@ -214,8 +214,30 @@
         <div class="featured">${featTile(big, "big")}<div class="side">${small.map(m => featTile(m, "small")).join("")}</div></div></section>` : ""}
       ${excl.length ? `<section class="sec"><div class="sec-h"><h2>${esc(T("home.exclusive"))}</h2><a class="all" href="${link(["exclusive"])}">${esc(T("home.all"))}</a></div>${grid(excl)}</section>` : ""}
       <section class="sec"><div class="sec-h"><h2>${esc(T("home.latest"))}</h2><a class="all" href="${link(["all"], { sort: "new" })}">${esc(T("home.all"))}</a></div>${grid(latest)}</section>
+      ${ad("home")}
       ${req.length ? `<section class="sec"><div class="sec-h"><h2>${esc(T("home.start"))}</h2><a class="all" href="${link(["guide"])}">${esc(T("home.guide_link"))}</a></div>${grid(req)}</section>` : ""}
       <section class="sec"><div class="sec-h"><h2>${esc(T("home.top"))}</h2><a class="all" href="${link(["all"], { sort: "top" })}">${esc(T("home.all"))}</a></div>${grid(top)}</section>`;
+  }
+
+  // ---------------- реклама (баннеры) ----------------
+  const ADS = window.ADS || {};
+  function ad(place) {
+    const slot = ADS.client && ADS.slots && ADS.slots[place];
+    if (!slot) return "";
+    return `<aside class="ad-slot" aria-label="${LANG === "ru" ? "Реклама" : "Advertisement"}"><span class="ad-lbl">${LANG === "ru" ? "Реклама" : "Advertisement"}</span>
+      <ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ADS.client)}" data-ad-slot="${esc(slot)}" data-ad-format="horizontal" data-full-width-responsive="true"></ins></aside>`;
+  }
+  function fillAds() {
+    const slots = $$(".ad-slot ins.adsbygoogle:not([data-adsbygoogle-status])");
+    if (!slots.length) return;
+    if (!window.__adsLoaded) {
+      window.__adsLoaded = 1;
+      const s = document.createElement("script");
+      s.async = true; s.crossOrigin = "anonymous";
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ADS.client);
+      document.head.appendChild(s);
+    }
+    slots.forEach(() => { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} });
   }
 
   function listing(title, list, base, q, crumbs) {
@@ -237,7 +259,7 @@
       <div class="toolbar"><h1>${esc(title)}<small>${esc(files(items.length))}</small></h1>
         <div class="seg">${sortBtn("new", T("list.sort_new"))}${sortBtn("top", T("list.sort_top"))}${sortBtn("rating", T("list.sort_rating"))}${sortBtn("az", T("list.sort_az"))}</div>
         ${window.SHOW_ALL_MODS ? `<label class="chk" style="margin:0"><input type="checkbox" data-have ${q.have === "1" ? "checked" : ""}> ${esc(T("list.only_direct"))}</label>` : ""}</div>
-      ${grid(shown)}${pager}`;
+      ${grid(shown)}${pager}${ad("list")}`;
   }
 
   function dlSub(m, size) {
@@ -317,6 +339,7 @@
               <div class="note">${T("mod.inst_full", { href: link(["guide"]) })}</div>
             </div>
           </div>
+          ${m.adult ? "" : ad("mod")}
           ${similar.length ? `<section class="sec"><div class="sec-h"><h2>${esc(T("mod.similar"))}</h2><a class="all" href="${link(["c", m.category])}">${esc(T("mod.all_in", { cat: catName(m.category) }))}</a></div>${grid(similar)}</section>` : ""}
         </section>
       </div>`;
@@ -414,6 +437,7 @@
     else html = home();
     if (r !== "search") $("#q").value = "";
     app.innerHTML = html;
+    fillAds();
     if (r === "profile") window.VMProfile.mount();
     if (r === "upload" || r === "admin") window.VMUpload.mount(r);
     if (r === "mod" && byId[a]) document.title = T("meta.mod_title", { title: byId[a].title });

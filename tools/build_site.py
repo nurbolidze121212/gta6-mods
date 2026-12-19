@@ -189,10 +189,36 @@ def visible(mods):
 LIGHT_KEYS = ("id", "name", "ru", "category", "author", "date", "downloads", "likes", "votes", "rating", "comments", "site", "url", "size")
 
 
+def apply_translations(mods):
+    """Русский текст для модов без русской версии на источнике (data/translations-ru.json: ru, short, summary).
+    Имя мода не переводится, только пояснение; под сводкой — оригинальное описание автора."""
+    p = os.path.join(ROOT, "data", "translations-ru.json")
+    if not os.path.exists(p):
+        return
+    tr = json.load(open(p, encoding="utf-8"))
+    n = 0
+    for m in mods:
+        t = tr.get(m["id"])
+        if not t:
+            continue
+        if not m.get("ru"):
+            m["ru"] = t.get("ru") or ""
+        if t.get("short"):
+            m["shortRu"] = t["short"]
+        if not m.get("descriptionRu") and t.get("summary"):
+            orig = m.get("description") or ""
+            m["descriptionRu"] = "<p><b>%s</b></p>" % htmllib.escape(t["summary"]) + (
+                '<p class="lang-note">Описание автора (на английском):</p>' + orig if orig else "")
+        n += 1
+    print("Перевод на русский: %d модов" % n)
+
+
 def light_entry(m):
     l = {k: m.get(k) for k in LIGHT_KEYS if m.get(k) not in (None, "", [], 0)}
     l["im"] = [os.path.basename(x) for x in m.get("images", [])]
     l["short"] = (m.get("short") or "")[:160]
+    if m.get("shortRu"):
+        l["shortRu"] = m["shortRu"][:200]
     if m.get("adult"):
         l["adult"] = 1
     if m.get("exclusive") or str(m.get("id", "")).startswith("vx-"):
@@ -520,6 +546,7 @@ def build_dist(mods):
 if __name__ == "__main__":
     mods = load_full()
     optimize_images(mods)
+    apply_translations(mods)
     mods, hidden = visible(mods)
     write_hidden(hidden)
     split_catalog(mods)

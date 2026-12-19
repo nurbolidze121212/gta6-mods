@@ -64,6 +64,7 @@ jobs:
           python tools/discover_github.py   # новые моды GTA 6 прямо с GitHub (раз в сутки)
           python tools/find_on_github.py
           python tools/github_releases.py
+          python tools/readme_images.py     # скриншоты из README вместо карточки репозитория
           python tools/sync_uploads.py   # моды, загруженные посетителями и одобренные модератором
           python tools/sync_exclusive.py # эксклюзивные машины VICE MODS из exclusive/
           python tools/mirror_scripts.py --sources   # .luau и архивы исходников GitHub — качаются прямо с сайта
