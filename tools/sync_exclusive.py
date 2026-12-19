@@ -21,6 +21,7 @@ import re
 import shutil
 import sys
 import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -80,8 +81,21 @@ def main():
                     shutil.copy2(src, dst)
                 images.append("img/mods/%s/%d%s" % (mid, i, ext))
 
-        # файл мода
+        # файл мода. Архивов эксклюзивов нет в публичном репозитории (их можно скачать только с сайта),
+        # поэтому автосборка на GitHub забирает архив с уже опубликованного сайта (info.json -> "file").
         mod_files = sorted(f for f in os.listdir(d) if f.lower().endswith(MOD_EXT))
+        if not mod_files and info.get("file"):
+            site = os.environ.get("SITE_URL", "https://gta6-mods.pages.dev").rstrip("/")
+            url = "%s/files/%s/%s" % (site, mid, urllib.parse.quote(info["file"]))
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "vice-mods-build"})
+                with urllib.request.urlopen(req, timeout=120) as r, open(os.path.join(d, info["file"]) + ".tmp", "wb") as f:
+                    shutil.copyfileobj(r, f)
+                os.replace(os.path.join(d, info["file"]) + ".tmp", os.path.join(d, info["file"]))
+                mod_files = [info["file"]]
+                print("  ↓ %s: архив взят с опубликованного сайта" % mid)
+            except Exception as e:
+                print("  ! %s: архива нет ни в папке, ни на сайте (%s)" % (mid, e))
         fsize = 0
         if mod_files:
             fname = mod_files[0]
