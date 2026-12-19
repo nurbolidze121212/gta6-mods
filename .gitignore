@@ -19,3 +19,4 @@ exclusive/*/*.ytd
 node_modules/
 .claude/
 ПРОМПТ-*.md
+.serena/
