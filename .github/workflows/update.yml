@@ -1,0 +1,92 @@
+# Автообновление VICE MODS: каждые 3 часа собирает каталог и выкладывает сайт на Cloudflare Pages.
+# Нужны секреты репозитория: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID. Переменная (Variables): R2_PUBLIC_URL (необязательно).
+name: Обновить и опубликовать
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"      # каждые 3 часа
+  workflow_dispatch:             # кнопка «Run workflow» — полный обход
+  repository_dispatch:           # модератор одобрил загруженный мод — публикуем сразу (lib/uploads.js)
+    types: [upload-approved]
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+
+concurrency:
+  group: vice-mods-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Зависимости
+        run: pip install -r requirements.txt
+
+      # files/ не хранится в git: зеркала скриптов и исходников переносятся между запусками через кэш,
+      # чтобы не качать их с GitHub заново каждые 3 часа
+      - name: Кэш файлов модов
+        uses: actions/cache@v4
+        with:
+          path: files
+          key: mod-files-${{ github.run_id }}
+          restore-keys: mod-files-
+
+      - name: Каталог модов
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}               # например https://gta6-mods.pages.dev
+          EXPORT_TOKEN: ${{ secrets.EXPORT_TOKEN }}    # тот же секрет, что в Cloudflare Pages
+        run: |
+          # полный обход libertycity/vgtimes: по кнопке и раз в неделю (первый запуск понедельника), иначе только свежие страницы.
+          # allgta6mods и GitHub-релизы сами открывают только новые моды, известные — не чаще раза в сутки.
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            python tools/sync_uploads.py && python tools/sync_r2_index.py && python tools/news.py && python tools/build_site.py
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" -lt 3 ]; }; then
+            python tools/update_catalog.py
+          else
+            python tools/update_catalog.py --quick
+          fi
+          python tools/source_allgta6mods.py
+          python tools/discover_github.py   # новые моды GTA 6 прямо с GitHub (раз в сутки)
+          python tools/find_on_github.py
+          python tools/github_releases.py
+          python tools/sync_uploads.py   # моды, загруженные посетителями и одобренные модератором
+          python tools/sync_exclusive.py # эксклюзивные машины VICE MODS из exclusive/
+          python tools/mirror_scripts.py --sources   # .luau и архивы исходников GitHub — качаются прямо с сайта
+          python tools/sync_r2_index.py
+          python tools/news.py              # лента «Новости»: новые моды, обновления, хиты
+          python tools/build_site.py
+
+      - name: Сохранить каталог и фото в репозиторий
+        run: |
+          git config user.name "vice-mods-bot"
+          git config user.email "vice-mods-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Автообновление каталога $(date -u +'%Y-%m-%d %H:%M')"
+          git push || (git pull --rebase && git push)
+
+      - name: Проект на Cloudflare Pages (создаётся один раз)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages project create gta6-mods --production-branch main || true
+
+      - name: Публикация на Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages deploy dist --project-name gta6-mods --branch main --commit-dirty=true

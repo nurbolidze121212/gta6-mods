@@ -1,0 +1,21 @@
+dist/
+files/
+*.tmp
+__pycache__/
+publish.json
+data/r2-index.json
+data/exclusive-files.json
+exclusive/*/*.zip
+exclusive/*/*.7z
+exclusive/*/*.rar
+exclusive/*/*.asi
+exclusive/*/*.exe
+exclusive/*/*.rpf
+exclusive/*/*.yft
+exclusive/*/*.ytd
+
+# локальные служебные папки и личные заметки — не для публичного репозитория
+.wrangler/
+node_modules/
+.claude/
+ПРОМПТ-*.md

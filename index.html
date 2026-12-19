@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VICE MODS — GTA VI Mods</title>
+<meta name="description" content="GTA VI mods catalog: trainers, loaders, cars, characters, scripts. Instant direct downloads and install guides.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2e88'/%3E%3Cstop offset='1' stop-color='%23ff9f1c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Impact,Arial Black' font-size='36' text-anchor='middle' fill='white'%3EVI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/style.css?v=0f450b80">
+<script>
+(function(){
+  try { if (localStorage.getItem("vm_theme") === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
+  // Автоперенаправление на /ru/ при первом заходе русскоязычных посетителей (без ботов и без сервера).
+  try {
+    var bot = /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|lighthouse/i.test(navigator.userAgent || "");
+    var isRuPath = /^\/ru(?:\/|$)/.test(location.pathname);
+    var saved = localStorage.getItem("vm_lang");
+    if (!saved && !isRuPath && !bot) {
+      var l = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      if (/^(ru|uk|be|kk|ky|uz|tg|az|hy)(-|$)/.test(l)) {
+        location.replace("/ru" + (location.pathname === "/" ? "/" : location.pathname) + location.search + location.hash);
+        return;
+      }
+    }
+    // Старые хэш-ссылки #/mod/<id> -> /mod/<id>/
+    if (location.hash && location.hash.indexOf("#/") === 0) {
+      var raw = location.hash.slice(2);
+      var sp = raw.split("?");
+      var parts = sp[0].split("/").filter(Boolean);
+      var prefix = isRuPath ? "/ru" : "";
+      var target = prefix + (parts.length ? "/" + parts.join("/") + "/" : "/") + (sp[1] ? "?" + sp[1] : "");
+      history.replaceState(null, "", target);
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-row">
+    <a href="/" class="logo" id="lnkHome" aria-label="VICE MODS — home"><span class="logo-mark">VI</span><span class="logo-name">VICE<b>MODS</b></span></a>
+    <form class="search" id="searchForm" role="search">
+      <input id="q" type="search" placeholder="Search mods…" autocomplete="off" aria-label="Search mods">
+      <button type="submit" aria-label="Search" id="searchBtn"></button>
+    </form>
+    <nav class="bar-links">
+      <a href="/news/" id="lnkNews"></a>
+      <a href="/guide/" id="lnkGuide"></a>
+      <a href="/upload/" id="lnkUp"></a>
+      <a href="/library/" id="lnkLib"></a>
+      <a href="/profile/" id="lnkProf" class="prof-lnk"></a>
+      <button id="langBtn" class="lang-sw" type="button" aria-label="Language">RU</button>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme"></button>
+    </nav>
+  </div>
+</header>
+
+<section class="cat-hero" id="catHero">
+  <div class="cat-hero-bg" id="catHeroBg"></div>
+  <div class="wrap">
+    <div class="cat-hero-title" id="catHeroTitle"></div>
+    <nav class="cat-icons" id="catIcons" aria-label="Categories"></nav>
+  </div>
+</section>
+
+<main id="app" class="wrap"></main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div><a href="/" class="logo small" id="footHome"><span class="logo-mark">VI</span><span class="logo-name">VICE<b>MODS</b></span></a>
+      <p id="footAbout">Fan-made GTA VI mod catalog. Not affiliated with Rockstar Games or Take-Two Interactive.</p></div>
+    <div><b id="footSecH">Sections</b><p id="footSecL"><a href="/guide/">How to install mods</a><br><a href="/library/">My library</a><br><a href="/c/loader/">Loaders</a></p></div>
+    <div><b id="footSafeH">Safety</b><p id="footSafeP">Mods are for story mode only. Scan archives with antivirus and back up your runner folder before installing.</p></div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="/js/i18n.js?v=26c935cf"></script>
+<script src="/js/icons.js?v=4670a36c"></script>
+<script src="/js/data.js?v=ab640c5b"></script>
+<script src="/js/catalog.js?v=71a0cf22"></script>
+<script src="/js/local-files.js?v=3cfadd6d"></script>
+<script src="/js/art.js?v=184c7758"></script>
+<script src="/js/profile.js?v=684c8b5a"></script>
+<script src="/js/upload.js?v=4ab16ea8"></script>
+<script src="/js/app.js?v=c4055c32"></script>
+</body>
+</html>

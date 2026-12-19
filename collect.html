@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сбор файлов — VICE MODS</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: var(--bg); }
+  .top { position: sticky; top: 0; z-index: 5; background: var(--bar); color: #fff; padding: 14px 0; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+  .top .wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .top h1 { margin: 0; font: 26px/1 var(--display); letter-spacing: 1px; }
+  .prog { flex: 1; min-width: 240px; }
+  .bar2 { height: 12px; background: rgba(255,255,255,.3); border-radius: 6px; overflow: hidden; }
+  .bar2 i { display: block; height: 100%; background: #fff; width: 0; transition: width .4s; }
+  .prog small { display: block; margin-top: 5px; font-weight: 600; }
+  .help { margin: 16px 0; }
+  .help ol { margin: 6px 0 0; padding-left: 20px; } .help li { margin: 3px 0; }
+  table.list { width: 100%; border-collapse: collapse; background: var(--panel); box-shadow: var(--shadow); border-radius: 6px; overflow: hidden; margin-bottom: 40px; }
+  .list td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .list tr.done { opacity: .45; }
+  .list img { width: 120px; aspect-ratio: 16/9; object-fit: cover; border-radius: 4px; display: block; }
+  .list .n { font-weight: 600; } .list .s { color: var(--mut); font-size: 12px; }
+  .go { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 6px; background: var(--grad); color: #fff; font-weight: 600; white-space: nowrap; border: 0; cursor: pointer; }
+  .ok { color: var(--good); font-weight: 700; white-space: nowrap; }
+  .r2 { background: #2f6bff; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 3px; margin-left: 6px; font-weight: 700; }
+  .opts { display: flex; gap: 16px; align-items: center; margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <h1>Сбор файлов на сайт</h1>
+  <div class="prog"><div class="bar2"><i id="bar"></i></div><small id="ptxt"></small></div>
+  <button class="go" id="next" style="background:#fff;color:var(--acc);font-size:17px;padding:12px 22px">▶ Следующий мод <small style="font-weight:400">(пробел)</small></button>
+  <a class="go" href="index.html" style="background:rgba(255,255,255,.2)">Открыть сайт</a>
+</div></div>
+<main class="wrap">
+  <div class="box help">
+    <b>Как собрать:</b>
+    <ol>
+      <li>Окно <b>«СОБРАТЬ ФАЙЛЫ»</b> (чёрное) должно быть открыто — оно забирает скачанное из «Загрузок», проверяет Защитником и кладёт в <code>files\</code>.</li>
+      <li><b>Быстрее всего — ✈ Telegram</b>: откроется бот с этим файлом, нажми «Старт», файл придёт в чат — сохрани его (Telegram Desktop кладёт в «Загрузки\Telegram Desktop», импорт заберёт оттуда сам).</li>
+      <li>Или <b>▶ Следующий мод</b> (или пробел): во второй вкладке откроется страница мода — нажми там «Скачать» и вернись сюда. Галочка ✔ появится сама. Повторяй.</li>
+      <li>Когда закончишь — <b>ОПУБЛИКОВАТЬ.cmd</b>. Все собранные моды появятся на сайте и будут качаться с него.</li>
+    </ol>
+    <p style="margin:8px 0 0;color:var(--mut);font-size:13px">Метка <span class="r2">R2</span> — файл больше 25 МБ: он поедет в Cloudflare R2 (нужен адрес R2 в publish.json).</p>
+  </div>
+  <div class="opts"><label class="chk" style="margin:0"><input type="checkbox" id="hideDone" checked> Скрыть собранные</label>
+    <span style="color:var(--mut);font-size:13px">Сначала самые скачиваемые</span></div>
+  <table class="list"><tbody id="rows"></tbody></table>
+</main>
+<script src="js/data.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/catalog-hidden.js"></script>
+<script src="js/local-files.js"></script>
+<script>
+(function () {
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const mb = s => { const m = /([\d.]+)\s*([KMG])/i.exec(s || ""); return m ? +m[1] * ({ K: 1 / 1024, M: 1, G: 1024 }[m[2].toUpperCase()]) : 0; };
+  // Telegram-боты источников: start = номер файла в base64 (как на кнопке «Скачать в Telegram» у них на странице)
+  function tg(m) {
+    const id = (/\/(\d+)-/.exec(m.url) || [])[1];
+    if (!id) return "";
+    const bot = m.site === "libertycity" ? "libertycity_files_bot" : m.site === "vgtimes" ? "vgtimes_files_bot" : "";
+    return bot ? `tg://resolve?domain=${bot}&start=${btoa(id)}` : "";
+  }
+  // скрытые моды (без прямого файла) + уже собранные с сайта, чтобы видеть прогресс
+  const todo = (window.CATALOG_HIDDEN || []).concat((window.CATALOG || []).filter(m => !(m.gh && m.gh.main) && m.site !== "allgta6mods")).sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+  function draw() {
+    const L = window.LOCAL_FILES || {}, hide = document.getElementById("hideDone").checked;
+    let done = 0;
+    const rows = todo.map(m => {
+      const ok = (L[m.id] || []).length > 0; if (ok) done++;
+      if (ok && hide) return "";
+      const size = m.fs || m.size || "";
+      const img = m.im && m.im.length ? `img/mods/${m.id}/t1.webp` : "";
+      return `<tr class="${ok ? "done" : ""}"><td>${img ? `<img src="${img}" alt="">` : ""}</td>
+        <td><div class="n">${esc(m.ru || m.name)}${mb(size) > 25 ? '<span class="r2">R2</span>' : ""}</div>
+          <div class="s">${esc(m.author || "")} · ${esc(size)} · ${(m.downloads || 0).toLocaleString("ru-RU")} скачиваний</div></td>
+        <td style="text-align:right;white-space:nowrap">${ok ? '<span class="ok">✔ на сайте</span>' : `${tg(m) ? `<a class="go" style="background:#2aabee" href="${tg(m)}" title="Открыть бот с этим файлом в Telegram">✈ Telegram</a> ` : ""}<a class="go" href="${esc(m.url)}" target="vm_source" rel="noopener">⬇ Сайт</a>`}</td></tr>`;
+    }).join("");
+    document.getElementById("rows").innerHTML = rows || '<tr><td style="padding:30px;text-align:center">Всё собрано 🎉 Запускай ОПУБЛИКОВАТЬ.cmd</td></tr>';
+    document.getElementById("bar").style.width = (todo.length ? done / todo.length * 100 : 100) + "%";
+    document.getElementById("ptxt").textContent = `Собрано ${done} из ${todo.length}`;
+  }
+  document.getElementById("hideDone").onchange = draw;
+  // «Следующий мод»: всегда одна и та же вторая вкладка, по порядку, пропуская собранные и уже открытые
+  const opened = JSON.parse(localStorage.getItem("vm_opened") || "{}");
+  function next() {
+    const L = window.LOCAL_FILES || {};
+    const m = todo.find(x => !(L[x.id] || []).length && !opened[x.id]) || todo.find(x => !(L[x.id] || []).length);
+    if (!m) { alert("Все файлы собраны — запускай ОПУБЛИКОВАТЬ.cmd"); return; }
+    opened[m.id] = Date.now(); localStorage.setItem("vm_opened", JSON.stringify(opened));
+    window.open(m.url, "vm_source");
+    document.getElementById("ptxt").textContent += "  ·  открыт: " + (m.ru || m.name).slice(0, 60);
+  }
+  document.getElementById("next").onclick = next;
+  document.addEventListener("keydown", e => { if (e.code === "Space" && e.target === document.body) { e.preventDefault(); next(); } });
+  // каждые 4 секунды перечитываем список файлов (работает и при открытии с диска)
+  setInterval(() => {
+    const s = document.createElement("script");
+    s.src = "js/local-files.js?t=" + Date.now();
+    s.onload = () => { s.remove(); draw(); };
+    s.onerror = () => s.remove();
+    document.head.appendChild(s);
+  }, 4000);
+  draw();
+})();
+</script>
+</body>
+</html>
