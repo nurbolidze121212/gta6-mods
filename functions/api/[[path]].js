@@ -97,7 +97,7 @@ async function currentUser(db, request) {
   return db.prepare("SELECT u.* FROM sessions s JOIN users u ON u.sub = s.sub WHERE s.token = ? AND s.expires > ?")
     .bind(token, Date.now()).first();
 }
-const publicUser = (u, env) => u ? { nick: u.nick || "", name: u.name || "", picture: u.picture || "", admin: isAdmin(env || {}, u) || undefined } : null;
+const publicUser = (u, env) => u ? { nick: u.nick || "", name: u.name || "", picture: /^https:\/\//i.test(u.picture || "") ? u.picture : "", admin: isAdmin(env || {}, u) || undefined } : null;
 
 // ---------- маршруты ----------
 export async function onRequest({ request, env, params, waitUntil }) {
@@ -111,7 +111,9 @@ export async function onRequest({ request, env, params, waitUntil }) {
   if (request.method === "POST") {
     // защита от отправки формы с чужого сайта
     const origin = request.headers.get("origin");
-    if (origin && new URL(origin).host !== url.host) return json({ error: "forbidden", code: "forbidden" }, 403);
+    let oh = ""; try { oh = origin ? new URL(origin).host : url.host; } catch (e) { oh = "bad"; } // Origin: null и т.п. — отказ, а не 500
+    const sfs = request.headers.get("sec-fetch-site");
+    if (oh !== url.host || (sfs && !["same-origin", "none"].includes(sfs))) return json({ error: "forbidden", code: "forbidden" }, 403);
   }
 
   if (route === "me" && request.method === "GET") return json({ user: publicUser(await currentUser(env.DB, request), env) });
@@ -135,7 +137,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     let claims;
     const local = ["localhost", "127.0.0.1"].includes(url.hostname);
     if (env.DEV_LOGIN === "1" && local && body.dev) {
-      claims = { sub: "dev-" + String(body.dev).slice(0, 40), email: String(body.dev).slice(0, 40) + "@dev.local", name: "Тест " + body.dev, picture: "" }; // только локальная проверка (wrangler pages dev)
+      claims = { dev: 1, sub: "dev-" + String(body.dev).slice(0, 40), email: String(body.dev).slice(0, 40) + "@dev.local", name: "Тест " + body.dev, picture: "" }; // только локальная проверка (wrangler pages dev)
     } else {
       if (!env.GOOGLE_CLIENT_ID) return json({ error: "Вход через Google ещё не настроен", code: "google_not_configured" }, 503);
       try { claims = await verifyGoogle(body.credential, env.GOOGLE_CLIENT_ID); }
@@ -144,7 +146,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const now = Date.now();
     await env.DB.prepare(`INSERT INTO users (sub, email, name, picture, created, updated) VALUES (?, ?, ?, ?, ?, ?)
       ON CONFLICT(sub) DO UPDATE SET email = excluded.email, name = excluded.name, picture = excluded.picture, updated = excluded.updated`)
-      .bind(claims.sub, claims.email || "", claims.name || "", claims.picture || "", now, now).run();
+      .bind(claims.sub, (claims.email_verified === true || claims.email_verified === "true" || claims.dev) ? (claims.email || "") : "", claims.name || "", claims.picture || "", now, now).run(); // админ по e-mail — только для подтверждённого адреса
     const token = [...crypto.getRandomValues(new Uint8Array(32))].map(b => b.toString(16).padStart(2, "0")).join("");
     await env.DB.batch([
       env.DB.prepare("DELETE FROM sessions WHERE expires < ?").bind(now),

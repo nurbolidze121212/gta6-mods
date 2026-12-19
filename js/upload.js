@@ -115,7 +115,7 @@
       const box = el.querySelector("#adm");
       if (!r.uploads.length) return box.innerHTML = `<div class="empty"><b>${esc(T("adm.empty"))}</b></div>`;
       box.innerHTML = r.uploads.map(u => `<div class="box adm" data-id="${u.id}">
-        <div class="adm-shots">${u.imageKeys.map(k => `<a href="${blob(k)}" target="_blank"><img src="${blob(k)}" alt="" loading="lazy"></a>`).join("")}</div>
+        <div class="adm-shots">${u.imageKeys.map(k => `<a href="${blob(k)}" target="_blank" rel="noopener noreferrer"><img src="${blob(k)}" alt="" loading="lazy"></a>`).join("")}</div>
         <div class="adm-b"><h3>${esc(u.title)} ${u.version ? `<span class="ver">${esc(u.version)}</span>` : ""}</h3>
           <p class="mut">${esc(u.nick)} · ${esc((CATS.find(c => c.id === u.category) || {}).name || u.category)} · ${new Date(u.created).toLocaleString(window.VM_LANG === "ru" ? "ru-RU" : "en-US")}</p>
           <div class="adm-txt">${esc(u.description).replace(/\n/g, "<br>")}</div>

@@ -31,7 +31,7 @@
   }
   const ensure = () => full || (full = load());
 
-  const avatar = (u, cls) => u && u.picture
+  const avatar = (u, cls) => u && /^https:\/\//i.test(u.picture || "")
     ? `<img class="${cls}" src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer">`
     : `<span class="${cls}">${esc(((u && (u.nick || u.name)) || "?").trim()[0].toUpperCase())}</span>`;
 
