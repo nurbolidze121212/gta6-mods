@@ -222,12 +222,30 @@
   // ---------------- реклама (баннеры) ----------------
   const ADS = window.ADS || {};
   function ad(place) {
+    if (ADS.provider === "adsterra") return adAdsterra(place);
     const slot = ADS.client && ADS.slots && ADS.slots[place];
     if (!slot) return "";
     return `<aside class="ad-slot" aria-label="${LANG === "ru" ? "Реклама" : "Advertisement"}"><span class="ad-lbl">${LANG === "ru" ? "Реклама" : "Advertisement"}</span>
       <ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ADS.client)}" data-ad-slot="${esc(slot)}" data-ad-format="horizontal" data-full-width-responsive="true"></ins></aside>`;
   }
+  // Adsterra: баннер в изолированном iframe (sandbox без allow-top-navigation —
+  // реклама не может перенаправить страницу сайта, клик открывает новую вкладку)
+  function adAdsterra(place) {
+    const b = ADS.banners || {};
+    const pick = window.innerWidth < 760 ? b.mobile : b.desktop;
+    const banner = (pick && pick.key) ? pick : (b.mobile && b.mobile.key ? b.mobile : null);
+    if (!banner || (ADS.places && !ADS.places.includes(place))) return "";
+    const host = ADS.host || "www.highperformanceformat.com";
+    const k = String(banner.key).replace(/[^a-z0-9]/gi, "");
+    const w = +banner.w, h = +banner.h;
+    const doc = `<!DOCTYPE html><html><body style="margin:0;display:flex;justify-content:center"><script>atOptions={key:'${k}',format:'iframe',height:${h},width:${w},params:{}};<\/script><script src="https://${host}/${k}/invoke.js"><\/script></body></html>`;
+    const lbl = LANG === "ru" ? "Реклама" : "Advertisement";
+    return `<aside class="ad-slot" aria-label="${lbl}"><span class="ad-lbl">${lbl}</span>
+      <iframe class="ad-frame" title="${lbl}" width="${w}" height="${h}" style="max-width:100%;border:0;display:block;margin:0 auto" loading="lazy" scrolling="no"
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" srcdoc="${esc(doc)}"></iframe></aside>`;
+  }
   function fillAds() {
+    if (ADS.provider === "adsterra") return;
     const slots = $$(".ad-slot ins.adsbygoogle:not([data-adsbygoogle-status])");
     if (!slots.length) return;
     if (!window.__adsLoaded) {
