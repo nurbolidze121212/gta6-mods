@@ -1,5 +1,5 @@
 # Автообновление VICE MODS: каждые 3 часа собирает каталог и выкладывает сайт на Cloudflare Pages.
-# Нужны секреты репозитория: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID. Переменная (Variables): R2_PUBLIC_URL (необязательно).
+# Сайт выкладывает Cloudflare Pages (подключён к репозиторию) после коммита этого workflow. Переменная (Variables): R2_PUBLIC_URL (необязательно).
 name: Обновить и опубликовать
 
 on:
@@ -80,14 +80,5 @@ jobs:
           git diff --cached --quiet || git commit -m "Автообновление каталога $(date -u +'%Y-%m-%d %H:%M')"
           git push || (git pull --rebase && git push)
 
-      - name: Проект на Cloudflare Pages (создаётся один раз)
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@3 pages project create gta6-mods --production-branch main || true
-
-      - name: Публикация на Cloudflare Pages
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@3 pages deploy dist --project-name gta6-mods --branch main --commit-dirty=true
+      # Выкладку делает сам Cloudflare Pages: проект gta6-mods подключён к этому репозиторию и пересобирает сайт
+      # после каждого коммита (команда сборки — в настройках проекта, см. АВТОМАТИКА.md). Ключи Cloudflare здесь не нужны.

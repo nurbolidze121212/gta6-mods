@@ -47,3 +47,18 @@ python tools/build_site.py
 ```
 
 При автообновлении (`.github/workflows/update.yml`) `sync_exclusive.py` запускается сам.
+
+## 5. Архив — только на сайт, не в GitHub
+
+Репозиторий публичный, поэтому архивы эксклюзивов в него не отправляются. Положи архив в хранилище `gta6-mods-files`
+(отдельный проект Cloudflare Pages) и впиши имя файла в `info.json` → `"file"`:
+
+```powershell
+cd C:\bb\gta6-mods; mkdir xf\files\vx-<slug> -Force; copy exclusive\<slug>\*.zip xf\files\vx-<slug>\
+```
+
+```powershell
+npx wrangler@3 pages deploy xf --project-name gta6-mods-files --branch main
+```
+
+(в `xf` должны лежать архивы ВСЕХ эксклюзивов — выкладка заменяет содержимое целиком). Сборка сайта сама заберёт архив оттуда.
