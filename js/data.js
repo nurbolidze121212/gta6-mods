@@ -6,15 +6,15 @@ window.SHOW_ALL_MODS = false;
 
 // Реклама: только баннеры, без всплывающих окон, далеко от кнопки «Скачать», не на страницах 18+, профиля и загрузки.
 // Пока client пустой — рекламы нет совсем. AdSense: client = "ca-pub-XXXXXXXXXXXXXXXX", slots — номера блоков из кабинета.
-// Adsterra: key — из кода баннера в кабинете (atOptions.key), host — домен из src="https://<host>/<key>/invoke.js".
+// Adsterra: key — из кода баннера в кабинете (atOptions.key), src — адрес скрипта из кода баннера, ключ заменён на {key}.
 // Пустой key — нет рекламы. Только форматы «Banner»: Popunder/Social Bar/Direct Link не подключать.
 window.ADS = {
   provider: "adsterra",
-  host: "www.highperformanceformat.com",
+  src: "https://bellnewyork.org/22/{key}",
   places: ["home", "list", "mod"],
   banners: {
-    desktop: { key: "", w: 728, h: 90 },
-    mobile:  { key: "", w: 320, h: 50 },
+    desktop: { key: "44e9ffc1f48cd5638af0e3aad48c4d8c", w: 728, h: 90 },
+    mobile:  { key: "2ac9a3f729fb0f7a4efd01c942c31822", w: 320, h: 50 },
   },
 };
 
