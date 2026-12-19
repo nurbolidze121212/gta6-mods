@@ -17,13 +17,13 @@ def main():
     if "--force" not in sys.argv and time.time() - state.get("last", 0) < 20 * 3600:
         return print("IndexNow: уже отправляли сегодня")
     try:
-        xml = urllib.request.urlopen(SITE + "/sitemap.xml", timeout=30).read().decode("utf-8")
+        xml = urllib.request.urlopen(urllib.request.Request(SITE + "/sitemap.xml", headers={"User-Agent": "Mozilla/5.0 (vice-mods indexnow)"}), timeout=30).read().decode("utf-8")
     except Exception as e:
         return print("IndexNow: sitemap недоступен:", e)
     urls = sorted(set(re.findall(r"<loc>([^<]+)</loc>", xml)))[:10000]
     body = json.dumps({"host": SITE.split("//")[1], "key": keys[0],
                        "keyLocation": f"{SITE}/{keys[0]}.txt", "urlList": urls}).encode()
-    req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+    req = urllib.request.Request("https://www.bing.com/indexnow", data=body,
                                  headers={"Content-Type": "application/json; charset=utf-8"})
     try:
         code = urllib.request.urlopen(req, timeout=60).status
