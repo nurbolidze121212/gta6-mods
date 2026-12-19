@@ -71,6 +71,7 @@ jobs:
           python tools/sync_r2_index.py
           python tools/news.py              # лента «Новости»: новые моды, обновления, хиты
           python tools/build_site.py
+          python tools/indexnow.py          # раз в сутки: сообщить Bing/Yandex о страницах (живой sitemap)
 
       - name: Сохранить каталог и фото в репозиторий
         run: |

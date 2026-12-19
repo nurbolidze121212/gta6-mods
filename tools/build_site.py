@@ -524,6 +524,10 @@ def build_dist(mods):
             shutil.copytree(src, os.path.join(DIST, item), ignore=ignore)
         elif os.path.exists(src):
             shutil.copy2(src, DIST)
+    root_extra = os.path.join(ROOT, "root")  # файлы в корень сайта: подтверждение Google/Bing, ключ IndexNow, ads.txt
+    if os.path.isdir(root_extra):
+        for f in os.listdir(root_extra):
+            shutil.copy2(os.path.join(root_extra, f), DIST)
     build_seo_pages(mods)
     open(os.path.join(DIST, "_headers"), "w", encoding="utf-8").write(HEADERS)
     big = []
