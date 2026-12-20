@@ -514,7 +514,7 @@ def build_seo_pages(mods):
             sitemap_entries.append((rel_path, lastmod, ru_rel))
 
     # Главная. Organization.sameAs связывает бренд VICE MODS с соцсетями — поиск по нику ведёт на сайт
-    same_as = ["https://www.youtube.com/@gta6-mods-vice", "https://github.com/nurbolidze121212/gta6-mods"]
+    same_as = ["https://www.youtube.com/@gta6-mods-vice", "https://www.tiktok.com/@obasaizu", "https://github.com/nurbolidze121212/gta6-mods"]
     org = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": SITE_ORIGIN + "/#org", "name": "VICE MODS", "alternateName": ["GTA 6 Mods", "VICE MODS GTA 6"],
          "url": SITE_ORIGIN + "/", "sameAs": same_as},
