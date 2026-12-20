@@ -304,9 +304,9 @@ def _plain(text, limit=155):
     return t
 
 
-def _page_html(tpl, lang, rel_path, title, desc, body_html="", og_img="", noindex=False, adult=False, json_ld=None):
+def _page_html(tpl, lang, rel_path, title, desc, body_html="", og_img="", noindex=False, adult=False, json_ld=None, ru_rel="/ru/"):
     en_url = SITE_ORIGIN + rel_path
-    ru_url = SITE_ORIGIN + ("/ru" + rel_path if rel_path != "/" else "/ru/")
+    ru_url = SITE_ORIGIN + ru_rel
     canon = ru_url if lang == "ru" else en_url
     tags = [
         f'<title>{htmllib.escape(title)}</title>',
@@ -350,18 +350,160 @@ def _write_page(rel_file, content):
         f.write(content)
 
 
+GUIDE_PATH = {
+    "en": {"best": "/guides/best-gta-6-mods/", "install": "/guides/how-to-install-gta-6-mods/"},
+    "ru": {"best": "/ru/guides/luchshie-mody-gta-6/", "install": "/ru/guides/kak-ustanovit-mody-gta-6/"},
+}
+GT = {
+    "en": {
+        "best_title": "Best GTA 6 Mods — Top Downloads | VICE MODS",
+        "best_desc": "The most downloaded GTA 6 mods on VICE MODS, ranked, with direct downloads and install notes.",
+        "best_h1": "Best GTA 6 mods",
+        "best_p": "Ranked by downloads on VICE MODS. Ties go to likes, then to the newest release. Every mod has its own page with screenshots, version files and install notes.",
+        "best_top": "<b>Top pick:</b> the exclusive GTA 6 CarPack from VICE MODS: a Lexus LX570 Hamann and a BMW M3 G80 2022, available only here.",
+        "best_h2": "Top {n} GTA 6 mods",
+        "best_need": 'Many of these need the VISE loader. Read the <a href="{install}">install guide</a> before your first download.',
+        "best_cats": "Browse by category:",
+        "excl": "exclusive",
+        "inst_title": "How to Install GTA 6 Mods — Step by Step | VICE MODS",
+        "inst_desc": "Step by step: back up, loader, where files go, safety checks and FAQ for installing GTA 6 mods on PC.",
+        "inst_h1": "How to install GTA 6 mods",
+        "inst_p": "GTA 6 modding is early, and steps differ from mod to mod. Use this as the general path and treat each mod's own readme as the final word. Mods target game build 1.0.2.1 (story mode). On PC they run through a runner such as VIctory, larp / LarpCity, VODKA, Darner, Foxhound or OceanDrive. PS5 mods are payloads for jailbroken consoles and use different steps.",
+        "steps_h": "Installing step by step",
+        "steps": [
+            ("Check the build and the runner.", "Make sure the mod says it supports game build 1.0.2.1 and which runner it needs."),
+            ("Make a backup.", "Copy your runner folder somewhere safe before you change anything. If a mod breaks the game, you can restore it in a minute."),
+            ("Scan the download.", "Scan the archive with your antivirus before you extract it. On VICE MODS a shield badge next to a version shows its VirusTotal result: green means clean."),
+            ("Install the loader if the mod needs it.", "Many catalog mods need the VISE loader (ViceHook.dll is bundled inside). Put the VISE files in the runner folder, next to the runner exe."),
+            ("Put files where the mod says.", "In the runner folder: <code>plugins\\</code> for .asi mods (with their .ini), <code>scripts\\</code> for .luau scripts, <code>mods\\</code> for game file replacements and <code>mods\\stream\\</code> for models and textures. Some packs ship their own installer: run it and follow its steps. Never put files into the game's own files folder."),
+            ("Start the game and test.", "Launch the game. The VISE menu opens with F4 or Insert. Check that the mod works before you add the next one."),
+            ("Remove a mod.", "Delete its files from the same folders. If the game still misbehaves, restore your backup."),
+        ],
+        "faq_h": "FAQ",
+        "faq": [
+            ("Where can I download GTA 6 mods safely?", "Use the Download button on VICE MODS or the author's GitHub release linked on the mod page. Do not download from links in chats, comments or video descriptions."),
+            ("Do mods work online?", "No. Mods are for story mode only. Do not use them in online modes."),
+            ("Why doesn't the mod menu open?", "VISE must be next to the runner exe. The hotkeys are F4 or Insert."),
+            ("The game crashes after I installed a mod. What now?", "Remove mods one by one from plugins and scripts. Check that the mod supports game build 1.0.2.1."),
+            ("Do I need to change the game files?", "Usually not. Most mods live in the runner folder. Mods that replace game files say so in their readme."),
+            ("Why is the first launch slow?", "Shaders are compiling. Give it a moment."),
+        ],
+        "safety_h": "Safety tips",
+        "safety": [
+            "Scan every archive with antivirus before you extract it.",
+            "Never run an .exe from a source you do not trust.",
+            "Keep a copy of your runner folder.",
+            "Be wary of \"cheat\" downloads, key generators and paid versions of free mods.",
+        ],
+        "cats_h": "Browse by category:",
+    },
+    "ru": {
+        "best_title": "Лучшие моды GTA 6 — топ скачиваний | VICE MODS",
+        "best_desc": "Самые скачиваемые моды GTA 6 на VICE MODS: рейтинг, прямое скачивание и инструкции по установке.",
+        "best_h1": "Лучшие моды GTA 6",
+        "best_p": "Рейтинг по числу скачиваний на VICE MODS. При равенстве — по лайкам, затем по дате выхода. У каждого мода своя страница со скриншотами, версиями файлов и инструкцией.",
+        "best_top": "<b>Лучший выбор:</b> эксклюзивный CarPack от VICE MODS — Lexus LX570 Hamann и BMW M3 G80 2022, доступны только здесь.",
+        "best_h2": "Топ-{n} модов GTA 6",
+        "best_need": 'Многим из них нужен загрузчик VISE. Перед первой установкой прочитай <a href="{install}">инструкцию по установке</a>.',
+        "best_cats": "Смотреть по категориям:",
+        "excl": "эксклюзив",
+        "inst_title": "Как установить моды GTA 6 — пошагово | VICE MODS",
+        "inst_desc": "Пошагово: копия папки, загрузчик, куда класть файлы, проверка безопасности и ответы на вопросы про установку модов GTA 6 на ПК.",
+        "inst_h1": "Как установить моды GTA 6",
+        "inst_p": "Моддинг GTA 6 только начинается, и шаги у разных модов отличаются. Ниже — общий порядок, а главная инструкция — в самом моде. Моды рассчитаны на сборку игры 1.0.2.1 (сюжетный режим). На ПК они работают через раннер: VIctory, larp / LarpCity, VODKA, Darner, Foxhound или OceanDrive. Моды для PS5 — это payload'ы для консоли с джейлбрейком, шаги там другие.",
+        "steps_h": "Установка по шагам",
+        "steps": [
+            ("Проверь сборку и раннер.", "Убедись, что мод поддерживает сборку игры 1.0.2.1, и узнай, какой раннер ему нужен."),
+            ("Сделай копию.", "Скопируй папку раннера в надёжное место до любых изменений. Если мод сломает игру, откатиться получится за минуту."),
+            ("Проверь файл антивирусом.", "Просканируй архив до распаковки. На VICE MODS значок щита у версии мода показывает проверку VirusTotal: зелёный — чисто."),
+            ("Поставь загрузчик, если он нужен.", "Многим модам из каталога нужен загрузчик VISE (ViceHook.dll уже внутри). Положи файлы VISE в папку раннера, рядом с его exe."),
+            ("Клади файлы туда, куда указано.", "В папке раннера: <code>plugins\\</code> — моды .asi (с их .ini), <code>scripts\\</code> — скрипты .luau, <code>mods\\</code> — замена игровых файлов, а модели и текстуры — в <code>mods\\stream\\</code>. Некоторые наборы ставятся своим установщиком: запусти его и иди по его шагам. Не клади файлы в папку с игровыми файлами."),
+            ("Запусти игру и проверь.", "Меню VISE открывается клавишами F4 или Insert. Проверь мод, прежде чем ставить следующий."),
+            ("Удали мод.", "Удали его файлы из тех же папок. Если игра работает неправильно, восстанови копию."),
+        ],
+        "faq_h": "Вопросы и ответы",
+        "faq": [
+            ("Где безопасно скачать моды GTA 6?", "Используй кнопку «Скачать» на VICE MODS или релиз автора на GitHub, ссылка на него есть на странице мода. Не качай файлы по ссылкам из чатов, комментариев и описаний роликов."),
+            ("Работают ли моды онлайн?", "Нет. Моды только для сюжетного режима. Не используй их в онлайн-режимах."),
+            ("Почему не открывается мод-меню?", "VISE должен лежать рядом с exe раннера. Клавиши: F4 или Insert."),
+            ("Игра вылетает после установки мода. Что делать?", "Убирай моды по одному из plugins и scripts. Проверь, что мод поддерживает сборку 1.0.2.1."),
+            ("Нужно ли менять файлы игры?", "Обычно нет: большинство модов живут в папке раннера. Если мод заменяет файлы игры, это написано в его инструкции."),
+            ("Почему первый запуск долгий?", "Компилируются шейдеры. Просто подожди."),
+        ],
+        "safety_h": "Безопасность",
+        "safety": [
+            "Проверяй каждый архив антивирусом до распаковки.",
+            "Не запускай .exe из источников, которым не доверяешь.",
+            "Держи копию папки раннера.",
+            "Осторожно с «читами», генераторами ключей и платными версиями бесплатных модов.",
+        ],
+        "cats_h": "Смотреть по категориям:",
+    },
+}
+
+
+def _cat_links(lang):
+    pre = "/ru" if lang == "ru" else ""
+    return " · ".join(f'<a href="{pre}/c/{c}/">{htmllib.escape(n)}</a>' for c, n in CAT_NAMES[lang].items())
+
+
+def _guide_best(mods, lang):
+    """Гайд «Лучшие моды»: эксклюзив VICE MODS первым, дальше по скачиваниям (лайки, дата — при равенстве). 18+ не берём."""
+    t, pre = GT[lang], ("/ru" if lang == "ru" else "")
+    is_ex = lambda m: bool(m.get("exclusive")) or str(m["id"]).startswith("vx-")
+    rest = sorted((m for m in mods if not m.get("adult") and not is_ex(m)),
+                  key=lambda m: (m.get("downloads") or 0, m.get("likes") or 0, m.get("date") or ""), reverse=True)
+    picks = ([m for m in mods if is_ex(m)][:1] + rest)[:10]
+    names, items = [], []
+    for m in picks:
+        name = ((m.get("ru") or m.get("name")) if lang == "ru" else (m.get("name") or m.get("ru"))) or m["id"]
+        names.append(name)
+        short = _plain(m.get("shortRu") if lang == "ru" and m.get("shortRu") else m.get("short"), 160)
+        tag = f' <span class="tag">{t["excl"]}</span>' if is_ex(m) else ""
+        items.append(f'<li><a href="{pre}/mod/{htmllib.escape(m["id"])}/"><b>{htmllib.escape(name)}</b></a>{tag}'
+                     f'<br><small>{htmllib.escape(CAT_NAMES[lang].get(m.get("category"), ""))}</small> {htmllib.escape(short)}</li>')
+    body = (f'<article class="guide"><h1>{htmllib.escape(t["best_h1"])}</h1><p>{htmllib.escape(t["best_p"])}</p><p>{t["best_top"]}</p>'
+            f'<h2>{htmllib.escape(t["best_h2"].format(n=len(picks)))}</h2><ol class="guide-list">{"".join(items)}</ol>'
+            f'<p>{t["best_need"].format(install=GUIDE_PATH[lang]["install"])}</p>'
+            f'<p>{htmllib.escape(t["best_cats"])} {_cat_links(lang)}</p></article>')
+    jld = {"@context": "https://schema.org", "@type": "ItemList", "name": t["best_h1"], "numberOfItems": len(picks),
+           "itemListElement": [{"@type": "ListItem", "position": i, "name": nm, "url": SITE_ORIGIN + f"{pre}/mod/{m['id']}/"}
+                               for i, (m, nm) in enumerate(zip(picks, names), 1)]}
+    return body, jld
+
+
+def _guide_install(lang):
+    """Гайд «Как установить»: шаги (HowTo) и вопросы (FAQPage) — тексты в GT, JSON-LD из тех же строк."""
+    t = GT[lang]
+    steps = "".join(f"<li><b>{htmllib.escape(h)}</b> {s}</li>" for h, s in t["steps"])
+    faq = "".join(f"<h3>{htmllib.escape(q)}</h3><p>{htmllib.escape(a)}</p>" for q, a in t["faq"])
+    safety = "".join(f"<li>{htmllib.escape(x)}</li>" for x in t["safety"])
+    body = (f'<article class="guide"><h1>{htmllib.escape(t["inst_h1"])}</h1><p>{htmllib.escape(t["inst_p"])}</p>'
+            f'<h2>{htmllib.escape(t["steps_h"])}</h2><ol class="steps">{steps}</ol>'
+            f'<h2>{htmllib.escape(t["safety_h"])}</h2><ul>{safety}</ul>'
+            f'<h2>{htmllib.escape(t["faq_h"])}</h2>{faq}'
+            f'<p>{htmllib.escape(t["cats_h"])} {_cat_links(lang)}</p></article>')
+    jld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "HowTo", "name": t["inst_h1"], "description": t["inst_desc"],
+         "step": [{"@type": "HowToStep", "position": i, "name": h, "text": _plain(s, 1000)} for i, (h, s) in enumerate(t["steps"], 1)]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]},
+    ]}
+    return body, jld
+
+
 def build_seo_pages(mods):
     tpl = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     meta = json.load(open(META, encoding="utf-8")) if os.path.exists(META) else {}
     sitemap_entries = []
 
-    def add_pair(rel_path, lastmod, en_meta, ru_meta, en_body="", ru_body="", og_img="", adult=False, json_en=None, json_ru=None, noindex=False):
+    def add_pair(rel_path, lastmod, en_meta, ru_meta, en_body="", ru_body="", og_img="", adult=False, json_en=None, json_ru=None, noindex=False, ru_rel=None):
+        ru_rel = ru_rel or ("/ru" + rel_path if rel_path != "/" else "/ru/")
         en_file = "index.html" if rel_path == "/" else rel_path.strip("/") + "/index.html"
-        ru_file = "ru/index.html" if rel_path == "/" else "ru/" + rel_path.strip("/") + "/index.html"
-        _write_page(en_file, _page_html(tpl, "en", rel_path, en_meta[0], en_meta[1], en_body, og_img, noindex, adult, json_en))
-        _write_page(ru_file, _page_html(tpl, "ru", rel_path, ru_meta[0], ru_meta[1], ru_body, og_img, noindex, adult, json_ru))
+        ru_file = ru_rel.strip("/") + "/index.html"
+        _write_page(en_file, _page_html(tpl, "en", rel_path, en_meta[0], en_meta[1], en_body, og_img, noindex, adult, json_en, ru_rel))
+        _write_page(ru_file, _page_html(tpl, "ru", rel_path, ru_meta[0], ru_meta[1], ru_body, og_img, noindex, adult, json_ru, ru_rel))
         if not noindex:
-            sitemap_entries.append((rel_path, lastmod))
+            sitemap_entries.append((rel_path, lastmod, ru_rel))
 
     # Главная
     add_pair(
@@ -392,6 +534,13 @@ def build_seo_pages(mods):
              ("Exclusive VICE MODS Cars | VICE MODS", "Custom real-life car models made exclusively for VICE MODS. Direct downloads for GTA VI."),
              ("Эксклюзивные машины VICE MODS | VICE MODS", "Авторские модели реальных машин для GTA VI, сделанные специально для VICE MODS."),
              "<h1>Exclusive VICE MODS Cars</h1>", "<h1>Эксклюзивные машины VICE MODS</h1>")
+    # Гайды для поиска «best GTA 6 mods» и «how to install GTA 6 mods» (свои slug в RU)
+    gb_en, gb_ru = _guide_best(mods, "en"), _guide_best(mods, "ru")
+    add_pair(GUIDE_PATH["en"]["best"], "", (GT["en"]["best_title"], GT["en"]["best_desc"]), (GT["ru"]["best_title"], GT["ru"]["best_desc"]),
+             gb_en[0], gb_ru[0], json_en=gb_en[1], json_ru=gb_ru[1], ru_rel=GUIDE_PATH["ru"]["best"])
+    gi_en, gi_ru = _guide_install("en"), _guide_install("ru")
+    add_pair(GUIDE_PATH["en"]["install"], "", (GT["en"]["inst_title"], GT["en"]["inst_desc"]), (GT["ru"]["inst_title"], GT["ru"]["inst_desc"]),
+             gi_en[0], gi_ru[0], json_en=gi_en[1], json_ru=gi_ru[1], ru_rel=GUIDE_PATH["ru"]["install"])
     # Страницы noindex
     for slug, t_en, t_ru in (
         ("profile", "Profile | VICE MODS", "Профиль | VICE MODS"),
@@ -447,9 +596,9 @@ def build_seo_pages(mods):
     # sitemap.xml
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for rel, lm in sitemap_entries:
+    for rel, lm, ru_rel in sitemap_entries:
         en_u = SITE_ORIGIN + rel
-        ru_u = SITE_ORIGIN + ("/ru" + rel if rel != "/" else "/ru/")
+        ru_u = SITE_ORIGIN + ru_rel
         for loc in (en_u, ru_u):
             sm.append(f'<url><loc>{htmllib.escape(loc)}</loc>'
                       + (f'<lastmod>{lm}</lastmod>' if lm else '')
@@ -487,6 +636,8 @@ HEADERS = """/*
 /guide/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /exclusive/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/guides/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /css/*
   Cache-Control: public, max-age=31536000, immutable

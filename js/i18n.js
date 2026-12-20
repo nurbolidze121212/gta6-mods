@@ -42,6 +42,8 @@
       "foot.library": "My library",
       "foot.loaders": "Loaders",
       "foot.exclusive": "Exclusive cars",
+      "foot.best": "Best GTA 6 mods",
+      "foot.howto": "How to install GTA 6 mods",
       "foot.safety": "Safety",
       "foot.safety_txt": "Mods are for story mode only. Scan archives with antivirus and back up your runner folder before installing.",
 
@@ -371,6 +373,8 @@
       "foot.library": "Моя коллекция",
       "foot.loaders": "Загрузчики",
       "foot.exclusive": "Эксклюзивные машины",
+      "foot.best": "Лучшие моды GTA 6",
+      "foot.howto": "Как установить моды GTA 6",
       "foot.safety": "Безопасность",
       "foot.safety_txt": "Моды — только для сюжетного режима. Проверяй файлы антивирусом и делай копию папки раннера перед установкой.",
 

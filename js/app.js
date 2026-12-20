@@ -8,6 +8,7 @@
   const TP = window.tPlural;
   const LANG = window.VM_LANG || "en";
   const PREFIX = LANG === "ru" ? "/ru" : "";
+  const GUIDE_SLUGS = { en: ["best-gta-6-mods", "how-to-install-gta-6-mods"], ru: ["luchshie-mody-gta-6", "kak-ustanovit-mody-gta-6"] }; // статические гайды, порядок совпадает
   const app = $("#app");
   const PER_PAGE = 24;
 
@@ -127,6 +128,7 @@
   }
   function switchLangUrl(targetLang) {
     const { parts, q } = parseRoute();
+    if (parts[0] === "guides" && GUIDE_SLUGS[LANG].includes(parts[1])) parts[1] = GUIDE_SLUGS[targetLang][GUIDE_SLUGS[LANG].indexOf(parts[1])];
     const p = targetLang === "ru" ? "/ru" : "";
     const params = Object.assign({}, q || {});
     let path;
@@ -448,6 +450,7 @@
       html = listing(T("list.search", { q: a || "" }), MODS.filter(hit), ["search", a || ""], Object.assign({ sort: "top" }, q));
     }
     else if (r === "guide") html = guide();
+    else if (r === "guides") html = app.innerHTML; // статический SEO-гайд уже в HTML, не перерисовываем
     else if (r === "library") html = library(q);
     else if (r === "news") html = news(q);
     else if (r === "profile") { setHero(false, null); html = window.VMProfile.page(); }
@@ -463,7 +466,7 @@
     else if (r === "news") document.title = T("meta.news_title");
     else if (r === "guide") document.title = T("meta.guide_title");
     else if (r === "exclusive") document.title = T("meta.excl_title");
-    else document.title = T("meta.title");
+    else if (r !== "guides") document.title = T("meta.title");
     if (render.last !== r + a) window.scrollTo(0, 0);
     render.last = r + a;
   }
@@ -491,7 +494,7 @@
   $("#footHome").href = link([]);
   $("#footAbout").textContent = T("foot.about");
   $("#footSecH").textContent = T("foot.sections");
-  $("#footSecL").innerHTML = `<a href="${link(["guide"])}">${esc(T("foot.guide"))}</a><br><a href="${link(["library"])}">${esc(T("foot.library"))}</a><br><a href="${link(["exclusive"])}">${esc(T("foot.exclusive"))}</a><br><a href="${link(["c", "loader"])}">${esc(T("foot.loaders"))}</a>`;
+  $("#footSecL").innerHTML = `<a href="${link(["guide"])}">${esc(T("foot.guide"))}</a><br><a href="${link(["guides", GUIDE_SLUGS[LANG][0]])}">${esc(T("foot.best"))}</a><br><a href="${link(["guides", GUIDE_SLUGS[LANG][1]])}">${esc(T("foot.howto"))}</a><br><a href="${link(["library"])}">${esc(T("foot.library"))}</a><br><a href="${link(["exclusive"])}">${esc(T("foot.exclusive"))}</a><br><a href="${link(["c", "loader"])}">${esc(T("foot.loaders"))}</a>`;
   $("#footSafeH").textContent = T("foot.safety");
   $("#footSafeP").textContent = T("foot.safety_txt");
 
@@ -522,7 +525,7 @@
     const a = e.target.closest("a[href]");
     if (!a || a.target || a.hasAttribute("download") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const href = a.getAttribute("href") || "";
-    if (!href.startsWith("/") || href.startsWith("//") || href.startsWith("/api/") || href.startsWith("/files/")) return;
+    if (!href.startsWith("/") || href.startsWith("//") || href.startsWith("/api/") || href.startsWith("/files/") || /^(\/ru)?\/guides\//.test(href)) return;
     const otherLang = LANG === "ru" ? !/^\/ru(?:\/|$)/.test(href) : /^\/ru(?:\/|$)/.test(href);
     if (otherLang) return; // переход на другой язык — полная загрузка страницы
     e.preventDefault();
