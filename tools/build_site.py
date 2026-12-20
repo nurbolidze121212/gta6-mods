@@ -513,11 +513,20 @@ def build_seo_pages(mods):
         if not noindex:
             sitemap_entries.append((rel_path, lastmod, ru_rel))
 
-    # Главная
+    # Главная. Organization.sameAs связывает бренд VICE MODS с соцсетями — поиск по нику ведёт на сайт
+    same_as = ["https://www.youtube.com/@gta6-mods-vice", "https://github.com/nurbolidze121212/gta6-mods"]
+    org = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": SITE_ORIGIN + "/#org", "name": "VICE MODS", "alternateName": ["GTA 6 Mods", "VICE MODS GTA 6"],
+         "url": SITE_ORIGIN + "/", "sameAs": same_as},
+        {"@type": "WebSite", "@id": SITE_ORIGIN + "/#site", "name": "VICE MODS", "alternateName": "GTA 6 Mods", "url": SITE_ORIGIN + "/",
+         "publisher": {"@id": SITE_ORIGIN + "/#org"},
+         "potentialAction": {"@type": "SearchAction", "target": SITE_ORIGIN + "/search/?q={q}", "query-input": "required name=q"}},
+    ]}
     add_pair(
         "/", "",
-        ("VICE MODS — GTA VI Mods", "GTA VI mods catalog: trainers, loaders, cars, characters, scripts. Instant direct downloads and install guides."),
-        ("VICE MODS — моды для GTA VI", "Каталог модов для GTA VI: трейнеры, загрузчики, машины, персонажи, скрипты. Прямое скачивание и инструкции."),
+        ("VICE MODS — GTA 6 Mods Download (GTA VI)", "GTA 6 mods catalog: mod menus, trainers, loaders, cars, characters, scripts. Instant direct downloads and install guides."),
+        ("VICE MODS — моды GTA 6 скачать (GTA VI)", "Каталог модов GTA 6: мод-меню, трейнеры, загрузчики, машины, персонажи, скрипты. Прямое скачивание и инструкции."),
+        json_en=org, json_ru=org,
     )
     # Категории
     for cid in CAT_NAMES["en"]:
