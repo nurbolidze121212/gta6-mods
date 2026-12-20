@@ -353,8 +353,27 @@ def _write_page(rel_file, content):
 
 
 GUIDE_PATH = {
-    "en": {"best": "/guides/best-gta-6-mods/", "install": "/guides/how-to-install-gta-6-mods/"},
-    "ru": {"best": "/ru/guides/luchshie-mody-gta-6/", "install": "/ru/guides/kak-ustanovit-mody-gta-6/"},
+    "en": {"best": "/guides/best-gta-6-mods/", "install": "/guides/how-to-install-gta-6-mods/",
+           "cars": "/guides/gta-6-car-mods/", "menu": "/guides/gta-6-mod-menu/"},
+    "ru": {"best": "/ru/guides/luchshie-mody-gta-6/", "install": "/ru/guides/kak-ustanovit-mody-gta-6/",
+           "cars": "/ru/guides/mashiny-gta-6/", "menu": "/ru/guides/mod-menyu-gta-6/"},
+}
+# Тематические гайды: категория каталога + свой текст (запросы «GTA 6 car mods», «GTA 6 mod menu»)
+TOPIC = {
+    "cars": {"cat": "vehicles",
+             "en": ("GTA 6 Car Mods — Real Cars Download | VICE MODS", "Download GTA 6 car mods: real-life cars, exclusive Lexus LX570 Hamann and BMW M3 G80, car spawners and tuning. Free, direct downloads.",
+                    "GTA 6 car mods", "Real-life cars, spawners, tuning and car menus for GTA 6 (GTA VI) story mode. The Lexus LX570 Hamann and BMW M3 G80 2022 are made for VICE MODS and exist only here. Each mod page has screenshots, files and install notes.",
+                    "All GTA 6 car mods"),
+             "ru": ("Машины для GTA 6 — моды реальных авто скачать | VICE MODS", "Моды машин для GTA 6: реальные авто, эксклюзивные Lexus LX570 Hamann и BMW M3 G80, спавнеры и тюнинг. Бесплатно, прямое скачивание.",
+                    "Моды машин для GTA 6", "Реальные машины, спавнеры, тюнинг и меню машин для сюжетного режима GTA 6 (GTA VI). Lexus LX570 Hamann и BMW M3 G80 2022 сделаны для VICE MODS и есть только здесь. На странице каждого мода — скриншоты, файлы и инструкция.",
+                    "Все моды машин GTA 6")},
+    "menu": {"cat": "trainer",
+             "en": ("GTA 6 Mod Menu — Trainers Download | VICE MODS", "Download a GTA 6 mod menu or trainer: Grand Theft Menu, ViceX, Viper and more for story mode. Free, direct downloads and install guide.",
+                    "GTA 6 mod menus and trainers", "Mod menus and trainers for GTA 6 (GTA VI) story mode: spawn cars and characters, change weather and time, god mode and more. Most need the VISE loader; the menu opens with F4 or Insert.",
+                    "All GTA 6 mod menus"),
+             "ru": ("Мод-меню GTA 6 — трейнеры скачать | VICE MODS", "Скачать мод-меню и трейнеры для GTA 6: Grand Theft Menu, ViceX, Viper и другие для сюжетки. Бесплатно, прямое скачивание и инструкция.",
+                    "Мод-меню и трейнеры GTA 6", "Мод-меню и трейнеры для сюжетного режима GTA 6 (GTA VI): спавн машин и персонажей, погода и время, бессмертие и многое другое. Большинству нужен загрузчик VISE; меню открывается на F4 или Insert.",
+                    "Все мод-меню GTA 6")},
 }
 GT = {
     "en": {
@@ -478,14 +497,18 @@ def _home_body(mods, lang):
         head = ('<h1>Моды GTA 6 — скачать бесплатно</h1><p>VICE MODS — каталог модов для GTA 6 (GTA VI): мод-меню, трейнеры, '
                 'загрузчики, машины, персонажи и скрипты для ПК и PS5. Прямое скачивание, инструкции, обновление каждые 3 часа.</p>'
                 '<h2>Эксклюзив: машины есть только на VICE MODS</h2><p>Авторские модели реальных машин, которых нет ни на одном другом сайте.</p>')
-        g = (f'<h2>Гайды</h2><ul><li><a href="{pre}{GUIDE_PATH["ru"]["best"]}">Лучшие моды GTA 6</a></li>'
-             f'<li><a href="{pre}{GUIDE_PATH["ru"]["install"]}">Как установить моды GTA 6</a></li></ul>')
+        g = (f'<h2>Гайды</h2><ul><li><a href="{GUIDE_PATH["ru"]["best"]}">Лучшие моды GTA 6</a></li>'
+             f'<li><a href="{GUIDE_PATH["ru"]["install"]}">Как установить моды GTA 6</a></li>'
+             f'<li><a href="{GUIDE_PATH["ru"]["cars"]}">Моды машин GTA 6</a></li>'
+             f'<li><a href="{GUIDE_PATH["ru"]["menu"]}">Мод-меню GTA 6</a></li></ul>')
         return f'<article class="guide">{head}{_mod_list(ex, lang, 10)}<h2>Категории</h2><ul>{cats}</ul>{g}<h2>Популярные моды</h2>{_mod_list(mods, lang, 30)}</article>'
     head = ('<h1>GTA 6 Mods — Free Download</h1><p>VICE MODS is a catalog of GTA 6 (GTA VI) mods: mod menus, trainers, loaders, '
             'cars, characters and scripts for PC and PS5. Direct downloads, install guides, updated every 3 hours.</p>'
             '<h2>Exclusive: cars you can only get on VICE MODS</h2><p>Custom real-life car models you will not find on any other site.</p>')
     g = (f'<h2>Guides</h2><ul><li><a href="{GUIDE_PATH["en"]["best"]}">Best GTA 6 mods</a></li>'
-         f'<li><a href="{GUIDE_PATH["en"]["install"]}">How to install GTA 6 mods</a></li></ul>')
+         f'<li><a href="{GUIDE_PATH["en"]["install"]}">How to install GTA 6 mods</a></li>'
+         f'<li><a href="{GUIDE_PATH["en"]["cars"]}">GTA 6 car mods</a></li>'
+         f'<li><a href="{GUIDE_PATH["en"]["menu"]}">GTA 6 mod menu</a></li></ul>')
     return f'<article class="guide">{head}{_mod_list(ex, lang, 10)}<h2>Categories</h2><ul>{cats}</ul>{g}<h2>Popular mods</h2>{_mod_list(mods, lang, 30)}</article>'
 
 
@@ -507,6 +530,28 @@ def _guide_best(mods, lang):
             f'<p>{t["best_need"].format(install=GUIDE_PATH[lang]["install"])}</p>'
             f'<p>{htmllib.escape(t["best_cats"])} {_cat_links(lang)}</p></article>')
     jld = {"@context": "https://schema.org", "@type": "ItemList", "name": t["best_h1"], "numberOfItems": len(picks),
+           "itemListElement": [{"@type": "ListItem", "position": i, "name": nm, "url": SITE_ORIGIN + f"{pre}/mod/{m['id']}/"}
+                               for i, (m, nm) in enumerate(zip(picks, names), 1)]}
+    return body, jld
+
+
+def _guide_topic(mods, lang, key):
+    """Тематический гайд: эксклюзивы первыми, дальше по скачиваниям внутри категории TOPIC[key]."""
+    tp, t, pre = TOPIC[key], TOPIC[key][lang], ("/ru" if lang == "ru" else "")
+    picks = sorted((m for m in mods if m.get("category") == tp["cat"] and not m.get("adult")),
+                   key=lambda m: (_is_ex(m), m.get("downloads") or 0, m.get("likes") or 0), reverse=True)[:40]
+    names, items = [], []
+    for m in picks:
+        name = ((m.get("ru") or m.get("name")) if lang == "ru" else (m.get("name") or m.get("ru"))) or m["id"]
+        names.append(name)
+        short = _plain(m.get("shortRu") if lang == "ru" and m.get("shortRu") else m.get("short"), 160)
+        tag = f' <span class="tag">{GT[lang]["excl"]}</span>' if _is_ex(m) else ""
+        items.append(f'<li><a href="{pre}/mod/{htmllib.escape(m["id"])}/"><b>{htmllib.escape(name)}</b></a>{tag} {htmllib.escape(short)}</li>')
+    body = (f'<article class="guide"><h1>{htmllib.escape(t[2])}</h1><p>{htmllib.escape(t[3])}</p>'
+            f'<h2>{htmllib.escape(t[4])} ({len(picks)})</h2><ol class="guide-list">{"".join(items)}</ol>'
+            f'<p>{GT[lang]["best_need"].format(install=GUIDE_PATH[lang]["install"])}</p>'
+            f'<p>{htmllib.escape(GT[lang]["best_cats"])} {_cat_links(lang)}</p></article>')
+    jld = {"@context": "https://schema.org", "@type": "ItemList", "name": t[2], "numberOfItems": len(picks),
            "itemListElement": [{"@type": "ListItem", "position": i, "name": nm, "url": SITE_ORIGIN + f"{pre}/mod/{m['id']}/"}
                                for i, (m, nm) in enumerate(zip(picks, names), 1)]}
     return body, jld
@@ -594,6 +639,10 @@ def build_seo_pages(mods):
     gi_en, gi_ru = _guide_install("en"), _guide_install("ru")
     add_pair(GUIDE_PATH["en"]["install"], "", (GT["en"]["inst_title"], GT["en"]["inst_desc"]), (GT["ru"]["inst_title"], GT["ru"]["inst_desc"]),
              gi_en[0], gi_ru[0], json_en=gi_en[1], json_ru=gi_ru[1], ru_rel=GUIDE_PATH["ru"]["install"])
+    for key in TOPIC:
+        g_en, g_ru = _guide_topic(mods, "en", key), _guide_topic(mods, "ru", key)
+        add_pair(GUIDE_PATH["en"][key], "", TOPIC[key]["en"][:2], TOPIC[key]["ru"][:2],
+                 g_en[0], g_ru[0], json_en=g_en[1], json_ru=g_ru[1], ru_rel=GUIDE_PATH["ru"][key])
     # Страницы noindex
     for slug, t_en, t_ru in (
         ("profile", "Profile | VICE MODS", "Профиль | VICE MODS"),

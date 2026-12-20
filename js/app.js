@@ -8,7 +8,7 @@
   const TP = window.tPlural;
   const LANG = window.VM_LANG || "en";
   const PREFIX = LANG === "ru" ? "/ru" : "";
-  const GUIDE_SLUGS = { en: ["best-gta-6-mods", "how-to-install-gta-6-mods"], ru: ["luchshie-mody-gta-6", "kak-ustanovit-mody-gta-6"] }; // статические гайды, порядок совпадает
+  const GUIDE_SLUGS = { en: ["best-gta-6-mods", "how-to-install-gta-6-mods", "gta-6-car-mods", "gta-6-mod-menu"], ru: ["luchshie-mody-gta-6", "kak-ustanovit-mody-gta-6", "mashiny-gta-6", "mod-menyu-gta-6"] }; // статические гайды, порядок совпадает
   const app = $("#app");
   const PER_PAGE = 24;
 
