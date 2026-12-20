@@ -238,13 +238,11 @@
     const banner = (pick && pick.key) ? pick : (b.mobile && b.mobile.key ? b.mobile : null);
     if (!banner || (ADS.places && !ADS.places.includes(place))) return "";
     const k = String(banner.key).replace(/[^a-z0-9]/gi, "");
-    const src = String(ADS.src || "https://www.highperformanceformat.com/{key}/invoke.js").replace("{key}", k);
     const w = +banner.w, h = +banner.h;
-    const doc = `<!DOCTYPE html><html><body style="margin:0;display:flex;justify-content:center"><script>atOptions={key:'${k}',format:'iframe',height:${h},width:${w},params:{}};<\/script><script data-cfasync="false" src="${src.replace(/[<>"']/g, "")}"><\/script></body></html>`;
     const lbl = LANG === "ru" ? "Реклама" : "Advertisement";
     return `<aside class="ad-slot" aria-label="${lbl}"><span class="ad-lbl">${lbl}</span>
       <iframe class="ad-frame" title="${lbl}" width="${w}" height="${h}" style="max-width:100%;border:0;display:block;margin:0 auto" loading="lazy" scrolling="no"
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" srcdoc="${esc(doc)}"></iframe></aside>`;
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="/ad?k=${k}&amp;w=${w}&amp;h=${h}"></iframe></aside>`;
   }
   function fillAds() {
     if (ADS.provider === "adsterra") return;

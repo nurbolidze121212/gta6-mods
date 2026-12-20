@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>ad</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center}</style>
+<script src="/js/data.js"></script>
+</head><body>
+<script>
+// Баннер Adsterra на реальном адресе нашего домена: в srcdoc (about:srcdoc) скрипт сети не видит сайт и не показывает рекламу.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var k = (q.get("k") || "").replace(/[^a-z0-9]/gi, "");
+  var w = +q.get("w") || 320, h = +q.get("h") || 50;
+  var A = window.ADS || {}, b = A.banners || {};
+  var ok = [b.desktop, b.mobile].some(function (x) { return x && x.key === k; });
+  if (!ok) return;
+  var src = String(A.src || "https://www.highperformanceformat.com/{key}/invoke.js").replace("{key}", k).replace(/[<>"']/g, "");
+  window.atOptions = { key: k, format: "iframe", height: h, width: w, params: {} };
+  document.write('<script data-cfasync="false" src="' + src + '"><\/script>');
+})();
+</script>
+</body></html>
