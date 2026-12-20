@@ -7,6 +7,7 @@ window.SHOW_ALL_MODS = false;
 // Реклама: только баннеры, без всплывающих окон, далеко от кнопки «Скачать», не на страницах 18+, профиля и загрузки.
 // Пока client пустой — рекламы нет совсем. AdSense: client = "ca-pub-XXXXXXXXXXXXXXXX", slots — номера блоков из кабинета.
 // Adsterra: key — из кода баннера в кабинете (atOptions.key), src — адрес скрипта из кода баннера, ключ заменён на {key}.
+// A-Ads: provider: "aads", key — номер блока (ad unit id) из a-ads.com, src не нужен.
 // Пустой key — нет рекламы. Только форматы «Banner»: Popunder/Social Bar/Direct Link не подключать.
 window.ADS = {
   provider: "adsterra",

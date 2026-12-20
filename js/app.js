@@ -225,6 +225,7 @@
   const ADS = window.ADS || {};
   function ad(place) {
     if (ADS.provider === "adsterra") return adAdsterra(place);
+    if (ADS.provider === "aads") return adAads(place);
     const slot = ADS.client && ADS.slots && ADS.slots[place];
     if (!slot) return "";
     return `<aside class="ad-slot" aria-label="${LANG === "ru" ? "Реклама" : "Advertisement"}"><span class="ad-lbl">${LANG === "ru" ? "Реклама" : "Advertisement"}</span>
@@ -244,8 +245,21 @@
       <iframe class="ad-frame" title="${lbl}" width="${w}" height="${h}" style="max-width:100%;border:0;display:block;margin:0 auto" loading="lazy" scrolling="no"
         sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="/ad?k=${k}&amp;w=${w}&amp;h=${h}"></iframe></aside>`;
   }
+  // A-Ads: баннер — их собственная страница в iframe, key = номер блока (ad unit id) из кабинета a-ads.com
+  function adAads(place) {
+    const b = ADS.banners || {};
+    const pick = window.innerWidth < 760 ? b.mobile : b.desktop;
+    const banner = (pick && pick.key) ? pick : (b.mobile && b.mobile.key ? b.mobile : null);
+    if (!banner || (ADS.places && !ADS.places.includes(place))) return "";
+    const id = String(banner.key).replace(/\D/g, "");
+    const w = +banner.w, h = +banner.h;
+    const lbl = LANG === "ru" ? "Реклама" : "Advertisement";
+    return `<aside class="ad-slot" aria-label="${lbl}"><span class="ad-lbl">${lbl}</span>
+      <iframe class="ad-frame" title="${lbl}" data-aa="${id}" width="${w}" height="${h}" style="max-width:100%;border:0;display:block;margin:0 auto;background:transparent" loading="lazy" scrolling="no"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="https://ad.a-ads.com/${id}?size=${w}x${h}"></iframe></aside>`;
+  }
   function fillAds() {
-    if (ADS.provider === "adsterra") return;
+    if (ADS.provider === "adsterra" || ADS.provider === "aads") return;
     const slots = $$(".ad-slot ins.adsbygoogle:not([data-adsbygoogle-status])");
     if (!slots.length) return;
     if (!window.__adsLoaded) {
