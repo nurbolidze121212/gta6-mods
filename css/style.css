@@ -240,7 +240,8 @@ select.sel { height: 33px; border: 1px solid var(--line); border-radius: 5px; ba
 
 /* toast + lightbox */
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); opacity: 0; z-index: 99; background: #1d1424; color: #fff; padding: 11px 18px; border-radius: 6px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); transition: .25s; max-width: 92vw; pointer-events: none; border-left: 4px solid var(--acc); }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast a { color: #ffb86b; }
 .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(8, 2, 12, .94); display: grid; place-items: center; cursor: zoom-out; }
 .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 6px; }
 

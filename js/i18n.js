@@ -94,7 +94,7 @@
       "dl.source_gh": "GitHub source code",
       "dl.github": "releases on author's GitHub",
       "dl.on_site": "file on {site}",
-      "dl.started": "Downloading: <b>{name}</b>",
+      "dl.started": "Downloading: <b>{name}</b><br>📢 <a href=\"https://t.me/vicemods_gta6\" target=\"_blank\" rel=\"noopener\">New mods daily — Telegram @vicemods_gta6</a>",
       "dl.missing": "This mod's file hasn't been uploaded to the site yet",
 
       "mod.not_found": "Mod not found",
@@ -425,7 +425,7 @@
       "dl.source_gh": "исходный код с GitHub",
       "dl.github": "релизы на GitHub автора",
       "dl.on_site": "файл на {site}",
-      "dl.started": "Скачивание: <b>{name}</b>",
+      "dl.started": "Скачивание: <b>{name}</b><br>📢 <a href=\"https://t.me/vicemods_gta6\" target=\"_blank\" rel=\"noopener\">Новые моды каждый день — Telegram @vicemods_gta6</a>",
       "dl.missing": "Файл этого мода ещё не загружен на сайт",
 
       "mod.not_found": "Мод не найден",
