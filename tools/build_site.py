@@ -457,6 +457,36 @@ def _best_picks(mods, n=10):
     return ([m for m in mods if _is_ex(m)][:1] + rest)[:n]
 
 
+def _mod_list(mods, lang, n):
+    """Статичный список ссылок на моды (для главной и категорий), самые скачиваемые сверху."""
+    pre = "/ru" if lang == "ru" else ""
+    top = sorted((m for m in mods if not m.get("adult")), key=lambda m: (_is_ex(m), m.get("downloads") or 0), reverse=True)[:n]
+    li = []
+    for m in top:
+        name = ((m.get("ru") or m.get("name")) if lang == "ru" else (m.get("name") or m.get("ru"))) or m["id"]
+        li.append(f'<li><a href="{pre}/mod/{htmllib.escape(m["id"])}/">{htmllib.escape(name.strip())}</a></li>')
+    return f'<ul class="guide-list">{"".join(li)}</ul>'
+
+
+def _home_body(mods, lang):
+    pre = "/ru" if lang == "ru" else ""
+    ex = [m for m in mods if _is_ex(m)]
+    cats = "".join(f'<li><a href="{pre}/c/{c}/">{htmllib.escape(n)}</a></li>' for c, n in CAT_NAMES[lang].items())
+    if lang == "ru":
+        head = ('<h1>Моды GTA 6 — скачать бесплатно</h1><p>VICE MODS — каталог модов для GTA 6 (GTA VI): мод-меню, трейнеры, '
+                'загрузчики, машины, персонажи и скрипты для ПК и PS5. Прямое скачивание, инструкции, обновление каждые 3 часа.</p>'
+                '<h2>Эксклюзив: машины есть только на VICE MODS</h2><p>Авторские модели реальных машин, которых нет ни на одном другом сайте.</p>')
+        g = (f'<h2>Гайды</h2><ul><li><a href="{pre}{GUIDE_PATH["ru"]["best"]}">Лучшие моды GTA 6</a></li>'
+             f'<li><a href="{pre}{GUIDE_PATH["ru"]["install"]}">Как установить моды GTA 6</a></li></ul>')
+        return f'<article class="guide">{head}{_mod_list(ex, lang, 10)}<h2>Категории</h2><ul>{cats}</ul>{g}<h2>Популярные моды</h2>{_mod_list(mods, lang, 30)}</article>'
+    head = ('<h1>GTA 6 Mods — Free Download</h1><p>VICE MODS is a catalog of GTA 6 (GTA VI) mods: mod menus, trainers, loaders, '
+            'cars, characters and scripts for PC and PS5. Direct downloads, install guides, updated every 3 hours.</p>'
+            '<h2>Exclusive: cars you can only get on VICE MODS</h2><p>Custom real-life car models you will not find on any other site.</p>')
+    g = (f'<h2>Guides</h2><ul><li><a href="{GUIDE_PATH["en"]["best"]}">Best GTA 6 mods</a></li>'
+         f'<li><a href="{GUIDE_PATH["en"]["install"]}">How to install GTA 6 mods</a></li></ul>')
+    return f'<article class="guide">{head}{_mod_list(ex, lang, 10)}<h2>Categories</h2><ul>{cats}</ul>{g}<h2>Popular mods</h2>{_mod_list(mods, lang, 30)}</article>'
+
+
 def _guide_best(mods, lang):
     """Гайд «Лучшие моды» (порядок — _best_picks)."""
     t, pre = GT[lang], ("/ru" if lang == "ru" else "")
@@ -526,17 +556,19 @@ def build_seo_pages(mods):
         "/", "",
         ("VICE MODS — GTA 6 Mods Download (GTA VI)", "GTA 6 mods catalog: mod menus, trainers, loaders, cars, characters, scripts. Instant direct downloads and install guides."),
         ("VICE MODS — моды GTA 6 скачать (GTA VI)", "Каталог модов GTA 6: мод-меню, трейнеры, загрузчики, машины, персонажи, скрипты. Прямое скачивание и инструкции."),
-        json_en=org, json_ru=org,
+        _home_body(mods, "en"), _home_body(mods, "ru"), json_en=org, json_ru=org,
     )
-    # Категории
+    # Категории: статичный список модов, чтобы страница не была пустой для поисковика (SPA рисует свою поверх)
     for cid in CAT_NAMES["en"]:
-        cnt = sum(1 for m in mods if m.get("category") == cid)
+        in_cat = [m for m in mods if m.get("category") == cid]
+        cnt = len(in_cat)
         cn_en, cn_ru = CAT_NAMES["en"][cid], CAT_NAMES["ru"][cid]
         add_pair(
             f"/c/{cid}/", "",
-            (f"{cn_en} mods for GTA VI | VICE MODS", f"Download {cnt} {cn_en.lower()} mods for GTA VI. Direct downloads and install guides."),
-            (f"Моды «{cn_ru}» для GTA VI | VICE MODS", f"Скачать {cnt} модов категории «{cn_ru}» для GTA VI. Прямое скачивание и инструкции."),
-            f'<h1>{htmllib.escape(cn_en)}</h1>', f'<h1>{htmllib.escape(cn_ru)}</h1>',
+            (f"{cn_en} mods for GTA 6 | VICE MODS", f"Download {cnt} {cn_en.lower()} mods for GTA 6 (GTA VI). Direct downloads and install guides."),
+            (f"Моды «{cn_ru}» для GTA 6 | VICE MODS", f"Скачать {cnt} модов категории «{cn_ru}» для GTA 6 (GTA VI). Прямое скачивание и инструкции."),
+            f'<h1>{htmllib.escape(cn_en)} mods for GTA 6</h1>' + _mod_list(in_cat, "en", 60),
+            f'<h1>Моды «{htmllib.escape(cn_ru)}» для GTA 6</h1>' + _mod_list(in_cat, "ru", 60),
         )
     # Новости, гайд, эксклюзивы
     add_pair("/news/", "",
@@ -548,9 +580,10 @@ def build_seo_pages(mods):
              ("Как ставить моды GTA VI | VICE MODS", "Пошаговая инструкция по установке загрузчика VISE, плагинов .asi, скриптов .luau и машин для GTA VI."),
              "<h1>How to install GTA VI mods</h1>", "<h1>Как ставить моды GTA VI</h1>")
     add_pair("/exclusive/", "",
-             ("Exclusive VICE MODS Cars | VICE MODS", "Custom real-life car models made exclusively for VICE MODS. Direct downloads for GTA VI."),
-             ("Эксклюзивные машины VICE MODS | VICE MODS", "Авторские модели реальных машин для GTA VI, сделанные специально для VICE MODS."),
-             "<h1>Exclusive VICE MODS Cars</h1>", "<h1>Эксклюзивные машины VICE MODS</h1>")
+             ("Exclusive GTA 6 Car Mods — only on VICE MODS", "Real-life car mods for GTA 6 you can only download on VICE MODS: Lexus LX570 Hamann, BMW M3 G80 and more."),
+             ("Эксклюзивные машины для GTA 6 — только на VICE MODS", "Моды реальных машин для GTA 6, которые можно скачать только на VICE MODS: Lexus LX570 Hamann, BMW M3 G80 и другие."),
+             "<h1>Exclusive GTA 6 car mods — only on VICE MODS</h1><p>These car models are made for VICE MODS and are not available on any other site.</p>" + _mod_list([m for m in mods if _is_ex(m)], "en", 20),
+             "<h1>Эксклюзивные машины для GTA 6 — только на VICE MODS</h1><p>Эти модели сделаны для VICE MODS, на других сайтах их нет.</p>" + _mod_list([m for m in mods if _is_ex(m)], "ru", 20))
     # Гайды для поиска «best GTA 6 mods» и «how to install GTA 6 mods» (свои slug в RU)
     gb_en, gb_ru = _guide_best(mods, "en"), _guide_best(mods, "ru")
     add_pair(GUIDE_PATH["en"]["best"], "", (GT["en"]["best_title"], GT["en"]["best_desc"]), (GT["ru"]["best_title"], GT["ru"]["best_desc"]),
