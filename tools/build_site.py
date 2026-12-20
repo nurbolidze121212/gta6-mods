@@ -578,7 +578,8 @@ def build_seo_pages(mods):
     add_pair("/guide/", "",
              ("How to Install GTA VI Mods | VICE MODS", "Step-by-step guide to installing VISE loader, .asi plugins, .luau scripts, and car mods for GTA VI."),
              ("Как ставить моды GTA VI | VICE MODS", "Пошаговая инструкция по установке загрузчика VISE, плагинов .asi, скриптов .luau и машин для GTA VI."),
-             "<h1>How to install GTA VI mods</h1>", "<h1>Как ставить моды GTA VI</h1>")
+             "<h1>How to install GTA VI mods</h1>", "<h1>Как ставить моды GTA VI</h1>",
+             noindex=True)  # дубль гайда /guides/how-to-install-gta-6-mods/ — в поиск идёт только он
     add_pair("/exclusive/", "",
              ("Exclusive GTA 6 Car Mods — only on VICE MODS", "Real-life car mods for GTA 6 you can only download on VICE MODS: Lexus LX570 Hamann, BMW M3 G80 and more."),
              ("Эксклюзивные машины для GTA 6 — только на VICE MODS", "Моды реальных машин для GTA 6, которые можно скачать только на VICE MODS: Lexus LX570 Hamann, BMW M3 G80 и другие."),
