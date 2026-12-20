@@ -354,9 +354,11 @@ def _write_page(rel_file, content):
 
 GUIDE_PATH = {
     "en": {"best": "/guides/best-gta-6-mods/", "install": "/guides/how-to-install-gta-6-mods/",
-           "cars": "/guides/gta-6-car-mods/", "menu": "/guides/gta-6-mod-menu/"},
+           "cars": "/guides/gta-6-car-mods/", "menu": "/guides/gta-6-mod-menu/",
+           "graphics": "/guides/gta-6-graphics-mods/", "scripts": "/guides/gta-6-scripts/"},
     "ru": {"best": "/ru/guides/luchshie-mody-gta-6/", "install": "/ru/guides/kak-ustanovit-mody-gta-6/",
-           "cars": "/ru/guides/mashiny-gta-6/", "menu": "/ru/guides/mod-menyu-gta-6/"},
+           "cars": "/ru/guides/mashiny-gta-6/", "menu": "/ru/guides/mod-menyu-gta-6/",
+           "graphics": "/ru/guides/grafika-gta-6/", "scripts": "/ru/guides/skripty-gta-6/"},
 }
 # Тематические гайды: категория каталога + свой текст (запросы «GTA 6 car mods», «GTA 6 mod menu»)
 TOPIC = {
@@ -374,6 +376,20 @@ TOPIC = {
              "ru": ("Мод-меню GTA 6 — трейнеры скачать | VICE MODS", "Скачать мод-меню и трейнеры для GTA 6: Grand Theft Menu, ViceX, Viper и другие для сюжетки. Бесплатно, прямое скачивание и инструкция.",
                     "Мод-меню и трейнеры GTA 6", "Мод-меню и трейнеры для сюжетного режима GTA 6 (GTA VI): спавн машин и персонажей, погода и время, бессмертие и многое другое. Большинству нужен загрузчик VISE; меню открывается на F4 или Insert.",
                     "Все мод-меню GTA 6")},
+    "graphics": {"cat": "graphics",
+                 "en": ("GTA 6 Graphics Mods & FPS Boost | VICE MODS", "GTA 6 graphics mods: 60 FPS patches, HDR, visual fixes and optimization for PC runners. Free, direct downloads and install guide.",
+                        "GTA 6 graphics mods and FPS boost", "Graphics and performance mods for GTA 6 (GTA VI): 60 FPS patches, HDR, visual fixes, weather and optimization. Test one at a time and keep a backup of your runner folder.",
+                        "All GTA 6 graphics mods"),
+                 "ru": ("Графика GTA 6 — моды и повышение FPS | VICE MODS", "Моды графики для GTA 6: патчи на 60 FPS, HDR, исправления картинки и оптимизация для раннеров на ПК. Бесплатно, прямое скачивание и инструкция.",
+                        "Моды графики и FPS для GTA 6", "Моды на графику и производительность GTA 6 (GTA VI): патчи 60 FPS, HDR, исправления картинки, погода и оптимизация. Ставь по одному и держи копию папки раннера.",
+                        "Все моды графики GTA 6")},
+    "scripts": {"cat": "scripts",
+                "en": ("GTA 6 Scripts — Luau & ASI Mods Download | VICE MODS", "Download GTA 6 scripts: Luau scripts for VISE and ASI plugins that add gameplay, HUD, jobs and features to story mode. Free, direct downloads.",
+                       "GTA 6 scripts", "Scripts add new gameplay to GTA 6 (GTA VI) story mode: HUD tweaks, jobs, police, phone apps and more. Most are Luau scripts for the VISE loader (scripts folder) or .asi plugins (plugins folder).",
+                       "All GTA 6 scripts"),
+                "ru": ("Скрипты GTA 6 — моды Luau и ASI скачать | VICE MODS", "Скачать скрипты для GTA 6: скрипты Luau для VISE и плагины ASI, которые добавляют геймплей, интерфейс, работы и новые функции в сюжетку. Бесплатно, прямое скачивание.",
+                       "Скрипты для GTA 6", "Скрипты добавляют новый геймплей в сюжетный режим GTA 6 (GTA VI): интерфейс, работы, полиция, приложения в телефоне и многое другое. Большинство — скрипты Luau для загрузчика VISE (папка scripts) или плагины .asi (папка plugins).",
+                       "Все скрипты GTA 6")},
 }
 GT = {
     "en": {
@@ -499,16 +515,14 @@ def _home_body(mods, lang):
                 '<h2>Эксклюзив: машины есть только на VICE MODS</h2><p>Авторские модели реальных машин, которых нет ни на одном другом сайте.</p>')
         g = (f'<h2>Гайды</h2><ul><li><a href="{GUIDE_PATH["ru"]["best"]}">Лучшие моды GTA 6</a></li>'
              f'<li><a href="{GUIDE_PATH["ru"]["install"]}">Как установить моды GTA 6</a></li>'
-             f'<li><a href="{GUIDE_PATH["ru"]["cars"]}">Моды машин GTA 6</a></li>'
-             f'<li><a href="{GUIDE_PATH["ru"]["menu"]}">Мод-меню GTA 6</a></li></ul>')
+             + "".join(f'<li><a href="{GUIDE_PATH["ru"][k]}">{htmllib.escape(TOPIC[k]["ru"][2])}</a></li>' for k in TOPIC) + '</ul>')
         return f'<article class="guide">{head}{_mod_list(ex, lang, 10)}<h2>Категории</h2><ul>{cats}</ul>{g}<h2>Популярные моды</h2>{_mod_list(mods, lang, 30)}</article>'
     head = ('<h1>GTA 6 Mods — Free Download</h1><p>VICE MODS is a catalog of GTA 6 (GTA VI) mods: mod menus, trainers, loaders, '
             'cars, characters and scripts for PC and PS5. Direct downloads, install guides, updated every 3 hours.</p>'
             '<h2>Exclusive: cars you can only get on VICE MODS</h2><p>Custom real-life car models you will not find on any other site.</p>')
     g = (f'<h2>Guides</h2><ul><li><a href="{GUIDE_PATH["en"]["best"]}">Best GTA 6 mods</a></li>'
          f'<li><a href="{GUIDE_PATH["en"]["install"]}">How to install GTA 6 mods</a></li>'
-         f'<li><a href="{GUIDE_PATH["en"]["cars"]}">GTA 6 car mods</a></li>'
-         f'<li><a href="{GUIDE_PATH["en"]["menu"]}">GTA 6 mod menu</a></li></ul>')
+         + "".join(f'<li><a href="{GUIDE_PATH["en"][k]}">{htmllib.escape(TOPIC[k]["en"][2])}</a></li>' for k in TOPIC) + '</ul>')
     return f'<article class="guide">{head}{_mod_list(ex, lang, 10)}<h2>Categories</h2><ul>{cats}</ul>{g}<h2>Popular mods</h2>{_mod_list(mods, lang, 30)}</article>'
 
 
