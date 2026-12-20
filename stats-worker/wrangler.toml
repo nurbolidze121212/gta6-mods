@@ -1,0 +1,9 @@
+name = "vice-mods-stats"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vice-mods-stats"
+database_id = "4ccb9a7e-75ca-4ee8-bbab-5074d2a65782"

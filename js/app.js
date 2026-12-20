@@ -167,6 +167,7 @@
   function download(id, fileName, url) {
     const m = byId[id]; if (!m) return;
     const d = dl(); d[id] = Date.now(); store.set("dl", d); updateLibCount();
+    try { navigator.sendBeacon("https://vice-mods-stats.nurbolzhman.workers.dev/dl?id=" + encodeURIComponent(id)); } catch (e) {} // счётчик скачиваний (stats-worker/)
     if (url) { fire(url); return toast(`${I("download")} ${T("dl.started", { name: esc(fileName || url.split("/").pop()) })}`); }
     const local = fileName ? m.local.find(p => p.split("/").pop() === fileName) : m.local[0];
     if (local) { fire(local, local.split("/").pop()); return toast(`${I("download")} ${T("dl.started", { name: esc(local.split("/").pop()) })}`); }
