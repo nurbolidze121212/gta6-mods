@@ -447,13 +447,21 @@ def _cat_links(lang):
     return " · ".join(f'<a href="{pre}/c/{c}/">{htmllib.escape(n)}</a>' for c, n in CAT_NAMES[lang].items())
 
 
-def _guide_best(mods, lang):
-    """Гайд «Лучшие моды»: эксклюзив VICE MODS первым, дальше по скачиваниям (лайки, дата — при равенстве). 18+ не берём."""
-    t, pre = GT[lang], ("/ru" if lang == "ru" else "")
-    is_ex = lambda m: bool(m.get("exclusive")) or str(m["id"]).startswith("vx-")
-    rest = sorted((m for m in mods if not m.get("adult") and not is_ex(m)),
+_is_ex = lambda m: bool(m.get("exclusive")) or str(m["id"]).startswith("vx-")
+
+
+def _best_picks(mods, n=10):
+    """Эксклюзив VICE MODS первым, дальше по скачиваниям (лайки, дата — при равенстве). 18+ не берём."""
+    rest = sorted((m for m in mods if not m.get("adult") and not _is_ex(m)),
                   key=lambda m: (m.get("downloads") or 0, m.get("likes") or 0, m.get("date") or ""), reverse=True)
-    picks = ([m for m in mods if is_ex(m)][:1] + rest)[:10]
+    return ([m for m in mods if _is_ex(m)][:1] + rest)[:n]
+
+
+def _guide_best(mods, lang):
+    """Гайд «Лучшие моды» (порядок — _best_picks)."""
+    t, pre = GT[lang], ("/ru" if lang == "ru" else "")
+    is_ex = _is_ex
+    picks = _best_picks(mods)
     names, items = [], []
     for m in picks:
         name = ((m.get("ru") or m.get("name")) if lang == "ru" else (m.get("name") or m.get("ru"))) or m["id"]
@@ -609,7 +617,40 @@ def build_seo_pages(mods):
     _write_page("sitemap.xml", "\n".join(sm) + "\n")
 
     # robots.txt
-    _write_page("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {SITE_ORIGIN}/sitemap.xml\n")
+    # ИИ-поисковики пускаем явно: у бота со своей группой правила "*" не действуют, поэтому /api/ закрываем и им
+    ai_bots = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+               "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "YandexBot")
+    robots = "".join(f"User-agent: {b}\n" for b in ai_bots) + "Allow: /\nDisallow: /api/\n\n"
+    _write_page("robots.txt", robots + f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_ORIGIN}/sitemap.xml\n")
+
+    # llms.txt — краткая карта сайта для ИИ-ассистентов (llmstxt.org)
+    S = SITE_ORIGIN
+    top = "\n".join(f"- [{(m.get('name') or m.get('ru') or m['id']).strip()}]({S}/mod/{m['id']}/): "
+                    f"{_plain(m.get('short') or m.get('description') or '', 140)}" for m in _best_picks(mods))
+    cats = "\n".join(f"- [{n}]({S}/c/{c}/)" for c, n in CAT_NAMES["en"].items())
+    _write_page("llms.txt", f"""# VICE MODS
+
+> VICE MODS ({S}) is a free catalog of GTA 6 (GTA VI) mods: mod menus, trainers, script loaders, vehicles, characters, weapons and gameplay mods for PC and PS5. Every mod has its own page with screenshots, versions, install instructions and a direct download. Updated automatically every 3 hours. English and Russian ({S}/ru/).
+
+Exclusive: the VICE MODS CarPack (Lexus LX570 Hamann + BMW M3 G80) is available only on {S}/mod/vx-carpack-lx570-m3/
+
+## Guides
+- [Best GTA 6 mods]({S}/guides/best-gta-6-mods/): ranked top mods by downloads
+- [How to install GTA 6 mods]({S}/guides/how-to-install-gta-6-mods/): step-by-step install, safety tips, FAQ
+- [Лучшие моды GTA 6]({S}/ru/guides/luchshie-mody-gta-6/)
+- [Как установить моды GTA 6]({S}/ru/guides/kak-ustanovit-mody-gta-6/)
+
+## Top mods
+{top}
+
+## Categories
+{cats}
+
+## Optional
+- [All mods]({S}/all/)
+- [News]({S}/news/)
+- [Sitemap]({S}/sitemap.xml)
+""")
     print("SEO: %d URL в sitemap.xml (%d пар EN/RU), SITE_ORIGIN=%s" % (len(sitemap_entries) * 2, len(sitemap_entries), SITE_ORIGIN))
 
 
