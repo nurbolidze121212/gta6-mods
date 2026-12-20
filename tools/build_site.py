@@ -338,6 +338,8 @@ def _page_html(tpl, lang, rel_path, title, desc, body_html="", og_img="", noinde
     out = re.sub(r"<title>.*?</title>", "", out, count=1, flags=re.S)
     out = re.sub(r'<meta name="description" content="[^"]*">', "", out, count=1)
     out = out.replace("</head>", "\n".join(tags) + "\n</head>", 1)
+    if adult:  # AdSense запрещает рекламу рядом с контентом 18+
+        out = re.sub(r'<script async src="https://pagead2\.googlesyndication\.com[^>]*></script>\n?', "", out, count=1)
     if body_html:
         out = out.replace('<main id="app" class="wrap"></main>', f'<main id="app" class="wrap">{body_html}</main>', 1)
     return out
