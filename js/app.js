@@ -233,8 +233,8 @@
     return `<aside class="ad-slot" aria-label="${LANG === "ru" ? "Реклама" : "Advertisement"}"><span class="ad-lbl">${LANG === "ru" ? "Реклама" : "Advertisement"}</span>
       <ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ADS.client)}" data-ad-slot="${esc(slot)}" data-ad-format="horizontal" data-full-width-responsive="true"></ins></aside>`;
   }
-  // Adsterra: баннер в изолированном iframe (sandbox без allow-top-navigation —
-  // реклама не может перенаправить страницу сайта, клик открывает новую вкладку)
+  // Adsterra: баннер в iframe. allow-same-origin нужен: без него скрипт сети не показывает рекламу
+  // (проверено 21.12.2026). Цена: скрипт сети получает доступ к нашему origin — решение владельца сайта.
   function adAdsterra(place, size) {
     const b = ADS.banners || {};
     const pick = size === "rect" ? b.rect : window.innerWidth < 760 ? b.mobile : b.desktop;
@@ -245,7 +245,7 @@
     const lbl = LANG === "ru" ? "Реклама" : "Advertisement";
     return `<aside class="ad-slot" aria-label="${lbl}"><span class="ad-lbl">${lbl}</span>
       <iframe class="ad-frame" title="${lbl}" width="${w}" height="${h}" style="max-width:100%;border:0;display:block;margin:0 auto" loading="lazy" scrolling="no"
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" src="/ad?k=${k}&amp;w=${w}&amp;h=${h}"></iframe></aside>`;
+        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" src="/ad?k=${k}&amp;w=${w}&amp;h=${h}"></iframe></aside>`;
   }
   // A-Ads: баннер — их собственная страница в iframe, key = номер блока (ad unit id) из кабинета a-ads.com
   function adAads(place) {
