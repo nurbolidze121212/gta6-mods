@@ -10,7 +10,7 @@
   var k = (q.get("k") || "").replace(/[^a-z0-9]/gi, "");
   var w = +q.get("w") || 320, h = +q.get("h") || 50;
   var A = window.ADS || {}, b = A.banners || {};
-  var ok = [b.desktop, b.mobile].some(function (x) { return x && x.key === k; });
+  var ok = [b.desktop, b.mobile, b.rect].some(function (x) { return x && x.key === k; });
   if (!ok) return;
   var src = String(A.src || "https://www.highperformanceformat.com/{key}/invoke.js").replace("{key}", k).replace(/[<>"']/g, "");
   window.atOptions = { key: k, format: "iframe", height: h, width: w, params: {} };

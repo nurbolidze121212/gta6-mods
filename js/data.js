@@ -16,6 +16,7 @@ window.ADS = {
   banners: {
     desktop: { key: "44e9ffc1f48cd5638af0e3aad48c4d8c", w: 728, h: 90 },
     mobile:  { key: "2ac9a3f729fb0f7a4efd01c942c31822", w: 320, h: 50 },
+    rect:    { key: "3448e3472bb87dbf4c372cf1fab96b07", w: 300, h: 250 },
   },
 };
 

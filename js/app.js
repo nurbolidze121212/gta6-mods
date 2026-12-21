@@ -219,13 +219,14 @@
       <section class="sec"><div class="sec-h"><h2>${esc(T("home.latest"))}</h2><a class="all" href="${link(["all"], { sort: "new" })}">${esc(T("home.all"))}</a></div>${grid(latest)}</section>
       ${ad("home")}
       ${req.length ? `<section class="sec"><div class="sec-h"><h2>${esc(T("home.start"))}</h2><a class="all" href="${link(["guide"])}">${esc(T("home.guide_link"))}</a></div>${grid(req)}</section>` : ""}
-      <section class="sec"><div class="sec-h"><h2>${esc(T("home.top"))}</h2><a class="all" href="${link(["all"], { sort: "top" })}">${esc(T("home.all"))}</a></div>${grid(top)}</section>`;
+      <section class="sec"><div class="sec-h"><h2>${esc(T("home.top"))}</h2><a class="all" href="${link(["all"], { sort: "top" })}">${esc(T("home.all"))}</a></div>${grid(top)}</section>
+      ${ad("home", "rect")}`;
   }
 
   // ---------------- реклама (баннеры) ----------------
   const ADS = window.ADS || {};
-  function ad(place) {
-    if (ADS.provider === "adsterra") return adAdsterra(place);
+  function ad(place, size) {
+    if (ADS.provider === "adsterra") return adAdsterra(place, size);
     if (ADS.provider === "aads") return adAads(place);
     const slot = ADS.client && ADS.slots && ADS.slots[place];
     if (!slot) return "";
@@ -234,9 +235,9 @@
   }
   // Adsterra: баннер в изолированном iframe (sandbox без allow-top-navigation —
   // реклама не может перенаправить страницу сайта, клик открывает новую вкладку)
-  function adAdsterra(place) {
+  function adAdsterra(place, size) {
     const b = ADS.banners || {};
-    const pick = window.innerWidth < 760 ? b.mobile : b.desktop;
+    const pick = size === "rect" ? b.rect : window.innerWidth < 760 ? b.mobile : b.desktop;
     const banner = (pick && pick.key) ? pick : (b.mobile && b.mobile.key ? b.mobile : null);
     if (!banner || (ADS.places && !ADS.places.includes(place))) return "";
     const k = String(banner.key).replace(/[^a-z0-9]/gi, "");
@@ -292,7 +293,7 @@
       <div class="toolbar"><h1>${esc(title)}<small>${esc(files(items.length))}</small></h1>
         <div class="seg">${sortBtn("new", T("list.sort_new"))}${sortBtn("top", T("list.sort_top"))}${sortBtn("rating", T("list.sort_rating"))}${sortBtn("az", T("list.sort_az"))}</div>
         ${window.SHOW_ALL_MODS ? `<label class="chk" style="margin:0"><input type="checkbox" data-have ${q.have === "1" ? "checked" : ""}> ${esc(T("list.only_direct"))}</label>` : ""}</div>
-      ${grid(shown)}${pager}${ad("list")}`;
+      ${ad("list")}${grid(shown)}${pager}${ad("list", "rect")}`;
   }
 
   function dlSub(m, size) {
@@ -374,6 +375,7 @@
           </div>
           ${m.adult ? "" : ad("mod")}
           ${similar.length ? `<section class="sec"><div class="sec-h"><h2>${esc(T("mod.similar"))}</h2><a class="all" href="${link(["c", m.category])}">${esc(T("mod.all_in", { cat: catName(m.category) }))}</a></div>${grid(similar)}</section>` : ""}
+          ${m.adult ? "" : ad("mod", "rect")}
         </section>
       </div>`;
   }
