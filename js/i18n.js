@@ -15,7 +15,7 @@
       "meta.guide_title": "How to Install GTA VI Mods | VICE MODS",
       "meta.guide_desc": "Step-by-step guide to installing VISE loader, .asi plugins, .luau scripts, and car mods for GTA VI.",
       "meta.excl_title": "Exclusive VICE MODS Cars | VICE MODS",
-      "meta.excl_desc": "Custom real-life car models made exclusively for VICE MODS. Direct downloads for GTA VI.",
+      "meta.excl_desc": "Real cars ported to GTA VI by VICE MODS. Direct downloads for GTA VI.",
 
       "nav.home_aria": "VICE MODS — home",
       "nav.search_ph": "Search mods…",
@@ -346,7 +346,7 @@
       "meta.guide_title": "Как ставить моды GTA VI | VICE MODS",
       "meta.guide_desc": "Пошаговая инструкция по установке загрузчика VISE, плагинов .asi, скриптов .luau и машин для GTA VI.",
       "meta.excl_title": "Эксклюзивные машины VICE MODS | VICE MODS",
-      "meta.excl_desc": "Авторские модели реальных машин для GTA VI, сделанные специально для VICE MODS.",
+      "meta.excl_desc": "Реальные машины, которые VICE MODS перенёс в GTA VI.",
 
       "nav.home_aria": "VICE MODS — на главную",
       "nav.search_ph": "Поиск модов…",

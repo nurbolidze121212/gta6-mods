@@ -354,10 +354,10 @@ def _write_page(rel_file, content):
 
 
 GUIDE_PATH = {
-    "en": {"best": "/guides/best-gta-6-mods/", "install": "/guides/how-to-install-gta-6-mods/",
+    "en": {"best": "/guides/best-gta-6-mods/", "install": "/guides/how-to-install-gta-6-mods/", "fix": "/guides/gta-6-mods-not-working/",
            "cars": "/guides/gta-6-car-mods/", "menu": "/guides/gta-6-mod-menu/",
            "graphics": "/guides/gta-6-graphics-mods/", "scripts": "/guides/gta-6-scripts/"},
-    "ru": {"best": "/ru/guides/luchshie-mody-gta-6/", "install": "/ru/guides/kak-ustanovit-mody-gta-6/",
+    "ru": {"best": "/ru/guides/luchshie-mody-gta-6/", "install": "/ru/guides/kak-ustanovit-mody-gta-6/", "fix": "/ru/guides/mody-gta-6-ne-rabotayut/",
            "cars": "/ru/guides/mashiny-gta-6/", "menu": "/ru/guides/mod-menyu-gta-6/",
            "graphics": "/ru/guides/grafika-gta-6/", "scripts": "/ru/guides/skripty-gta-6/"},
 }
@@ -365,10 +365,10 @@ GUIDE_PATH = {
 TOPIC = {
     "cars": {"cat": "vehicles",
              "en": ("GTA 6 Car Mods — Real Cars Download | VICE MODS", "Download GTA 6 car mods: real-life cars, exclusive Lexus LX570 Hamann and BMW M3 G80, car spawners and tuning. Free, direct downloads.",
-                    "GTA 6 car mods", "Real-life cars, spawners, tuning and car menus for GTA 6 (GTA VI) story mode. The Lexus LX570 Hamann and BMW M3 G80 2022 are made for VICE MODS and exist only here. Each mod page has screenshots, files and install notes.",
+                    "GTA 6 car mods", "Real-life cars, spawners, tuning and car menus for GTA 6 (GTA VI) story mode. The Lexus LX570 Hamann and BMW M3 G80 2022 were ported to GTA 6 by VICE MODS. Each mod page has screenshots, files and install notes.",
                     "All GTA 6 car mods"),
              "ru": ("Машины для GTA 6 — моды реальных авто скачать | VICE MODS", "Моды машин для GTA 6: реальные авто, эксклюзивные Lexus LX570 Hamann и BMW M3 G80, спавнеры и тюнинг. Бесплатно, прямое скачивание.",
-                    "Моды машин для GTA 6", "Реальные машины, спавнеры, тюнинг и меню машин для сюжетного режима GTA 6 (GTA VI). Lexus LX570 Hamann и BMW M3 G80 2022 сделаны для VICE MODS и есть только здесь. На странице каждого мода — скриншоты, файлы и инструкция.",
+                    "Моды машин для GTA 6", "Реальные машины, спавнеры, тюнинг и меню машин для сюжетного режима GTA 6 (GTA VI). Lexus LX570 Hamann и BMW M3 G80 2022 перенесены в GTA 6 командой VICE MODS. На странице каждого мода — скриншоты, файлы и инструкция.",
                     "Все моды машин GTA 6")},
     "menu": {"cat": "trainer",
              "en": ("GTA 6 Mod Menu — Trainers Download | VICE MODS", "Download a GTA 6 mod menu or trainer: Grand Theft Menu, ViceX, Viper and more for story mode. Free, direct downloads and install guide.",
@@ -545,16 +545,18 @@ def _home_body(mods, lang):
     if lang == "ru":
         head = ('<h1>Моды GTA 6 — скачать бесплатно</h1><p>VICE MODS — каталог модов для GTA 6 (GTA VI): мод-меню, трейнеры, '
                 'загрузчики, машины, персонажи и скрипты для ПК и PS5. Прямое скачивание, инструкции, обновление каждые 3 часа.</p>'
-                '<h2>Эксклюзив: машины есть только на VICE MODS</h2><p>Авторские модели реальных машин, которых нет ни на одном другом сайте.</p>')
+                '<h2>Реальные машины в GTA 6</h2><p>Машины, которые VICE MODS перенёс в GTA 6.</p>')
         g = (f'<h2>Гайды</h2><ul><li><a href="{GUIDE_PATH["ru"]["best"]}">Лучшие моды GTA 6</a></li>'
              f'<li><a href="{GUIDE_PATH["ru"]["install"]}">Как установить моды GTA 6</a></li>'
+             f'<li><a href="{GUIDE_PATH["ru"]["fix"]}">Моды GTA 6 не работают: что делать</a></li>'
              + "".join(f'<li><a href="{GUIDE_PATH["ru"][k]}">{htmllib.escape(TOPIC[k]["ru"][2])}</a></li>' for k in TOPIC) + '</ul>')
         return f'<article class="guide">{head}{_mod_list(ex, lang, 10)}<h2>Категории</h2><ul>{cats}</ul>{g}<h2>Популярные моды</h2>{_mod_list(mods, lang, 30)}</article>'
     head = ('<h1>GTA 6 Mods — Free Download</h1><p>VICE MODS is a catalog of GTA 6 (GTA VI) mods: mod menus, trainers, loaders, '
             'cars, characters and scripts for PC and PS5. Direct downloads, install guides, updated every 3 hours.</p>'
-            '<h2>Exclusive: cars you can only get on VICE MODS</h2><p>Custom real-life car models you will not find on any other site.</p>')
+            '<h2>Real cars in GTA 6</h2><p>Cars ported to GTA 6 by VICE MODS.</p>')
     g = (f'<h2>Guides</h2><ul><li><a href="{GUIDE_PATH["en"]["best"]}">Best GTA 6 mods</a></li>'
          f'<li><a href="{GUIDE_PATH["en"]["install"]}">How to install GTA 6 mods</a></li>'
+         f'<li><a href="{GUIDE_PATH["en"]["fix"]}">GTA 6 mods not working: fixes</a></li>'
          + "".join(f'<li><a href="{GUIDE_PATH["en"][k]}">{htmllib.escape(TOPIC[k]["en"][2])}</a></li>' for k in TOPIC) + '</ul>')
     return f'<article class="guide">{head}{_mod_list(ex, lang, 10)}<h2>Categories</h2><ul>{cats}</ul>{g}<h2>Popular mods</h2>{_mod_list(mods, lang, 30)}</article>'
 
@@ -623,6 +625,44 @@ def _guide_install(lang):
     return body, jld
 
 
+# Гайд «моды не работают»: (title, description, h1, вступление, [(симптом, что делать)], ссылка на установку)
+FIX = {
+    "en": ("GTA 6 Mods Not Working — How to Fix | VICE MODS", "GTA 6 mods not working, menu not opening or the game crashing after a mod? Check the build, loader, folders and hotkeys step by step.",
+           "GTA 6 mods not working: how to fix it", "Most problems come from four things: the wrong game build, a missing loader, files in the wrong folder or two mods in conflict. Find your symptom below. Everything here is about story mode on PC.",
+           [("The mod does nothing", "Open the mod page and check three things: the game build (most mods target 1.0.2.1), the runner it was made for, and the loader it needs. Then check the folder: .asi files go to plugins, .luau scripts go to scripts, models and textures go to mods\\stream inside the runner folder."),
+            ("The mod menu does not open", "Press F4, then Insert: these are the VISE hotkeys. Other menus use their own key, which is listed in the mod's readme. If nothing opens, check that the VISE files are next to the runner exe and not inside a subfolder."),
+            ("The game crashes at launch", "Remove the mod you added last and start the game again. If it still crashes, move everything out of plugins and scripts, then put mods back one at a time until the crash returns. The last one you added is the cause."),
+            ("The game crashes after an update", "A mod made for an older build can stop working when the game or the runner changes. Look for a new version on the mod page and remove the old files before you install it."),
+            ("Mods work alone but not together", "Two mods that replace the same file or use the same hotkey can conflict. Keep one of them, or change the hotkey in the mod's .ini file if it has one."),
+            ("The antivirus deletes the file", "Do not turn the antivirus off. Check the VirusTotal badge on the mod page and download the file only from that page or from the author's GitHub. If the file is flagged by many engines, do not install it."),
+            ("The first launch is very slow", "Shaders are compiling. Wait a few minutes; the next launch should be faster."),
+            ("Nothing helps", "Restore the backup of your runner folder and check that the game starts without mods. If the clean game does not start, the mod is not the cause.")],
+           "Installing for the first time? Read the step-by-step guide:", "How to install GTA 6 mods"),
+    "ru": ("Моды GTA 6 не работают — что делать | VICE MODS", "Не работают моды GTA 6, не открывается меню или игра вылетает после мода? Проверь по шагам сборку, загрузчик, папки и клавиши.",
+           "Моды GTA 6 не работают: что делать", "Чаще всего причин четыре: не та сборка игры, нет загрузчика, файлы лежат не в той папке или два мода мешают друг другу. Найди свою проблему ниже. Всё это про сюжетный режим на ПК.",
+           [("Мод установлен, но ничего не происходит", "Открой страницу мода и проверь три вещи: сборку игры (большинство модов рассчитано на 1.0.2.1), раннер, под который сделан мод, и нужный загрузчик. Потом проверь папку раннера: файлы .asi лежат в plugins, скрипты .luau в scripts, модели и текстуры в mods\\stream."),
+            ("Не открывается мод-меню", "Нажми F4, потом Insert: это клавиши VISE. У других меню своя клавиша, она указана в инструкции мода. Если не открывается ничего, проверь, что файлы VISE лежат рядом с exe раннера, а не во вложенной папке."),
+            ("Игра вылетает при запуске", "Убери последний установленный мод и запусти игру снова. Если вылет остался, вынеси всё из plugins и scripts и возвращай моды по одному, пока вылет не повторится. Виноват тот, который ты вернул последним."),
+            ("Игра вылетает после обновления", "Мод для старой сборки может перестать работать, когда обновилась игра или раннер. Посмотри новую версию на странице мода и удали старые файлы перед установкой."),
+            ("По отдельности моды работают, а вместе нет", "Моды мешают друг другу, если заменяют один и тот же файл или используют одну клавишу. Оставь один из них или поменяй клавишу в файле .ini, если он есть у мода."),
+            ("Антивирус удаляет файл", "Не отключай антивирус. Посмотри значок VirusTotal на странице мода и качай файл только оттуда или с GitHub автора. Если файл не нравится сразу многим антивирусам, не ставь его."),
+            ("Первый запуск очень долгий", "Компилируются шейдеры. Подожди несколько минут, следующий запуск должен быть быстрее."),
+            ("Ничего не помогло", "Верни копию папки раннера и проверь, запускается ли игра без модов. Если чистая игра не запускается, дело не в моде.")],
+           "Ставишь моды впервые? Вот пошаговая инструкция:", "Как установить моды GTA 6"),
+}
+
+
+def _guide_fix(lang):
+    t = FIX[lang]
+    qa = "".join(f"<h2>{htmllib.escape(q)}</h2><p>{htmllib.escape(a)}</p>" for q, a in t[4])
+    body = (f'<article class="guide"><h1>{htmllib.escape(t[2])}</h1><p>{htmllib.escape(t[3])}</p>{qa}'
+            f'<p>{htmllib.escape(t[5])} <a href="{GUIDE_PATH[lang]["install"]}">{htmllib.escape(t[6])}</a></p>'
+            f'<p>{htmllib.escape(GT[lang]["cats_h"])} {_cat_links(lang)}</p></article>')
+    jld = {"@context": "https://schema.org", "@type": "FAQPage",
+           "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t[4]]}
+    return body, jld
+
+
 def build_seo_pages(mods):
     tpl = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     meta = json.load(open(META, encoding="utf-8")) if os.path.exists(META) else {}
@@ -677,8 +717,8 @@ def build_seo_pages(mods):
     add_pair("/exclusive/", "",
              ("Exclusive GTA 6 Car Mods — only on VICE MODS", "Real-life car mods for GTA 6 you can only download on VICE MODS: Lexus LX570 Hamann, BMW M3 G80 and more."),
              ("Эксклюзивные машины для GTA 6 — только на VICE MODS", "Моды реальных машин для GTA 6, которые можно скачать только на VICE MODS: Lexus LX570 Hamann, BMW M3 G80 и другие."),
-             "<h1>Exclusive GTA 6 car mods — only on VICE MODS</h1><p>These car models are made for VICE MODS and are not available on any other site.</p>" + _mod_list([m for m in mods if _is_ex(m)], "en", 20),
-             "<h1>Эксклюзивные машины для GTA 6 — только на VICE MODS</h1><p>Эти модели сделаны для VICE MODS, на других сайтах их нет.</p>" + _mod_list([m for m in mods if _is_ex(m)], "ru", 20))
+             "<h1>Exclusive GTA 6 car mods — only on VICE MODS</h1><p>Real cars ported to GTA 6 by VICE MODS. The original Lexus LX570 model for GTA V is by AlexeyHIT.</p>" + _mod_list([m for m in mods if _is_ex(m)], "en", 20),
+             "<h1>Эксклюзивные машины для GTA 6 — только на VICE MODS</h1><p>Реальные машины, которые VICE MODS перенёс в GTA 6. Исходная модель Lexus LX570 для GTA V — AlexeyHIT.</p>" + _mod_list([m for m in mods if _is_ex(m)], "ru", 20))
     # Гайды для поиска «best GTA 6 mods» и «how to install GTA 6 mods» (свои slug в RU)
     gb_en, gb_ru = _guide_best(mods, "en"), _guide_best(mods, "ru")
     add_pair(GUIDE_PATH["en"]["best"], "", (GT["en"]["best_title"], GT["en"]["best_desc"]), (GT["ru"]["best_title"], GT["ru"]["best_desc"]),
@@ -686,6 +726,9 @@ def build_seo_pages(mods):
     gi_en, gi_ru = _guide_install("en"), _guide_install("ru")
     add_pair(GUIDE_PATH["en"]["install"], "", (GT["en"]["inst_title"], GT["en"]["inst_desc"]), (GT["ru"]["inst_title"], GT["ru"]["inst_desc"]),
              gi_en[0], gi_ru[0], json_en=gi_en[1], json_ru=gi_ru[1], ru_rel=GUIDE_PATH["ru"]["install"])
+    gf_en, gf_ru = _guide_fix("en"), _guide_fix("ru")
+    add_pair(GUIDE_PATH["en"]["fix"], "", FIX["en"][:2], FIX["ru"][:2],
+             gf_en[0], gf_ru[0], json_en=gf_en[1], json_ru=gf_ru[1], ru_rel=GUIDE_PATH["ru"]["fix"])
     for key in TOPIC:
         g_en, g_ru = _guide_topic(mods, "en", key), _guide_topic(mods, "ru", key)
         add_pair(GUIDE_PATH["en"][key], "", TOPIC[key]["en"][:2], TOPIC[key]["ru"][:2],
