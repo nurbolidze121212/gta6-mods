@@ -305,6 +305,7 @@ def _plain(text, limit=155):
 
 
 def _page_html(tpl, lang, rel_path, title, desc, body_html="", og_img="", noindex=False, adult=False, json_ld=None, ru_rel="/ru/"):
+    og_img = og_img or SITE_ORIGIN + "/og.jpg"  # общая картинка, чтобы ссылка в чатах была с превью
     en_url = SITE_ORIGIN + rel_path
     ru_url = SITE_ORIGIN + ru_rel
     canon = ru_url if lang == "ru" else en_url
