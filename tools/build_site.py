@@ -487,6 +487,37 @@ def _cat_links(lang):
 _is_ex = lambda m: bool(m.get("exclusive")) or str(m["id"]).startswith("vx-")
 
 
+# Категории так, как их ищут: (заголовок EN, вводный текст EN, заголовок RU, вводный текст RU)
+CAT_SEO = {
+    "loader": ("GTA 6 Mod Loaders and Script Hooks", "A mod loader is the first thing to install: it runs .asi plugins and .luau scripts in GTA 6 story mode. Most mods in the catalog need one of these.",
+               "Загрузчики модов для GTA 6", "Загрузчик ставят первым: он запускает плагины .asi и скрипты .luau в сюжетном режиме GTA 6. Без него большинство модов из каталога не работает."),
+    "trainer": ("GTA 6 Mod Menus and Trainers", "Mod menus and trainers for GTA 6 story mode, sorted by downloads. Each page lists the supported platform and what else you need to install.",
+                "Мод-меню и трейнеры для GTA 6", "Мод-меню и трейнеры для сюжетного режима GTA 6, самые скачиваемые сверху. На странице мода указано, для какой платформы он сделан и что нужно поставить ещё."),
+    "vehicles": ("GTA 6 Car Mods", "Car mods for GTA 6: real cars, garages, parking and dealerships. The Lexus LX570 Hamann and BMW M3 G80 pack is made by VICE MODS.",
+                 "Моды на машины для GTA 6", "Моды на машины для GTA 6: реальные автомобили, гаражи, стоянки и автосалоны. Пак с Lexus LX570 Hamann и BMW M3 G80 сделан командой VICE MODS."),
+    "characters": ("GTA 6 Character and Skin Mods", "Character mods for GTA 6: skins, outfits, model swaps and animations for story mode.",
+                   "Моды на персонажей и скины для GTA 6", "Моды на персонажей для GTA 6: скины, одежда, замена моделей и анимации для сюжетного режима."),
+    "weapons": ("GTA 6 Weapon Mods", "Weapon mods for GTA 6: new guns, shooting and handling changes for story mode.",
+                "Моды на оружие для GTA 6", "Моды на оружие для GTA 6: новые стволы, изменения стрельбы и обращения с оружием в сюжетном режиме."),
+    "gameplay": ("GTA 6 Gameplay Mods", "Gameplay mods for GTA 6 that change how story mode plays: new activities, rules and mechanics.",
+                 "Геймплейные моды для GTA 6", "Геймплейные моды для GTA 6 меняют сюжетный режим: новые занятия, правила и механики."),
+    "scripts": ("GTA 6 Script Mods (Luau, ASI)", "Script mods for GTA 6: .luau scripts and .asi plugins that add new features to story mode. Install a loader first.",
+                "Скрипты для GTA 6 (Luau, ASI)", "Скрипты для GTA 6: файлы .luau и плагины .asi, которые добавляют новые возможности в сюжетный режим. Сначала поставьте загрузчик."),
+    "graphics": ("GTA 6 Graphics and FPS Mods", "Graphics mods for GTA 6: visual fixes, weather, HDR and performance tweaks. Install one at a time and keep a backup.",
+                 "Моды на графику и FPS для GTA 6", "Моды на графику для GTA 6: исправления картинки, погода, HDR и оптимизация. Ставьте по одному и держите резервную копию."),
+    "tools": ("GTA 6 Modding Tools", "Tools for GTA 6 modding: archive explorers, editors and utilities for players and mod authors.",
+              "Программы для модов GTA 6", "Программы для моддинга GTA 6: просмотр архивов, редакторы и утилиты для игроков и авторов модов."),
+    "saves": ("GTA 6 Save Files and Save Editors", "Save files and save tools for GTA 6 story mode. Back up your own save before you replace it.",
+              "Сохранения для GTA 6", "Сохранения и программы для работы с ними в сюжетном режиме GTA 6. Перед заменой сделайте копию своего сохранения."),
+    "sound": ("GTA 6 Sound and Radio Mods", "Sound mods for GTA 6: radio stations, your own music and audio replacements.",
+              "Моды на звук и радио для GTA 6", "Моды на звук для GTA 6: радиостанции, своя музыка в машине и замена звуков."),
+    "maps": ("GTA 6 Map Mods", "Map mods for GTA 6: new locations, open interiors and map tools for story mode.",
+             "Моды на карты для GTA 6", "Моды на карту для GTA 6: новые места, открытые интерьеры и инструменты для карты в сюжетном режиме."),
+    "misc": ("Other GTA 6 Mods", "GTA 6 mods that do not fit the other categories.",
+             "Другие моды для GTA 6", "Моды для GTA 6, которые не подошли к другим категориям."),
+}
+
+
 def _best_picks(mods, n=10):
     """Эксклюзив VICE MODS первым, дальше по скачиваниям (лайки, дата — при равенстве). 18+ не берём."""
     rest = sorted((m for m in mods if not m.get("adult") and not _is_ex(m)),
@@ -494,14 +525,15 @@ def _best_picks(mods, n=10):
     return ([m for m in mods if _is_ex(m)][:1] + rest)[:n]
 
 
-def _mod_list(mods, lang, n):
+def _mod_list(mods, lang, n, desc=False):
     """Статичный список ссылок на моды (для главной и категорий), самые скачиваемые сверху."""
     pre = "/ru" if lang == "ru" else ""
     top = sorted((m for m in mods if not m.get("adult")), key=lambda m: (_is_ex(m), m.get("downloads") or 0), reverse=True)[:n]
     li = []
     for m in top:
         name = ((m.get("ru") or m.get("name")) if lang == "ru" else (m.get("name") or m.get("ru"))) or m["id"]
-        li.append(f'<li><a href="{pre}/mod/{htmllib.escape(m["id"])}/">{htmllib.escape(name.strip())}</a></li>')
+        short = _plain(m.get("shortRu") if lang == "ru" and m.get("shortRu") else m.get("short"), 160) if desc else ""
+        li.append(f'<li><a href="{pre}/mod/{htmllib.escape(m["id"])}/">{htmllib.escape(name.strip())}</a>{" " + htmllib.escape(short) if short else ""}</li>')
     return f'<ul class="guide-list">{"".join(li)}</ul>'
 
 
@@ -605,7 +637,7 @@ def build_seo_pages(mods):
             sitemap_entries.append((rel_path, lastmod, ru_rel))
 
     # Главная. Organization.sameAs связывает бренд VICE MODS с соцсетями — поиск по нику ведёт на сайт
-    same_as = ["https://www.youtube.com/@gta6-mods-vice", "https://www.tiktok.com/@obasaizu", "https://t.me/vicemods_gta6","https://github.com/nurbolidze121212/gta6-mods"]
+    same_as = ["https://www.tiktok.com/@obasaizu", "https://t.me/vicemods_gta6","https://github.com/nurbolidze121212/gta6-mods"]
     org = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": SITE_ORIGIN + "/#org", "name": "VICE MODS", "alternateName": ["GTA 6 Mods", "VICE MODS GTA 6"],
          "url": SITE_ORIGIN + "/", "sameAs": same_as},
@@ -623,13 +655,13 @@ def build_seo_pages(mods):
     for cid in CAT_NAMES["en"]:
         in_cat = [m for m in mods if m.get("category") == cid]
         cnt = len(in_cat)
-        cn_en, cn_ru = CAT_NAMES["en"][cid], CAT_NAMES["ru"][cid]
+        h_en, p_en, h_ru, p_ru = CAT_SEO[cid]
         add_pair(
             f"/c/{cid}/", "",
-            (f"{cn_en} mods for GTA 6 | VICE MODS", f"Download {cnt} {cn_en.lower()} mods for GTA 6 (GTA VI). Direct downloads and install guides."),
-            (f"Моды «{cn_ru}» для GTA 6 | VICE MODS", f"Скачать {cnt} модов категории «{cn_ru}» для GTA 6 (GTA VI). Прямое скачивание и инструкции."),
-            f'<h1>{htmllib.escape(cn_en)} mods for GTA 6</h1>' + _mod_list(in_cat, "en", 60),
-            f'<h1>Моды «{htmllib.escape(cn_ru)}» для GTA 6</h1>' + _mod_list(in_cat, "ru", 60),
+            (f"{h_en} — Free Download | VICE MODS", _plain(p_en)),
+            (f"{h_ru} — скачать бесплатно | VICE MODS", _plain(p_ru)),
+            f'<h1>{htmllib.escape(h_en)}</h1><p>{htmllib.escape(p_en)}</p><p>{cnt} mods in this category.</p>' + _mod_list(in_cat, "en", 60, desc=True) + f'<p>{_cat_links("en")}</p>',
+            f'<h1>{htmllib.escape(h_ru)}</h1><p>{htmllib.escape(p_ru)}</p><p>Модов в категории: {cnt}.</p>' + _mod_list(in_cat, "ru", 60, desc=True) + f'<p>{_cat_links("ru")}</p>',
         )
     # Новости, гайд, эксклюзивы
     add_pair("/news/", "",

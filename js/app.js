@@ -449,6 +449,11 @@
   }
 
   // ---------------- роутер ----------------
+  // Страница, которую отдал сервер: её заголовок и вводный текст написаны под поиск, скрипт их не затирает
+  const SERVED = (() => {
+    const h = app.querySelector("h1"), p = h && h.nextElementSibling;
+    return { path: parseRoute().parts.join("/"), title: h ? document.title : "", h1: h ? h.textContent : "", intro: p && p.tagName === "P" ? p.textContent : "" };
+  })();
   function render() {
     const { parts, q } = parseRoute();
     const [r, a] = parts;
@@ -482,6 +487,14 @@
     else if (r === "guide") document.title = T("meta.guide_title");
     else if (r === "exclusive") document.title = T("meta.excl_title");
     else if (r !== "guides") document.title = T("meta.title");
+    if (SERVED.title && SERVED.path === parts.join("/")) {
+      document.title = SERVED.title;
+      const h = r === "c" && app.querySelector(".toolbar h1");
+      if (h) {
+        h.firstChild.textContent = SERVED.h1;
+        if (SERVED.intro) { const p = document.createElement("p"); p.textContent = SERVED.intro; h.parentNode.after(p); }
+      }
+    }
     if (render.last !== r + a) window.scrollTo(0, 0);
     render.last = r + a;
   }
