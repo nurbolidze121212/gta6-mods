@@ -152,6 +152,10 @@
     return src ? `<img src="${src}" data-art="${art}" onerror="this.onerror=null;this.src=this.dataset.art" alt="${esc(m.title)}" loading="lazy">`
       : `<img src="${art}" alt="${esc(m.title)}">`;
   }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-copy]");
+    if (b) navigator.clipboard.writeText(b.dataset.copy).then(() => toast(esc(T("mod.copied"))), () => toast(esc(b.dataset.copy)));
+  });
   function toast(html) {
     const el = $("#toast"); el.innerHTML = html; el.classList.add("on");
     clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 4500);
@@ -307,6 +311,11 @@
     return (size ? esc(size) + " · " : "") + esc(T("dl.on_site", { site: m.site }));
   }
 
+  function shareBox(m) {
+    const u = encodeURIComponent(location.origin + link(["mod", m.id])), t = encodeURIComponent(m.title);
+    const a = (href, name) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`;
+    return `<div class="share"><span>${esc(T("mod.share"))}</span>${a(`https://t.me/share/url?url=${u}&text=${t}`, "Telegram")}${a(`https://vk.com/share.php?url=${u}`, "VK")}${a(`https://wa.me/?text=${t}%20${u}`, "WhatsApp")}<button type="button" data-copy="${esc(decodeURIComponent(u))}">${esc(T("mod.copy"))}</button></div>`;
+  }
   function modPage(m) {
     if (!m) { setHero(false, null); return `<div class="empty"><b>${esc(T("mod.not_found"))}</b><a href="${link([])}" style="color:var(--link)">${esc(T("mod.to_home"))}</a></div>`; }
     setHero(false, m.category);
@@ -333,6 +342,7 @@
         <aside>
           <div class="dl"><button class="dl-btn" data-dl="${m.id}">${I("download")} ${esc(T("dl.btn"))}</button>
             <div class="dl-sub">${dlSub(m, sizeFirst)}</div></div>
+          ${m.adult ? "" : shareBox(m)}
           <div class="box author"><div class="ava">${esc((m.author || "?").trim()[0].toUpperCase())}</div>
             <div><a href="${link(["author", m.author])}"><b>${esc(m.author || "—")}</b></a><small>${esc(T("mod.catalog_count", { files: files(MODS.filter(x => x.author === m.author).length) }))}</small>
             ${m.authorSite ? `<a href="${esc(m.authorSite)}" target="_blank" rel="noopener noreferrer" class="author-site">${I("external")} ${esc(T("mod.author_site"))}</a>` : ""}</div></div>
