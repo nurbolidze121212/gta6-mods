@@ -8,7 +8,7 @@
   const TP = window.tPlural;
   const LANG = window.VM_LANG || "en";
   const PREFIX = LANG === "ru" ? "/ru" : "";
-  const GUIDE_SLUGS = { en: ["best-gta-6-mods", "how-to-install-gta-6-mods", "gta-6-car-mods", "gta-6-mod-menu", "gta-6-graphics-mods", "gta-6-scripts"], ru: ["luchshie-mody-gta-6", "kak-ustanovit-mody-gta-6", "mashiny-gta-6", "mod-menyu-gta-6", "grafika-gta-6", "skripty-gta-6"] }; // статические гайды, порядок совпадает
+  const GUIDE_SLUGS = { en: ["best-gta-6-mods", "how-to-install-gta-6-mods", "gta-6-car-mods", "gta-6-mod-menu", "gta-6-graphics-mods", "gta-6-scripts", "gta-6-mods-not-working", "gta-6-vodka-mods", "gta-6-larp-mods", "gta-6-ps5-mods", "gta-6-multiplayer-coop-mods", "gta-6-save-editor", "gta-6-radio-music-mods"], ru: ["luchshie-mody-gta-6", "kak-ustanovit-mody-gta-6", "mashiny-gta-6", "mod-menyu-gta-6", "grafika-gta-6", "skripty-gta-6", "mody-gta-6-ne-rabotayut", "mody-gta-6-vodka", "mody-gta-6-larp", "mody-gta-6-ps5", "gta-6-onlayn-kooperativ", "sohraneniya-gta-6", "radio-muzyka-gta-6"] }; // статические гайды, порядок совпадает
   const app = $("#app");
   const PER_PAGE = 24;
 
@@ -522,6 +522,8 @@
   $("#footHome").href = link([]);
   $("#footAbout").textContent = T("foot.about");
   $("#footSecH").textContent = T("foot.sections");
+  $("#footPickH").textContent = T("foot.picks");
+  $("#footPickL").innerHTML = T("foot.picks_l").split("|").map((t, i) => `<a href="${link(["guides", GUIDE_SLUGS[LANG][i + 6]])}">${esc(t)}</a>`).join("<br>"); // порядок как в GUIDE_SLUGS с 7-го
   $("#footSecL").innerHTML = `<a href="${link(["guide"])}">${esc(T("foot.guide"))}</a><br><a href="${link(["guides", GUIDE_SLUGS[LANG][0]])}">${esc(T("foot.best"))}</a><br><a href="${link(["guides", GUIDE_SLUGS[LANG][1]])}">${esc(T("foot.howto"))}</a><br><a href="${link(["library"])}">${esc(T("foot.library"))}</a><br><a href="${link(["exclusive"])}">${esc(T("foot.exclusive"))}</a><br><a href="${link(["c", "loader"])}">${esc(T("foot.loaders"))}</a>`;
   $("#footSafeH").textContent = T("foot.safety");
   $("#footSafeP").textContent = T("foot.safety_txt");

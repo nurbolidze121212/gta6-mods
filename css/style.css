@@ -246,7 +246,7 @@ select.sel { height: 33px; border: 1px solid var(--line); border-radius: 5px; ba
 .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 6px; }
 
 .foot { flex: none; background: var(--panel); border-top: 1px solid var(--line); margin-top: 30px; padding: 26px 0; color: var(--mut); font-size: 13px; }
-.foot-row { display: grid; grid-template-columns: 2fr 1fr 2fr; gap: 26px; }
+.foot-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 26px; }
 .foot b { color: var(--txt); } .foot a:hover { color: var(--link); }
 
 @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } .cat-icons .ci { font-size: 34px; } .cat-icons .cl { font-size: 9px; letter-spacing: 0; } }

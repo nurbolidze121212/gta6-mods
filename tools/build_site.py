@@ -356,10 +356,14 @@ def _write_page(rel_file, content):
 GUIDE_PATH = {
     "en": {"best": "/guides/best-gta-6-mods/", "install": "/guides/how-to-install-gta-6-mods/", "fix": "/guides/gta-6-mods-not-working/",
            "cars": "/guides/gta-6-car-mods/", "menu": "/guides/gta-6-mod-menu/",
-           "graphics": "/guides/gta-6-graphics-mods/", "scripts": "/guides/gta-6-scripts/"},
+           "graphics": "/guides/gta-6-graphics-mods/", "scripts": "/guides/gta-6-scripts/",
+           "vodka": "/guides/gta-6-vodka-mods/", "larp": "/guides/gta-6-larp-mods/", "ps5": "/guides/gta-6-ps5-mods/",
+           "coop": "/guides/gta-6-multiplayer-coop-mods/", "save": "/guides/gta-6-save-editor/", "radio": "/guides/gta-6-radio-music-mods/"},
     "ru": {"best": "/ru/guides/luchshie-mody-gta-6/", "install": "/ru/guides/kak-ustanovit-mody-gta-6/", "fix": "/ru/guides/mody-gta-6-ne-rabotayut/",
            "cars": "/ru/guides/mashiny-gta-6/", "menu": "/ru/guides/mod-menyu-gta-6/",
-           "graphics": "/ru/guides/grafika-gta-6/", "scripts": "/ru/guides/skripty-gta-6/"},
+           "graphics": "/ru/guides/grafika-gta-6/", "scripts": "/ru/guides/skripty-gta-6/",
+           "vodka": "/ru/guides/mody-gta-6-vodka/", "larp": "/ru/guides/mody-gta-6-larp/", "ps5": "/ru/guides/mody-gta-6-ps5/",
+           "coop": "/ru/guides/gta-6-onlayn-kooperativ/", "save": "/ru/guides/sohraneniya-gta-6/", "radio": "/ru/guides/radio-muzyka-gta-6/"},
 }
 # Тематические гайды: категория каталога + свой текст (запросы «GTA 6 car mods», «GTA 6 mod menu»)
 TOPIC = {
@@ -391,6 +395,37 @@ TOPIC = {
                 "ru": ("Скрипты GTA 6 — моды Luau и ASI скачать | VICE MODS", "Скачать скрипты для GTA 6: скрипты Luau для VISE и плагины ASI, которые добавляют геймплей, интерфейс, работы и новые функции в сюжетку. Бесплатно, прямое скачивание.",
                        "Скрипты для GTA 6", "Скрипты добавляют новый геймплей в сюжетный режим GTA 6 (GTA VI): интерфейс, работы, полиция, приложения в телефоне и многое другое. Большинство — скрипты Luau для загрузчика VISE (папка scripts) или плагины .asi (папка plugins).",
                        "Все скрипты GTA 6")},
+    # Подборки по запросам из подсказок Google: match ищет в названии и кратком описании мода
+    "vodka": {"match": r"\bvodka\b",
+              "en": ("GTA 6 VODKA Mods — Download | VICE MODS", "Mods that name VODKA as a supported GTA 6 PC runner: trainers, performance tools, radio and co-op. Direct downloads.",
+                     "GTA 6 mods for VODKA", "Every mod here names the VODKA runner in its title or description. Check the VODKA version on the mod page: some mods support only certain versions.", "VODKA mods"),
+              "ru": ("Моды GTA 6 для VODKA — скачать | VICE MODS", "Моды GTA 6, в которых заявлена поддержка VODKA: трейнеры, производительность, радио, кооператив. Прямое скачивание.",
+                     "Моды GTA 6 для VODKA", "Здесь моды, где раннер VODKA указан в названии или описании. Проверь версию VODKA на странице мода: некоторые моды работают только с определёнными версиями.", "Моды для VODKA")},
+    "larp": {"match": r"\blarp|larpcity",
+             "en": ("GTA 6 LARP (LarpCity) Mods — Download | VICE MODS", "Mods that name larp / LarpCity as a supported GTA 6 PC runner: mod menus, maps, radio and tools. Direct downloads.",
+                    "GTA 6 mods for LARP (LarpCity)", "Every mod here names larp or LarpCity in its title or description. larp has several builds, so check on the mod page which one the author tested.", "LARP mods"),
+             "ru": ("Моды GTA 6 для LARP (LarpCity) — скачать | VICE MODS", "Моды GTA 6, в которых заявлена поддержка larp / LarpCity: мод-меню, карты, радио и программы. Прямое скачивание.",
+                    "Моды GTA 6 для LARP (LarpCity)", "Здесь моды, где larp или LarpCity указан в названии или описании. У larp несколько сборок, поэтому посмотри на странице мода, на какой его проверял автор.", "Моды для LARP")},
+    "ps5": {"match": r"\bps5\b",
+            "en": ("GTA 6 PS5 Mods and Mod Menu: Jailbreak or Not | VICE MODS", "GTA 6 mods that name PS5: patches, mod menus and save tools. Read first: do GTA 6 PS5 mods need a jailbreak?",
+                   "GTA 6 PS5 mods and mod menus", "Do GTA 6 PS5 mods need a jailbreak? Mods that run on the console itself are payloads for jailbroken PS5 systems, so they do not work on a regular PS5. Without a jailbreak you can still use some save editors: their authors say they change money in a story save with no jailbreak. The mod page says which type it is.", "PS5 mods and tools"),
+            "ru": ("Моды GTA 6 на PS5: с джейлбрейком и без | VICE MODS", "Моды GTA 6, в которых указана PS5: патчи, мод-меню и работа с сохранениями. Нужен ли джейлбрейк для модов на PS5?",
+                   "Моды GTA 6 на PS5 и мод-меню", "Нужен ли джейлбрейк? Моды, которые запускаются на самой консоли, это payload'ы для PS5 с джейлбрейком, на обычной PS5 они не работают. Без джейлбрейка остаются некоторые редакторы сохранений: по словам авторов, они меняют деньги в сюжетном сохранении и на обычной PS5. Тип указан на странице мода.", "Моды и программы для PS5")},
+    "coop": {"match": r"multiplayer|co-?op\b|мультиплеер|кооператив",
+             "en": ("GTA 6 Multiplayer and Co-op Mods | VICE MODS", "GTA 6 multiplayer and co-op mods for PC: play with friends over a local network, split screen or your own server.",
+                    "GTA 6 multiplayer and co-op mods", "These are fan-made mods, not official GTA Online. Some use one PC with a shared screen, others connect players over a network or a self-hosted server. Everyone usually needs the same version of the mod.", "Multiplayer and co-op mods"),
+             "ru": ("GTA 6 по сети с друзьями: моды на кооператив | VICE MODS", "Моды GTA 6 для игры с друзьями на ПК: кооператив, локальная сеть, общий экран и свои серверы.",
+                    "GTA 6 по сети: моды на кооператив и мультиплеер", "Это фанатские моды, а не официальный GTA Online. Одни работают на одном ПК с общим экраном, другие соединяют игроков по сети или через свой сервер. Обычно всем нужна одинаковая версия мода.", "Моды для игры с друзьями")},
+    "save": {"match": r"\bsaves?[ -](editor|manager|transfer|to|game|file)|save editor|saves? between|editor for story saves|менеджер сохранений|редактор сохранений", "cat": "saves",
+             "en": ("GTA 6 Save Editor, Save Files and Transfer | VICE MODS", "GTA 6 save tools: save editors, backup managers, save files and moving a story save between PS5, Xbox and PC.",
+                    "GTA 6 save editors, save files and transfer tools", "Edit a story save, keep several saves or move one between platforms. Copy your original save to another folder first: a broken edit cannot be undone without a backup.", "Save tools"),
+             "ru": ("Сохранения GTA 6: скачать, перенести, изменить | VICE MODS", "Программы для сохранений GTA 6: редакторы, резервные копии, готовые сохранения и перенос между PS5, Xbox и ПК.",
+                    "Сохранения GTA 6: скачать, перенести, изменить", "Здесь можно найти редактор сохранений, программу для резервных копий или перенести прохождение на другую платформу. Сначала скопируй своё сохранение в другую папку: без копии неудачную правку не отменить.", "Программы и файлы сохранений")},
+    "radio": {"match": r"spotify|\bradio\b|радио|youtube music|apple music", "skip": r"subtitle|bilingual|patrol|mod loader|leonida patch|leonidacue|completionist",
+              "en": ("GTA 6 Radio Mods: Spotify and Your Own Music | VICE MODS", "GTA 6 radio mods: play Spotify, YouTube Music, Apple Music or your own files on the in-game car radio.",
+                     "GTA 6 radio mods: Spotify and your own music", "Play your own music on the GTA 6 car radio. Mods differ in the service they support and the runner they need, so check both on the mod page.", "Radio and music mods"),
+              "ru": ("Своя музыка и Spotify в GTA 6: моды на радио | VICE MODS", "Моды на радио GTA 6: Spotify, YouTube Music, VK Музыка, Apple Music или свои файлы прямо в машине.",
+                     "Своя музыка в GTA 6: моды на радио", "Включи свою музыку в машине в GTA 6. Моды отличаются сервисом и раннером, поэтому проверь и то и другое на странице мода.", "Моды на радио и музыку")},
 }
 GT = {
     "en": {
@@ -587,7 +622,10 @@ def _guide_best(mods, lang):
 def _guide_topic(mods, lang, key):
     """Тематический гайд: эксклюзивы первыми, дальше по скачиваниям внутри категории TOPIC[key]."""
     tp, t, pre = TOPIC[key], TOPIC[key][lang], ("/ru" if lang == "ru" else "")
-    picks = sorted((m for m in mods if m.get("category") == tp["cat"] and not m.get("adult")),
+    txt = lambda m: " ".join(str(m.get(k) or "") for k in ("name", "ru", "short", "shortRu"))
+    hit = lambda m: m.get("category") == tp.get("cat") or ("match" in tp and re.search(
+        tp["match"], txt(m), re.I) and not ("skip" in tp and re.search(tp["skip"], txt(m), re.I)))
+    picks = sorted((m for m in mods if hit(m) and not m.get("adult")),
                    key=lambda m: (_is_ex(m), m.get("downloads") or 0, m.get("likes") or 0), reverse=True)[:40]
     names, items = [], []
     for m in picks:
@@ -599,6 +637,7 @@ def _guide_topic(mods, lang, key):
     body = (f'<article class="guide"><h1>{htmllib.escape(t[2])}</h1><p>{htmllib.escape(t[3])}</p>'
             f'<h2>{htmllib.escape(t[4])} ({len(picks)})</h2><ol class="guide-list">{"".join(items)}</ol>'
             f'<p>{GT[lang]["best_need"].format(install=GUIDE_PATH[lang]["install"])}</p>'
+            f'<p>{" · ".join(f"""<a href="{GUIDE_PATH[lang][k]}">{htmllib.escape(TOPIC[k][lang][4])}</a>""" for k in TOPIC if k != key)}</p>'
             f'<p>{htmllib.escape(GT[lang]["best_cats"])} {_cat_links(lang)}</p></article>')
     jld = {"@context": "https://schema.org", "@type": "ItemList", "name": t[2], "numberOfItems": len(picks),
            "itemListElement": [{"@type": "ListItem", "position": i, "name": nm, "url": SITE_ORIGIN + f"{pre}/mod/{m['id']}/"}
@@ -627,8 +666,8 @@ def _guide_install(lang):
 
 # Гайд «моды не работают»: (title, description, h1, вступление, [(симптом, что делать)], ссылка на установку)
 FIX = {
-    "en": ("GTA 6 Mods Not Working — How to Fix | VICE MODS", "GTA 6 mods not working, menu not opening or the game crashing after a mod? Check the build, loader, folders and hotkeys step by step.",
-           "GTA 6 mods not working: how to fix it", "Most problems come from four things: the wrong game build, a missing loader, files in the wrong folder or two mods in conflict. Find your symptom below. Everything here is about story mode on PC.",
+    "en": ("GTA 6 Crashing or Mods Not Working — Fixes | VICE MODS", "GTA 6 mods not working, menu not opening or the game crashing after a mod? Check the build, loader, folders and hotkeys step by step.",
+           "GTA 6 crashing or mods not working: how to fix it", "Most problems come from four things: the wrong game build, a missing loader, files in the wrong folder or two mods in conflict. Find your symptom below. Everything here is about story mode on PC.",
            [("The mod does nothing", "Open the mod page and check three things: the game build (most mods target 1.0.2.1), the runner it was made for, and the loader it needs. Then check the folder: .asi files go to plugins, .luau scripts go to scripts, models and textures go to mods\\stream inside the runner folder."),
             ("The mod menu does not open", "Press F4, then Insert: these are the VISE hotkeys. Other menus use their own key, which is listed in the mod's readme. If nothing opens, check that the VISE files are next to the runner exe and not inside a subfolder."),
             ("The game crashes at launch", "Remove the mod you added last and start the game again. If it still crashes, move everything out of plugins and scripts, then put mods back one at a time until the crash returns. The last one you added is the cause."),
@@ -638,8 +677,8 @@ FIX = {
             ("The first launch is very slow", "Shaders are compiling. Wait a few minutes; the next launch should be faster."),
             ("Nothing helps", "Restore the backup of your runner folder and check that the game starts without mods. If the clean game does not start, the mod is not the cause.")],
            "Installing for the first time? Read the step-by-step guide:", "How to install GTA 6 mods"),
-    "ru": ("Моды GTA 6 не работают — что делать | VICE MODS", "Не работают моды GTA 6, не открывается меню или игра вылетает после мода? Проверь по шагам сборку, загрузчик, папки и клавиши.",
-           "Моды GTA 6 не работают: что делать", "Чаще всего причин четыре: не та сборка игры, нет загрузчика, файлы лежат не в той папке или два мода мешают друг другу. Найди свою проблему ниже. Всё это про сюжетный режим на ПК.",
+    "ru": ("GTA 6 вылетает или моды не работают — что делать | VICE MODS", "Не работают моды GTA 6, не открывается меню или игра вылетает после мода? Проверь по шагам сборку, загрузчик, папки и клавиши.",
+           "GTA 6 вылетает или моды не работают: что делать", "Чаще всего причин четыре: не та сборка игры, нет загрузчика, файлы лежат не в той папке или два мода мешают друг другу. Найди свою проблему ниже. Всё это про сюжетный режим на ПК.",
            [("Мод установлен, но ничего не происходит", "Открой страницу мода и проверь три вещи: сборку игры (большинство модов рассчитано на 1.0.2.1), раннер, под который сделан мод, и нужный загрузчик. Потом проверь папку раннера: файлы .asi лежат в plugins, скрипты .luau в scripts, модели и текстуры в mods\\stream."),
             ("Не открывается мод-меню", "Нажми F4, потом Insert: это клавиши VISE. У других меню своя клавиша, она указана в инструкции мода. Если не открывается ничего, проверь, что файлы VISE лежат рядом с exe раннера, а не во вложенной папке."),
             ("Игра вылетает при запуске", "Убери последний установленный мод и запусти игру снова. Если вылет остался, вынеси всё из plugins и scripts и возвращай моды по одному, пока вылет не повторится. Виноват тот, который ты вернул последним."),
