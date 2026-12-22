@@ -1,52 +1,38 @@
-# VICE MODS — сайт модов GTA VI
+# GTA 6 Mods: free download (VICE MODS)
 
-Статический сайт: открывается двойным щелчком (`ОТКРЫТЬ САЙТ.cmd`) или заливается на любой хостинг как есть (папка целиком).
+[![VICE MODS: GTA 6 mods](root/og.jpg)](https://gta6-mods.pages.dev/)
 
-## Кнопка «Скачать»
+**[Open the catalog: gta6-mods.pages.dev](https://gta6-mods.pages.dev/)** · [Русская версия](https://gta6-mods.pages.dev/ru/) · [Telegram](https://t.me/vicemods_gta6)
 
-Всегда качает файл сразу, без перехода на другие сайты. На сайте показываются только такие моды:
-- файл лежит в `files\<id>\` — раздаётся с твоего сайта (Cloudflare Pages; больше 25 МБ — Cloudflare R2);
-- у автора есть релиз на GitHub — прямой файл с GitHub.
-Остальные моды скрыты и появляются сами, как только их файл собран. Показать все: `window.SHOW_ALL_MODS = true` в `js\data.js`.
+VICE MODS is a free catalog of 450+ GTA 6 (GTA VI) mods for story mode: mod menus, trainers, cars, characters, graphics, radio and save tools. The Download button gives you the file straight away, with no redirects. New mods are added automatically every few hours.
 
-### Собрать файлы (один раз)
+## What are you looking for?
 
-1. `СОБРАТЬ ФАЙЛЫ.cmd` — открывает список недостающих модов (`collect.html`) и окно автоимпорта.
-2. Жми «Скачать» в списке → на открывшейся странице мода «Скачать». Файл сам проверяется Защитником Windows,
-   ложится в `files\` и отмечается ✔ (узнаётся по имени файла с источника, даже если браузер добавил « (1)»).
-3. `ОПУБЛИКОВАТЬ.cmd`.
+| Topic | Page |
+|---|---|
+| Best mods right now | [Best GTA 6 mods](https://gta6-mods.pages.dev/guides/best-gta-6-mods/) |
+| First install | [How to install GTA 6 mods](https://gta6-mods.pages.dev/guides/how-to-install-gta-6-mods/) |
+| Crashes and errors | [GTA 6 crashing or mods not working](https://gta6-mods.pages.dev/guides/gta-6-mods-not-working/) |
+| Mod menus and trainers | [GTA 6 mod menu](https://gta6-mods.pages.dev/guides/gta-6-mod-menu/) |
+| Real cars | [GTA 6 car mods](https://gta6-mods.pages.dev/guides/gta-6-car-mods/) |
+| VODKA runner | [Mods for VODKA](https://gta6-mods.pages.dev/guides/gta-6-vodka-mods/) |
+| LARP / LarpCity runner | [Mods for LARP](https://gta6-mods.pages.dev/guides/gta-6-larp-mods/) |
+| PS5, with or without a jailbreak | [GTA 6 PS5 mods](https://gta6-mods.pages.dev/guides/gta-6-ps5-mods/) |
+| Playing with friends | [Multiplayer and co-op mods](https://gta6-mods.pages.dev/guides/gta-6-multiplayer-coop-mods/) |
+| Money, saves, transfer | [Save editors and save files](https://gta6-mods.pages.dev/guides/gta-6-save-editor/) |
+| Spotify and your own music | [Radio mods](https://gta6-mods.pages.dev/guides/gta-6-radio-music-mods/) |
+| FPS and visuals | [Graphics mods](https://gta6-mods.pages.dev/guides/gta-6-graphics-mods/) |
 
-Файлы больше 25 МБ (сейчас 15 модов) едут в R2: один раз создай бакет `vice-mods-files` в Cloudflare → R2,
-включи Public access и впиши его адрес в `publish.json` → `r2_public_url`. Без этого такие моды просто остаются скрытыми.
+## Моды GTA 6 на русском
 
-## Профили
+Бесплатный каталог: 450+ модов GTA 6 с описанием на русском и прямым скачиванием. **[Открыть каталог](https://gta6-mods.pages.dev/ru/)**
 
-Вход через Google и уникальные ники: настройка один раз — `PROFILES.md`.
+[Лучшие моды](https://gta6-mods.pages.dev/ru/guides/luchshie-mody-gta-6/) · [Как установить](https://gta6-mods.pages.dev/ru/guides/kak-ustanovit-mody-gta-6/) · [GTA 6 вылетает](https://gta6-mods.pages.dev/ru/guides/mody-gta-6-ne-rabotayut/) · [Мод-меню](https://gta6-mods.pages.dev/ru/guides/mod-menyu-gta-6/) · [Машины](https://gta6-mods.pages.dev/ru/guides/mashiny-gta-6/) · [VODKA](https://gta6-mods.pages.dev/ru/guides/mody-gta-6-vodka/) · [LARP](https://gta6-mods.pages.dev/ru/guides/mody-gta-6-larp/) · [PS5](https://gta6-mods.pages.dev/ru/guides/mody-gta-6-ps5/) · [Игра с друзьями](https://gta6-mods.pages.dev/ru/guides/gta-6-onlayn-kooperativ/) · [Сохранения](https://gta6-mods.pages.dev/ru/guides/sohraneniya-gta-6/) · [Своя музыка](https://gta6-mods.pages.dev/ru/guides/radio-muzyka-gta-6/)
 
-## Обновить каталог
+## For mod authors
 
-`ОБНОВИТЬ КАТАЛОГ.cmd` — заново обходит libertycity.net и vgtimes.com: новые моды, фото, описания, версии,
-скачивания, рейтинг, проверка VirusTotal. Нужен Python 3. Моды 18+ и обои пропускаются.
-Быстро (только свежие): `python tools\update_catalog.py --quick`.
+Every mod belongs to its author, and mod pages name the author. To add, correct or remove a mod, [open an issue](https://github.com/nurbolidze121212/gta6-mods/issues).
 
-## Свои правки
+Mods are for story mode only. Scan every archive and back up your files before installing. This is a fan project, not affiliated with Rockstar Games or Take-Two Interactive.
 
-`js\data.js`: категории, «Избранное» (`featured`), «Основа» (`required`), подзаголовки и шаги установки по моду.
-Ключ — сайт и номер файла из ссылки: `lc249494` = libertycity.net/files/gta-6/249494-….
-
-## Публикация и нагрузка (миллионы посетителей)
-
-Сайт статический: нет сервера и базы данных, которые могут упасть. Его раздаёт CDN из сотен точек по миру.
-
-1. `ОПУБЛИКОВАТЬ.cmd` собирает `dist\` и выкладывает на **Cloudflare Pages** (бесплатно, трафик и запросы без лимита).
-   В первый раз откроется вход в твой аккаунт Cloudflare (если аккаунта нет — создай на cloudflare.com).
-2. Свой домен: Cloudflare → Workers & Pages → gta6-mods → Custom domains.
-
-Что уже сделано для нагрузки:
-- первый заход ≈ 0.4 МБ: лёгкий список модов (45 КБ сжатый), превью карточек по ~12 КБ, фото до 1600 px;
-- описание и версии мода грузятся только на его странице (`data/mods/<id>.js`);
-- `_headers`: css/js кэшируются навсегда (имена с ?v=хэш), фото — 30 дней, страница — 60 с;
-- файлы модов с GitHub качаются напрямую с серверов GitHub, не нагружая твой сайт.
-
-Ограничения Cloudflare Pages: до 20 000 файлов и до 25 МБ на файл. Архивы модов больше 25 МБ — в Cloudflare R2
-(сборка предупредит, какие файлы не влезли). Файлы модов принадлежат авторам: перед публичной раздачей проверь, что автор разрешает.
+<sub>Site source and build notes: [DEV.md](DEV.md)</sub>

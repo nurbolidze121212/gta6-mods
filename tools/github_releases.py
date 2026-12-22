@@ -106,9 +106,10 @@ def main():
         for r in rs[:3]:
             try:
                 rel = release(r)
-            except Exception:
+            except Exception as e:
                 rel = None
-                failed += 1
+                if getattr(e, "code", 0) not in (404, 410, 451):  # репозиторий удалён или закрыт: старая ссылка мертва
+                    failed += 1
             time.sleep(0.4)
             if rel and rel["main"]:
                 m["gh"] = rel
@@ -123,7 +124,7 @@ def main():
             try:
                 req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=30) as resp:
-                    if resp.status == 200:
+                    if resp.status == 200 and "text/html" not in resp.headers.get("Content-Type", ""):  # пустой репозиторий отдаёт страницу
                         name = r.split("/")[1] + "-source.zip"
                         m["gh"] = {"repo": r, "tag": "исходники", "assets": [{"name": name, "url": url, "size": "", "date": ""}],
                                    "main": url, "source": True}
