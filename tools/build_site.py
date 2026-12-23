@@ -354,12 +354,12 @@ def _write_page(rel_file, content):
 
 
 GUIDE_PATH = {
-    "en": {"best": "/guides/best-gta-6-mods/", "install": "/guides/how-to-install-gta-6-mods/", "fix": "/guides/gta-6-mods-not-working/",
+    "en": {"best": "/guides/best-gta-6-mods/", "install": "/guides/how-to-install-gta-6-mods/", "fix": "/guides/gta-6-mods-not-working/", "vodkanews": "/guides/gta-6-vodka-github-removed/",
            "cars": "/guides/gta-6-car-mods/", "menu": "/guides/gta-6-mod-menu/",
            "graphics": "/guides/gta-6-graphics-mods/", "scripts": "/guides/gta-6-scripts/",
            "vodka": "/guides/gta-6-vodka-mods/", "larp": "/guides/gta-6-larp-mods/", "ps5": "/guides/gta-6-ps5-mods/",
            "coop": "/guides/gta-6-multiplayer-coop-mods/", "save": "/guides/gta-6-save-editor/", "radio": "/guides/gta-6-radio-music-mods/"},
-    "ru": {"best": "/ru/guides/luchshie-mody-gta-6/", "install": "/ru/guides/kak-ustanovit-mody-gta-6/", "fix": "/ru/guides/mody-gta-6-ne-rabotayut/",
+    "ru": {"best": "/ru/guides/luchshie-mody-gta-6/", "install": "/ru/guides/kak-ustanovit-mody-gta-6/", "fix": "/ru/guides/mody-gta-6-ne-rabotayut/", "vodkanews": "/ru/guides/vodka-gta-6-udalili-github/",
            "cars": "/ru/guides/mashiny-gta-6/", "menu": "/ru/guides/mod-menyu-gta-6/",
            "graphics": "/ru/guides/grafika-gta-6/", "scripts": "/ru/guides/skripty-gta-6/",
            "vodka": "/ru/guides/mody-gta-6-vodka/", "larp": "/ru/guides/mody-gta-6-larp/", "ps5": "/ru/guides/mody-gta-6-ps5/",
@@ -691,11 +691,31 @@ FIX = {
 }
 
 
-def _guide_fix(lang):
-    t = FIX[lang]
+# Новость об удалении VODKA: только факты и моды, без ссылок на сборки
+VODKA_NEWS = {
+    "en": ("VODKA for GTA 6 Removed from GitHub: What Happened | VICE MODS", "The VODKA repository for GTA 6 was removed from GitHub after a DMCA notice on December 22, 2026. What is known and what happens to mods.",
+           "VODKA for GTA 6 was removed from GitHub: what happened", "On December 22, 2026 the repository of VODKA, one of the best-known unofficial GTA 6 builds for PC, was blocked on GitHub after a DMCA notice from Take-Two. Here is what is known so far.",
+           [("What exactly was removed", "According to LibertyCity, about 2,441 repositories were taken down. Besides VODKA, the list includes FurrVI Launcher, VIMP, FasterMP, AmericasM, ReVIved-MP and ViceM."),
+            ("Will VODKA development continue?", "The gta6newspc channel and LibertyCity report that the authors plan to keep working. There are no guarantees that the project will stay available."),
+            ("Do mods for VODKA still work?", "The takedown does not change files you already have. Mods in our catalog are separate files by other authors. We checked the download links on December 23 and they worked. If an author's file disappears, the mod is hidden from the catalog."),
+            ("Can I download VODKA on VICE MODS?", "No. We host mods, not game files or PC builds. Be careful with re-uploads in chats and on unknown sites: after a takedown they are an easy way to spread malware.")],
+           "New to modding? Read the step-by-step guide:", "How to install GTA 6 mods"),
+    "ru": ("VODKA для GTA 6 удалили с GitHub: что случилось | VICE MODS", "Репозиторий VODKA для GTA 6 удалили с GitHub по жалобе DMCA 22 декабря 2026. Что известно и что будет с модами.",
+           "VODKA для GTA 6 удалили с GitHub: что случилось", "22 декабря 2026 года репозиторий VODKA, одной из самых известных неофициальных сборок GTA 6 для ПК, заблокировали на GitHub по жалобе Take-Two (DMCA). Вот что известно на сейчас.",
+           [("Что именно удалили", "По данным LibertyCity, удалено около 2441 репозитория. Кроме VODKA, в списке FurrVI Launcher, VIMP, FasterMP, AmericasM, ReVIved-MP и ViceM."),
+            ("Будет ли VODKA развиваться дальше?", "Канал gta6newspc и LibertyCity пишут, что авторы собираются продолжать работу. Гарантий, что проект останется доступен, нет."),
+            ("Работают ли моды для VODKA?", "Удаление с GitHub не меняет файлы, которые у тебя уже есть. Моды в нашем каталоге — отдельные файлы других авторов. Мы проверили ссылки на скачивание 23 декабря, они работали. Если файл автора пропадёт, мод исчезнет из каталога."),
+            ("Можно ли скачать VODKA на VICE MODS?", "Нет. У нас моды, а не файлы игры и не сборки для ПК. Осторожно с перезаливами в чатах и на незнакомых сайтах: после удаления под их видом легко распространять вирусы.")],
+           "Ставишь моды впервые? Вот пошаговая инструкция:", "Как установить моды GTA 6"),
+}
+
+
+def _guide_fix(lang, data=None):
+    t = (data or FIX)[lang]
     qa = "".join(f"<h2>{htmllib.escape(q)}</h2><p>{htmllib.escape(a)}</p>" for q, a in t[4])
     body = (f'<article class="guide"><h1>{htmllib.escape(t[2])}</h1><p>{htmllib.escape(t[3])}</p>{qa}'
             f'<p>{htmllib.escape(t[5])} <a href="{GUIDE_PATH[lang]["install"]}">{htmllib.escape(t[6])}</a></p>'
+            f'<p>{" · ".join(f"""<a href="{GUIDE_PATH[lang][k]}">{htmllib.escape(TOPIC[k][lang][4])}</a>""" for k in TOPIC)}</p>'
             f'<p>{htmllib.escape(GT[lang]["cats_h"])} {_cat_links(lang)}</p></article>')
     jld = {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t[4]]}
@@ -768,6 +788,9 @@ def build_seo_pages(mods):
     gf_en, gf_ru = _guide_fix("en"), _guide_fix("ru")
     add_pair(GUIDE_PATH["en"]["fix"], "", FIX["en"][:2], FIX["ru"][:2],
              gf_en[0], gf_ru[0], json_en=gf_en[1], json_ru=gf_ru[1], ru_rel=GUIDE_PATH["ru"]["fix"])
+    gv_en, gv_ru = _guide_fix("en", VODKA_NEWS), _guide_fix("ru", VODKA_NEWS)
+    add_pair(GUIDE_PATH["en"]["vodkanews"], "", VODKA_NEWS["en"][:2], VODKA_NEWS["ru"][:2],
+             gv_en[0], gv_ru[0], json_en=gv_en[1], json_ru=gv_ru[1], ru_rel=GUIDE_PATH["ru"]["vodkanews"])
     for key in TOPIC:
         g_en, g_ru = _guide_topic(mods, "en", key), _guide_topic(mods, "ru", key)
         add_pair(GUIDE_PATH["en"][key], "", TOPIC[key]["en"][:2], TOPIC[key]["ru"][:2],

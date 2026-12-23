@@ -8,7 +8,7 @@
   const TP = window.tPlural;
   const LANG = window.VM_LANG || "en";
   const PREFIX = LANG === "ru" ? "/ru" : "";
-  const GUIDE_SLUGS = { en: ["best-gta-6-mods", "how-to-install-gta-6-mods", "gta-6-car-mods", "gta-6-mod-menu", "gta-6-graphics-mods", "gta-6-scripts", "gta-6-mods-not-working", "gta-6-vodka-mods", "gta-6-larp-mods", "gta-6-ps5-mods", "gta-6-multiplayer-coop-mods", "gta-6-save-editor", "gta-6-radio-music-mods"], ru: ["luchshie-mody-gta-6", "kak-ustanovit-mody-gta-6", "mashiny-gta-6", "mod-menyu-gta-6", "grafika-gta-6", "skripty-gta-6", "mody-gta-6-ne-rabotayut", "mody-gta-6-vodka", "mody-gta-6-larp", "mody-gta-6-ps5", "gta-6-onlayn-kooperativ", "sohraneniya-gta-6", "radio-muzyka-gta-6"] }; // статические гайды, порядок совпадает
+  const GUIDE_SLUGS = { en: ["best-gta-6-mods", "how-to-install-gta-6-mods", "gta-6-car-mods", "gta-6-mod-menu", "gta-6-graphics-mods", "gta-6-scripts", "gta-6-mods-not-working", "gta-6-vodka-mods", "gta-6-larp-mods", "gta-6-ps5-mods", "gta-6-multiplayer-coop-mods", "gta-6-save-editor", "gta-6-radio-music-mods", "gta-6-vodka-github-removed"], ru: ["luchshie-mody-gta-6", "kak-ustanovit-mody-gta-6", "mashiny-gta-6", "mod-menyu-gta-6", "grafika-gta-6", "skripty-gta-6", "mody-gta-6-ne-rabotayut", "mody-gta-6-vodka", "mody-gta-6-larp", "mody-gta-6-ps5", "gta-6-onlayn-kooperativ", "sohraneniya-gta-6", "radio-muzyka-gta-6", "vodka-gta-6-udalili-github"] }; // статические гайды, порядок совпадает
   const app = $("#app");
   const PER_PAGE = 24;
 
