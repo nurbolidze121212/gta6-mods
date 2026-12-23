@@ -387,3 +387,5 @@ select.sel { height: 33px; border: 1px solid var(--line); border-radius: 5px; ba
 .share span { flex-basis: 100%; }
 .share a, .share button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--txt); font: inherit; cursor: pointer; }
 .share a:hover, .share button:hover { color: var(--link); }
+.invite { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); line-height: 1.5; }
+.invite a { color: var(--link); font-weight: 600; }

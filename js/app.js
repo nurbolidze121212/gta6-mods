@@ -217,6 +217,7 @@
       ${cls === "big" ? `<span class="kick">${esc(T("home.featured_badge"))}</span>` : ""}
       <div class="cap"><h3>${esc(m.title)}${m.version ? `<span class="tagv">${esc(m.version)}</span>` : ""}</h3>${cls === "big" ? `<p>${esc(T("home.by"))} ${esc(m.author)} · ${I("download")} ${num(m.downloads)}</p>` : ""}</div></a>`;
     return `
+      <p class="invite">${T("home.invite", { n: MODS.length })}</p>
       ${big ? `<section class="sec"><div class="sec-h"><h2>${esc(T("home.featured"))}</h2><a class="all" href="${link(["all"], { sort: "top" })}">${esc(T("home.all"))}</a></div>
         <div class="featured">${featTile(big, "big")}<div class="side">${small.map(m => featTile(m, "small")).join("")}</div></div></section>` : ""}
       ${excl.length ? `<section class="sec"><div class="sec-h"><h2>${esc(T("home.exclusive"))}</h2><a class="all" href="${link(["exclusive"])}">${esc(T("home.all"))}</a></div>${grid(excl)}</section>` : ""}

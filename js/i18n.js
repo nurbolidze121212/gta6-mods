@@ -64,6 +64,7 @@
       "cat.misc": "Misc",
 
       "home.featured": "Featured mods",
+      "home.invite": "Free GTA 6 mod catalog: <b>{n} mods</b>, files download straight away. VODKA, LARP and PS5 mods included. Missing a mod? <a href=\"https://t.me/vicemods_gta6\" target=\"_blank\" rel=\"noopener\">Tell us on Telegram</a> and we will look for it.",
       "home.exclusive": "Exclusive VICE MODS Cars",
       "home.latest": "Latest files",
       "home.start": "Start here",
@@ -400,6 +401,7 @@
       "cat.misc": "Разное",
 
       "home.featured": "Избранные моды",
+      "home.invite": "Бесплатный каталог модов GTA 6. Сейчас модов: <b>{n}</b>. Файл качается сразу, без переходов на другие сайты. Есть моды для VODKA, LARP и PS5. Какого мода не хватает? <a href=\"https://t.me/vicemods_gta6\" target=\"_blank\" rel=\"noopener\">Напиши нам в Telegram</a>, поищем и добавим.",
       "home.exclusive": "Эксклюзивные машины VICE MODS",
       "home.latest": "Новые файлы",
       "home.start": "Начни с этого",
