@@ -285,8 +285,11 @@ def fetch_mod(url, old):
         ext = os.path.splitext(src.split("?")[0])[1] or ".webp"
         path = os.path.join(folder, "%d%s" % (i, ext))
         try:
-            if not os.path.exists(path) or os.path.getsize(path) == 0:
+            # у мода была метка 18+ — на диске могла остаться размытая заглушка, берём фото заново
+            if (prev or {}).get("adult") or not os.path.exists(path) or os.path.getsize(path) == 0:
                 open(path, "wb").write(get(src, True))
+                if os.path.exists(path + ".opt"):
+                    os.remove(path + ".opt")
             local.append("img/mods/%s/%d%s" % (mid, i, ext))
         except Exception:
             pass
@@ -313,6 +316,12 @@ def main():
                       r'href="((?:https://libertycity\.net)?/files/(?:gta-6/)?\d+-[a-z0-9-]+\.html)"', "https://libertycity.net")
     urls += list_items("https://vgtimes.com/games/gta-6/files/", r"/games/gta-6/files/page/(\d+)/", "https://vgtimes.com/games/gta-6/files/page/%d/",
                        r'href="((?:https://vgtimes\.com)?/games/gta-6/files/(?:[a-z0-9-]+/)*\d+-[a-z0-9-]+\.html)"', "https://vgtimes.com")
+    # метку 18+ источник часто снимает позже: такие моды перечитываем каждый запуск, иначе она остаётся навсегда
+    # (страницу, которую источник переименовал, — нет: у неё уже есть запись с тем же номером и новым адресом)
+    seen = {mod_id(u) for u in urls}
+    nums = [i.split("-")[0] for i in seen | set(old)]
+    urls += [m["url"] for m in old.values() if m.get("adult") and m.get("site") == "libertycity"
+             and m["id"] not in seen and nums.count(m["id"].split("-")[0]) == 1]
     todo = [u for u in urls if not ADULT.search(u)]
     print("Ссылок к обработке: %d" % len(todo))
 

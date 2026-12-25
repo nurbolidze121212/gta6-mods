@@ -263,7 +263,9 @@ select.sel { height: 33px; border: 1px solid var(--line); border-radius: 5px; ba
 }
 
 @media (max-width: 560px) {
-  .grid { grid-template-columns: 1fr 1fr; gap: 10px; } .logo-name { display: none; } .bar-row { gap: 10px; } .bar-links { gap: 12px; } .search { margin-left: 0; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; } .logo-name { display: none; } .bar-row { gap: 10px; } .bar-links { gap: 12px; }
+  /* поиск на телефоне — отдельной строкой: рядом со ссылками ему оставалось 24px */
+  .bar-row { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; } .search { order: 1; flex: 0 0 100%; max-width: none; margin-left: 0; } .search input { font-size: 16px; }
   #lnkGuide { display: none; } /* «Как ставить» на телефоне — в подвале и на странице мода */
   .cat-hero-title { height: 170px; } .cat-icons a { flex-basis: 84px; } .cat-icons .ci { font-size: 28px; } .cat-icons .cl { font-size: 9.5px; }
   .feat .cap { padding: 40px 12px 10px; } .feat .cap h3 { font-size: 16px; } .feat .kick { font-size: 13px; top: 8px; left: 8px; }

@@ -186,6 +186,23 @@ def visible(mods):
     return out, [m for m in mods if m not in out]
 
 
+def dedupe(mods):
+    """Один и тот же файл под двумя страницами (libertycity + allgta6mods, старая и новая версия) — оставляем одну.
+    Возвращает (моды, {id дубля: id оставленного}); порядок выбора не зависит от скачиваний, чтобы адреса не прыгали."""
+    rank = {"libertycity": 0, "vgtimes": 1, "github": 2}
+    keep, moved = {}, {}
+    order = sorted(mods, key=lambda m: m["id"])
+    order.sort(key=lambda m: m.get("date") or "", reverse=True)
+    order.sort(key=lambda m: rank.get(m.get("site"), 3))
+    for m in order:
+        url = (m.get("gh") or {}).get("main")
+        if url and keep.setdefault(url, m["id"]) != m["id"]:
+            moved[m["id"]] = keep[url]
+    if moved:
+        print("Дубли (тот же файл): скрыто %d" % len(moved))
+    return [m for m in mods if m["id"] not in moved], moved
+
+
 LIGHT_KEYS = ("id", "name", "ru", "category", "author", "date", "downloads", "likes", "votes", "rating", "comments", "site", "url", "size")
 
 
@@ -253,6 +270,8 @@ def split_catalog(mods):
                 l["gh"].update({"main": gh["main"], "name": a.get("name", ""), "size": a.get("size", "")})
                 if gh.get("source"):
                     l["gh"]["src"] = 1
+                else:
+                    l["gh"]["tag"] = gh.get("tag", "")
         light.append(l)
         desc_en = m.get("description") or ""
         desc_ru = m.get("descriptionRu") or ""
@@ -795,8 +814,16 @@ def build_seo_pages(mods):
         g_en, g_ru = _guide_topic(mods, "en", key), _guide_topic(mods, "ru", key)
         add_pair(GUIDE_PATH["en"][key], "", TOPIC[key]["en"][:2], TOPIC[key]["ru"][:2],
                  g_en[0], g_ru[0], json_en=g_en[1], json_ru=g_ru[1], ru_rel=GUIDE_PATH["ru"][key])
+    # Полный список: без своей страницы Cloudflare отдавал бы его с кодом 404
+    add_pair("/all/", "",
+             ("All GTA 6 Mods — Free Download | VICE MODS", "Full list of GTA 6 (GTA VI) mods: mod menus, cars, characters, scripts, graphics and tools. Free, direct downloads."),
+             ("Все моды GTA 6 — скачать бесплатно | VICE MODS", "Полный список модов GTA 6 (GTA VI): мод-меню, машины, персонажи, скрипты, графика и программы. Бесплатно, прямое скачивание."),
+             "<h1>All GTA 6 mods</h1>" + _mod_list(mods, "en", len(mods)) + f'<p>{_cat_links("en")}</p>',
+             "<h1>Все моды GTA 6</h1>" + _mod_list(mods, "ru", len(mods)) + f'<p>{_cat_links("ru")}</p>')
     # Страницы noindex
     for slug, t_en, t_ru in (
+        ("search", "Search | VICE MODS", "Поиск | VICE MODS"),
+        ("author", "Mods by author | VICE MODS", "Моды автора | VICE MODS"),
         ("profile", "Profile | VICE MODS", "Профиль | VICE MODS"),
         ("upload", "Upload mod | VICE MODS", "Загрузить мод | VICE MODS"),
         ("admin", "Moderation | VICE MODS", "Модерация | VICE MODS"),
@@ -953,7 +980,15 @@ def seo_title(name, tail):
     return f"{short} — {tail} | VICE MODS"
 
 
-def build_dist(mods):
+def write_redirects(moved):
+    """Автор — одна страница на всех (список рисует app.js); страницы дублей ведут на оставленный мод."""
+    lines = ["/author/* /author/ 200", "/ru/author/* /ru/author/ 200"]
+    for old, new in sorted(moved.items()):
+        lines = [f"/mod/{old}/* /mod/{new}/ 302", f"/ru/mod/{old}/* /ru/mod/{new}/ 302"] + lines
+    open(os.path.join(DIST, "_redirects"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+
+def build_dist(mods, moved):
     ids = {m["id"] for m in mods}
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
@@ -979,6 +1014,7 @@ def build_dist(mods):
             shutil.copy2(os.path.join(root_extra, f), DIST)
     build_seo_pages(mods)
     open(os.path.join(DIST, "_headers"), "w", encoding="utf-8").write(HEADERS)
+    write_redirects(moved)
     big = []
     total = 0
     count = 0
@@ -1001,7 +1037,8 @@ if __name__ == "__main__":
     optimize_images(mods)
     apply_translations(mods)
     mods, hidden = visible(mods)
+    mods, moved = dedupe(mods)
     write_hidden(hidden)
     split_catalog(mods)
     stamp_index()
-    build_dist(mods)
+    build_dist(mods, moved)

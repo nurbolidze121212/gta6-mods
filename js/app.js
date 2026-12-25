@@ -25,11 +25,14 @@
     // версия мода; «1.0.2.1» / «01.002.001» — это сборка игры, не версия мода
     const vm = (title.replace(/\b(?:build\s*)?v?(?:0?1\.0{1,3}\.0{0,2}2\.0{0,2}1|01\.002\.001)\b/gi, " ") + " " + (c.fn || "")).match(/\bv?(\d+\.\d+(?:\.\d+)*(?:-\w+)?)\b/);
     const ver = vm ? vm[1] : "";
+    // качается файл релиза GitHub — показываем его версию, а не ту, что была на сайте-источнике
+    const rel = c.gh && !(LOCAL[c.id] || []).length ? (c.gh.tag || "").match(/(\d+\.\d+(?:\.\d+)*(?:-\w+)?)/) : null;
     let t = title.replace(/\s*\(v?\d+\.\d+[^)]*\)\s*/, " ");
     if (ver) t = t.replace(new RegExp("\\s+v?" + ver.replace(/\./g, "\\.") + "(?![\\w.])"), "");
     return Object.assign({}, c, {
       title: t.replace(/\s{2,}/g, " ").trim(),
-      version: vm ? vm[1] : "",
+      version: rel ? rel[1] : ver,
+      downloads: c.downloads || 0, votes: c.votes || 0, rating: c.rating || 0, // без числа сортировка ломается (NaN)
       images: im.map(f => `/img/mods/${c.id}/${f}`),
       thumbs: im.map(f => `/img/mods/${c.id}/t${f.replace(/\.\w+$/, "")}.webp`),
       adult: !!c.adult,
@@ -95,6 +98,23 @@
   const veiled = m => m.adult && !adultOk();
   const inst = () => store.get("inst", {});
   window.VM_LIBRARY_COUNT = () => { const d = dl(), i = inst(); return MODS.filter(m => d[m.id] || i[m.id]).length; };
+  // ---------------- поиск ----------------
+  // «лексус» = lexus, «машина» = «машины»: слово ищем как есть, без русского окончания, латиницей и по синониму
+  const LAT = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
+  const SYN = { тачк: "машин", бмв: "bmw", спотифай: "spotify", ютуб: "youtube", ламборгини: "lamborghini", мерседес: "mercedes", порше: "porsche" };
+  function variants(w) {
+    const cut = /^[а-яё]+$/.test(w) ? w.replace(/(?:ами|ями|ов|ев|ах|ях|ам|ям|ой|ы|и|а|я|у|ю|е|о|ь)$/, "") : w;
+    const stem = cut.length >= 4 ? cut : w;
+    return [w, stem, stem.length >= 4 ? stem.replace(/кс/g, "x").replace(/[а-яё]/g, c => LAT[c]) : "", SYN[stem], SYN[w]].filter(Boolean);
+  }
+  function searchMods(text) {
+    const words = text.toLowerCase().split(/\s+/).filter(Boolean).map(variants);
+    return MODS.filter(m => {
+      const s = [m.title, m.name, m.ru, m.subtitle, m.author, catName(m.category), m.short, m.version].join(" ").toLowerCase();
+      return words.every(vs => vs.some(v => s.includes(v)));
+    });
+  }
+
   const updateLibCount = () => { const d = dl(), i = inst(); const el = $("#libN"); if (el) el.textContent = MODS.filter(m => d[m.id] || i[m.id]).length; };
 
   // ---------------- роутер (History API) ----------------
@@ -303,7 +323,7 @@
 
   function dlSub(m, size) {
     const mode = dlMode(m);
-    if (mode === "local") return (size ? esc(size) + " · " : "") + esc(T("dl.local"));
+    if (mode === "local") return m.gh && (m.gh.src || m.gh.source) ? esc(T("dl.source_gh")) : (size ? esc(size) + " · " : "") + esc(T("dl.local"));
     if (mode === "direct") {
       const a = (m.gh.assets || []).find(x => x.url === m.gh.main) || { name: m.gh.name, size: m.gh.size };
       return esc(a.name || "") + (a.size ? " · " + esc(a.size) : "") + " · " + esc(m.gh.src || m.gh.source ? T("dl.source_gh") : T("dl.direct"));
@@ -476,9 +496,7 @@
     else if (r === "author") { setHero(false, null); html = listing(T("list.author", { name: a || "" }), MODS.filter(m => m.author === a), ["author", a || ""], q); }
     else if (r === "search") {
       setHero(false, null); $("#q").value = a || "";
-      const words = (a || "").toLowerCase().split(/\s+/).filter(Boolean);
-      const hit = m => { const s = (m.title + " " + m.name + " " + m.subtitle + " " + m.author + " " + catName(m.category) + " " + m.short).toLowerCase(); return words.every(w => s.includes(w)); };
-      html = listing(T("list.search", { q: a || "" }), MODS.filter(hit), ["search", a || ""], Object.assign({ sort: "top" }, q));
+      html = listing(T("list.search", { q: a || "" }), searchMods(a || ""), ["search", a || ""], Object.assign({ sort: "top" }, q));
     }
     else if (r === "guide") html = guide();
     else if (r === "guides") html = app.innerHTML; // статический SEO-гайд уже в HTML, не перерисовываем
