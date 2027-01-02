@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 sys.stdout.reconfigure(encoding="utf-8")
-SKIP_ASSET = re.compile(r"sha256|sha1|md5|checksum|\.sig$|\.asc$|\.txt$|\.json$|\.pdb$|\.jpe?g$|\.png$|symbols|source code"
+SKIP_ASSET = re.compile(r"sha256|sha1|md5|checksum|\.sig$|\.asc$|\.txt$|\.json$|\.pdb$|\.jpe?g$|\.png$|\.\d\d\d$|symbols|source code"
                         r"|do[-_ ]?n[o']?t[-_ ]?download", re.I)  # «DONT-DOWNLOAD-ME.zip» — автор просит не качать (CptnTrainer)
 
 

@@ -183,6 +183,8 @@ select.sel { height: 33px; border: 1px solid var(--line); border-radius: 5px; ba
 .badge-ok { display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 3px; font-size: 10.5px; font-weight: 700; color: var(--good); background: rgba(20, 166, 96, .12); vertical-align: middle; }
 .vt { color: var(--good); font-size: 17px; display: grid; place-items: center; }
 .vt.bad { color: #e5484d; }
+.av { display: flex; gap: 6px; justify-content: center; align-items: flex-start; margin-top: 8px; font-size: 12.5px; line-height: 1.4; color: var(--good); }
+.av.bad { color: #e5484d; font-weight: 700; }
 .mini-dl { width: 30px; height: 30px; border-radius: 5px; border: 0; background: var(--panel2); color: var(--link); cursor: pointer; display: grid; place-items: center; font-size: 16px; }
 .mini-dl:hover { background: var(--grad); color: #fff; }
 .more-list { display: flex; flex-direction: column; gap: 10px; }

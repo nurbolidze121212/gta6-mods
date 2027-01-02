@@ -170,18 +170,25 @@ def optimize_images(mods):
     print("Фото: сэкономлено %.1f МБ" % (saved / 1e6))
 
 
+HIDE = {"s4mmydev/the-black-chicken"}  # сборка самой игры, не мод
+
+
+def load_local():
+    p = os.path.join(ROOT, "js", "local-files.js")
+    if not os.path.exists(p):
+        return {}
+    raw = open(p, encoding="utf-8").read()
+    return json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+
+
 def visible(mods):
     """На сайт идут только моды с прямым файлом: files/ или R2 (js/local-files.js) либо файл GitHub-релиза.
     Скрытые остаются в data/catalog-full.json и сами появятся, когда у них найдётся файл.
     window.SHOW_ALL_MODS = true в js/data.js — собрать все (для проверки)."""
     if re.search(r"SHOW_ALL_MODS\s*=\s*true", open(os.path.join(ROOT, "js", "data.js"), encoding="utf-8").read()):
         return mods, []
-    local = {}
-    p = os.path.join(ROOT, "js", "local-files.js")
-    if os.path.exists(p):
-        raw = open(p, encoding="utf-8").read()
-        local = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
-    out = [m for m in mods if local.get(m["id"]) or (m.get("gh") or {}).get("main")]
+    local = load_local()
+    out = [m for m in mods if (local.get(m["id"]) or (m.get("gh") or {}).get("main")) and (m.get("gh") or {}).get("repo") not in HIDE]
     print("На сайте: %d модов, скрыто (нет прямого файла): %d" % (len(out), len(mods) - len(out)))
     return out, [m for m in mods if m not in out]
 
@@ -238,6 +245,8 @@ def light_entry(m):
         l["shortRu"] = m["shortRu"][:200]
     if m.get("adult"):
         l["adult"] = 1
+    if m.get("av"):
+        l["av"] = m["av"]
     if m.get("exclusive") or str(m.get("id", "")).startswith("vx-"):
         l["exclusive"] = 1
     return l
@@ -249,6 +258,19 @@ def write_hidden(hidden):
         f.write("// Генерируется tools/build_site.py — моды без прямого файла, только для collect.html\nwindow.CATALOG_HIDDEN=")
         json.dump([light_entry(m) for m in hidden], f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
+
+
+def scan_mark(m, local, scans):
+    """Антивирус о файле кнопки «Скачать» (tools/scan_files.py): 1 — вирусов не найдено, строка — имя угрозы, None — не проверен целиком."""
+    r = scans.get((local.get(m["id"]) or [(m.get("gh") or {}).get("main")])[0]) or {}
+    return {"ok": 1, "bad": r.get("t")}.get(r.get("s"))
+
+
+def mark_scans(mods):
+    p = os.path.join(ROOT, "data", "scan-state.json")
+    scans, local = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}, load_local()
+    for m in mods:
+        m["av"] = scan_mark(m, local, scans)
 
 
 def split_catalog(mods):
@@ -540,6 +562,7 @@ def _cat_links(lang):
 
 
 _is_ex = lambda m: bool(m.get("exclusive")) or str(m["id"]).startswith("vx-")
+_bad = lambda m: isinstance(m.get("av"), str)  # антивирус нашёл угрозу: в подборки не берём, проверенные ставим первыми
 
 
 # Категории так, как их ищут: (заголовок EN, вводный текст EN, заголовок RU, вводный текст RU)
@@ -575,8 +598,8 @@ CAT_SEO = {
 
 def _best_picks(mods, n=10):
     """Эксклюзив VICE MODS первым, дальше по скачиваниям (лайки, дата — при равенстве). 18+ не берём."""
-    rest = sorted((m for m in mods if not m.get("adult") and not _is_ex(m)),
-                  key=lambda m: (m.get("downloads") or 0, m.get("likes") or 0, m.get("date") or ""), reverse=True)
+    rest = sorted((m for m in mods if not m.get("adult") and not _is_ex(m) and not _bad(m)),
+                  key=lambda m: (m.get("av") == 1, m.get("downloads") or 0, m.get("likes") or 0, m.get("date") or ""), reverse=True)
     return ([m for m in mods if _is_ex(m)][:1] + rest)[:n]
 
 
@@ -644,8 +667,8 @@ def _guide_topic(mods, lang, key):
     txt = lambda m: " ".join(str(m.get(k) or "") for k in ("name", "ru", "short", "shortRu"))
     hit = lambda m: m.get("category") == tp.get("cat") or ("match" in tp and re.search(
         tp["match"], txt(m), re.I) and not ("skip" in tp and re.search(tp["skip"], txt(m), re.I)))
-    picks = sorted((m for m in mods if hit(m) and not m.get("adult")),
-                   key=lambda m: (_is_ex(m), m.get("downloads") or 0, m.get("likes") or 0), reverse=True)[:40]
+    picks = sorted((m for m in mods if hit(m) and not m.get("adult") and not _bad(m)),
+                   key=lambda m: (_is_ex(m), m.get("av") == 1, m.get("downloads") or 0, m.get("likes") or 0), reverse=True)[:40]
     names, items = [], []
     for m in picks:
         name = ((m.get("ru") or m.get("name")) if lang == "ru" else (m.get("name") or m.get("ru"))) or m["id"]
@@ -1038,6 +1061,7 @@ if __name__ == "__main__":
     apply_translations(mods)
     mods, hidden = visible(mods)
     mods, moved = dedupe(mods)
+    mark_scans(mods)
     write_hidden(hidden)
     split_catalog(mods)
     stamp_index()

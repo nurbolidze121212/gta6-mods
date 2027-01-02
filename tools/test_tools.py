@@ -1,8 +1,11 @@
 """Самопроверка выбора файлов и дублей, без сети:  python tools/test_tools.py"""
 import datetime
+import hashlib
 import io
+import json
 import os
 import sys
+import tempfile
 import urllib.error
 import zipfile
 
@@ -10,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_site as b  # noqa: E402
 import find_on_gtahub as h  # noqa: E402
 import github_releases as g  # noqa: E402
+import scan_files as s  # noqa: E402
 import source_gta6repo as r6  # noqa: E402
 
 
@@ -74,4 +78,48 @@ page = ('<script type="application/ld+json">{"@graph":[{"@type":"SoftwareApplica
         "https://github.com/ACDevkit/Kerosene https://github.com/ACDevkit/Kerosene https://github.com/huarata/BiggerWallet.")
 assert r6.parse("https://gta6repo.com/mods/bigger-wallet", page)["repo"] == "huarata/BiggerWallet"
 assert r6.parse("https://gta6repo.com/mods/x", "<html></html>")["repo"] == ""
+# одна часть разрезанного архива — не файл мода; сборки самой игры на сайт не идут
+assert g.SKIP_ASSET.search("Game-win64.zip.001") and not g.SKIP_ASSET.search("Mod-1.0.100.zip")
+assert b.visible([{"id": "x", "gh": {"repo": "s4mmydev/the-black-chicken", "main": "u"}}])[0] == []
+
+# антивирус: «чисто» только при явном OK, неполная проверка — отдельно
+assert s.parse("/t/0: OK\n/t/1: Win.Trojan.A-1 FOUND\n/t/2: Heuristics.Limits.Exceeded.MaxFiles FOUND\n/t/3: Can't open file ERROR") == {
+    "0": ("ok", ""), "1": ("bad", "Win.Trojan.A-1"), "2": ("part", "")}
+assert hashlib.sha256(s.EICAR.encode()).hexdigest() == "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f"
+day = datetime.date(2027, 1, 2)
+assert s.due(None, "a", day) and s.due({"e": "b", "d": "2027-01-02"}, "a", day) and s.due({"e": "a", "d": "2026-12-01"}, "a", day)
+assert not s.due({"e": "a", "d": "2027-01-01"}, "a", day)
+scans = {"u": {"s": "ok", "d": "2027-01-02", "e": "a", "h": "f"}, "files/x.zip": {"s": "bad", "d": "2027-01-02", "e": "a", "h": "f", "t": "V"}}
+assert b.scan_mark({"id": "m", "gh": {"main": "u"}}, {}, scans) == 1
+assert b.scan_mark({"id": "m", "gh": {"main": "u"}}, {"m": ["files/x.zip"]}, scans) == "V"  # свой файл важнее ссылки
+assert b.scan_mark({"id": "m", "gh": {"main": "new"}}, {}, scans) is None
+assert b.scan_mark({"id": "m", "gh": {"main": "u"}}, {}, {"u": {"s": "part"}}) is None  # проверен не целиком — зелёной отметки нет
+picks = b._best_picks([{"id": i, "downloads": n, "av": av} for i, n, av in (("bad", 9, "V"), ("new", 5, None), ("ok", 1, 1))])
+assert [x["id"] for x in picks] == ["ok", "new"]
+
+# весь проход без сети: подменённый и не скачавшийся файл теряет старую отметку, не изменившийся — не перепроверяется
+with tempfile.TemporaryDirectory() as d:
+    s.STATE, s.EICAR = os.path.join(d, "s.json"), "harmless"
+    old = {"s": "ok", "d": datetime.date.today().isoformat(), "e": "1", "h": "h"}
+    json.dump({"same": old, "swapped": old, "removed": old}, open(s.STATE, "w"))
+    s.live_files = lambda: dict.fromkeys(("same", "swapped", "new", "evil", "silent"), "Mod")
+    s.probe = lambda u: None if u == "silent" else (9, "1" if u == "same" else "2")
+
+    def fetch(u, path):
+        assert u != "same"
+        if u == "swapped":
+            raise OSError("no file")
+        open(path, "w").write(u)
+        return "sha"
+    s.fetch = fetch
+    s.clam = lambda f: {n: ("bad", "V") if open(os.path.join(f, n)).read() in ("evil", "harmless") else ("ok", "") for n in os.listdir(f)}
+    s.main(1)
+    got = json.load(open(s.STATE))
+    assert {u: r["s"] for u, r in got.items()} == {"same": "ok", "new": "ok", "evil": "bad"} and got["evil"]["t"] == "V"
+    s.clam = lambda f: {}
+    try:
+        s.main(1)
+        raise AssertionError("сломанный антивирус не замечен")
+    except SystemExit:
+        pass
 print("ok")

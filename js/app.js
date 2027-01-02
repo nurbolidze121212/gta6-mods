@@ -222,16 +222,20 @@
   }
 
   // ---------------- страницы ----------------
+  // антивирус (tools/scan_files.py): av = 1 — вирусов не найдено, строка — имя угрозы. В рекомендациях проверенные первыми, заражённых нет
+  const infected = m => typeof m.av === "string";
+  const byTrust = (a, b) => (b.av === 1) - (a.av === 1) || b.downloads - a.downloads;
+
   function home() {
     setHero(true, null);
-    const quick = m => m.local.length || (m.gh && m.gh.main);
-    const feat = MODS.filter(m => m.featured && m.images.length && quick(m) && !m.adult).sort((a, b) => b.downloads - a.downloads);
-    MODS.filter(m => !m.featured && m.images.length && quick(m) && m.category !== "saves" && !m.adult).sort((a, b) => b.downloads - a.downloads)
+    const quick = m => (m.local.length || (m.gh && m.gh.main)) && !infected(m);
+    const feat = MODS.filter(m => m.featured && m.images.length && quick(m) && !m.adult).sort(byTrust);
+    MODS.filter(m => !m.featured && m.images.length && quick(m) && m.category !== "saves" && !m.adult).sort(byTrust)
       .forEach(m => { if (feat.length < 5) feat.push(m); });
     const big = feat[0], small = feat.slice(1, 5);
     const excl = MODS.filter(m => m.exclusive).sort((a, b) => ts(b) - ts(a)).slice(0, 8);
     const latest = MODS.slice().sort((a, b) => ts(b) - ts(a)).slice(0, 12);
-    const top = MODS.slice().sort((a, b) => b.downloads - a.downloads).slice(0, 12);
+    const top = MODS.filter(m => !infected(m)).sort(byTrust).slice(0, 12);
     const req = MODS.filter(m => m.required);
     const featTile = (m, cls) => `<a class="feat ${cls}" href="${link(["mod", m.id])}">${cover(m, 0, cls === "big")}
       ${cls === "big" ? `<span class="kick">${esc(T("home.featured_badge"))}</span>` : ""}
@@ -332,6 +336,8 @@
     return (size ? esc(size) + " · " : "") + esc(T("dl.on_site", { site: m.site }));
   }
 
+  const avLine = m => m.av ? `<div class="av${infected(m) ? " bad" : ""}">${I("shield")} <span>${esc(infected(m) ? T("av.bad", { threat: m.av }) : T("av.ok"))}</span></div>` : "";
+
   function shareBox(m) {
     const u = encodeURIComponent(location.origin + link(["mod", m.id])), t = encodeURIComponent(m.title);
     const a = (href, name) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`;
@@ -343,7 +349,7 @@
     loadDetail(m);
     const imgs = m.images.length ? m.images : [null];
     const more = MODS.filter(x => x.author === m.author && x.id !== m.id).slice(0, 3);
-    const similar = MODS.filter(x => x.category === m.category && x.id !== m.id).sort((a, b) => b.downloads - a.downloads).slice(0, 4);
+    const similar = MODS.filter(x => x.category === m.category && x.id !== m.id && !infected(x)).sort(byTrust).slice(0, 4);
     const steps = m.install || window.INSTALL_BY_TYPE[m.type] || window.INSTALL_BY_TYPE.file;
     const sizeFirst = m.files[0] ? m.files[0].size : m.fs || m.size;
     const depLinks = m.deps.map(d => { const target = MODS.find(x => x.title.toLowerCase().startsWith(d.toLowerCase().split(" ")[0])); return target ? `<a href="${link(["mod", target.id])}">${esc(d)}</a>` : esc(d); }).join(", ");
@@ -362,7 +368,7 @@
       <div class="mod">
         <aside>
           <div class="dl"><button class="dl-btn" data-dl="${m.id}">${I("download")} ${esc(T("dl.btn"))}</button>
-            <div class="dl-sub">${dlSub(m, sizeFirst)}</div></div>
+            <div class="dl-sub">${dlSub(m, sizeFirst)}</div>${avLine(m)}</div>
           ${m.adult ? "" : shareBox(m)}
           <div class="box author"><div class="ava">${esc((m.author || "?").trim()[0].toUpperCase())}</div>
             <div><a href="${link(["author", m.author])}"><b>${esc(m.author || "—")}</b></a><small>${esc(T("mod.catalog_count", { files: files(MODS.filter(x => x.author === m.author).length) }))}</small>

@@ -1,0 +1,60 @@
+# Проверка файлов модов антивирусом ClamAV. Файлы качает и проверяет машина GitHub, после запуска она стирается.
+# Результат data/scan-state.json попадает на страницы модов при сборке Cloudflare Pages.
+name: Проверить файлы антивирусом
+
+on:
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/scan_files.py", ".github/workflows/scan.yml"]
+
+concurrency:
+  group: vice-mods-scan
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  scan:                            # работает с чужими файлами — без права записи в репозиторий
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: ClamAV
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clamav
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+      - name: Проверка
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python3 tools/scan_files.py 120
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan
+          path: data/scan-state.json
+
+  save:
+    needs: scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: scan
+          path: data
+      - run: |
+          git config user.name "vice-mods-bot"
+          git config user.email "vice-mods-bot@users.noreply.github.com"
+          git add data/scan-state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Проверка файлов антивирусом $(date -u +'%Y-%m-%d %H:%M')"
+          git push || (git pull --rebase && git push)
