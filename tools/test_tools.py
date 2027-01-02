@@ -94,6 +94,7 @@ assert b.scan_mark({"id": "m", "gh": {"main": "u"}}, {}, scans) == 1
 assert b.scan_mark({"id": "m", "gh": {"main": "u"}}, {"m": ["files/x.zip"]}, scans) == "V"  # свой файл важнее ссылки
 assert b.scan_mark({"id": "m", "gh": {"main": "new"}}, {}, scans) is None
 assert b.scan_mark({"id": "m", "gh": {"main": "u"}}, {}, {"u": {"s": "part"}}) is None  # проверен не целиком — зелёной отметки нет
+assert b.scan_mark({"id": "m", "gh": {"main": "u"}}, {}, {"u": {"s": "bad", "t": "V", "h": next(iter(b.CLEARED))}}) is None
 picks = b._best_picks([{"id": i, "downloads": n, "av": av} for i, n, av in (("bad", 9, "V"), ("new", 5, None), ("ok", 1, 1))])
 assert [x["id"] for x in picks] == ["ok", "new"]
 

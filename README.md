@@ -4,7 +4,7 @@
 
 **[Open the catalog: gta6-mods.pages.dev](https://gta6-mods.pages.dev/)** · [Русская версия](https://gta6-mods.pages.dev/ru/) · [Telegram](https://t.me/vicemods_gta6)
 
-VICE MODS is a free catalog of 450+ GTA 6 (GTA VI) mods for story mode: mod menus, trainers, cars, characters, graphics, radio and save tools. The Download button gives you the file straight away, with no redirects. New mods are added automatically every few hours.
+VICE MODS is a free catalog of 860+ GTA 6 (GTA VI) mods for story mode: mod menus, trainers, cars, characters, graphics, radio and save tools. The Download button gives you the file straight away, with no redirects. New mods are added automatically every few hours.
 
 ## What are you looking for?
 
@@ -25,7 +25,7 @@ VICE MODS is a free catalog of 450+ GTA 6 (GTA VI) mods for story mode: mod menu
 
 ## Моды GTA 6 на русском
 
-Бесплатный каталог: 450+ модов GTA 6 с описанием на русском и прямым скачиванием. **[Открыть каталог](https://gta6-mods.pages.dev/ru/)**
+Бесплатный каталог: 860+ модов GTA 6 с описанием на русском и прямым скачиванием. **[Открыть каталог](https://gta6-mods.pages.dev/ru/)**
 
 [Лучшие моды](https://gta6-mods.pages.dev/ru/guides/luchshie-mody-gta-6/) · [Как установить](https://gta6-mods.pages.dev/ru/guides/kak-ustanovit-mody-gta-6/) · [GTA 6 вылетает](https://gta6-mods.pages.dev/ru/guides/mody-gta-6-ne-rabotayut/) · [Мод-меню](https://gta6-mods.pages.dev/ru/guides/mod-menyu-gta-6/) · [Машины](https://gta6-mods.pages.dev/ru/guides/mashiny-gta-6/) · [VODKA](https://gta6-mods.pages.dev/ru/guides/mody-gta-6-vodka/) · [LARP](https://gta6-mods.pages.dev/ru/guides/mody-gta-6-larp/) · [PS5](https://gta6-mods.pages.dev/ru/guides/mody-gta-6-ps5/) · [Игра с друзьями](https://gta6-mods.pages.dev/ru/guides/gta-6-onlayn-kooperativ/) · [Сохранения](https://gta6-mods.pages.dev/ru/guides/sohraneniya-gta-6/) · [Своя музыка](https://gta6-mods.pages.dev/ru/guides/radio-muzyka-gta-6/)
 

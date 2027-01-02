@@ -260,9 +260,15 @@ def write_hidden(hidden):
         f.write(";\n")
 
 
+# ложные тревоги ClamAV (sha256 файла): другие антивирусы чисты. Отметки нет ни зелёной, ни красной; новая версия файла проверится заново
+CLEARED = {"b5f7274608984a01ebdc3f498f36d09558c1a67c9674f5d53b717cb88d404135"}  # Local-Interactive 7.0.0, VirusTotal 0 из 66 (2027-01-02)
+
+
 def scan_mark(m, local, scans):
     """Антивирус о файле кнопки «Скачать» (tools/scan_files.py): 1 — вирусов не найдено, строка — имя угрозы, None — не проверен целиком."""
     r = scans.get((local.get(m["id"]) or [(m.get("gh") or {}).get("main")])[0]) or {}
+    if r.get("h") in CLEARED:
+        return None
     return {"ok": 1, "bad": r.get("t")}.get(r.get("s"))
 
 
