@@ -515,12 +515,6 @@
 "h": "2ec7c0e25e0bf905efea32f826f5188d37e378d6dce45cda637c28c25c8f6fac",
 "s": "ok"
 },
-"files/lc251588-tattoo-unlocked-all-tattoos-available/tattoo-unlocked-source.zip": {
-"d": "2027-01-02",
-"e": "\"2d428415cd18a92931174c99f91e4b89\"",
-"h": "3499aacafdaa5d4a3e4bcdeb1425977c12ac2d9413ab284804a341d2f9097f8b",
-"s": "ok"
-},
 "files/lc251640-better-wiper-blades/BetterWiperBlades-source.zip": {
 "d": "2027-01-02",
 "e": "\"11a67de9f6ea12a2823f8b31ea9e058c\"",
@@ -851,6 +845,12 @@
 "h": "d0e78d1e5fb2fbca159053cee1635d23b8c772e2f9fa4c0f1ed6de803eab3ccc",
 "s": "ok"
 },
+"https://github.com/Atlantic1929/LeonidaWalker/releases/download/v0.4.0/LeonidaWalker-0.4.0-win64.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF685C3FF63D71\"",
+"h": "dbd74221b810876468ecd4923502f9e9996bab7c8b8b6d0287523fbe605aa46e",
+"s": "ok"
+},
 "https://github.com/Audacity6L/Audacity-6-Modloader/releases/download/v1.0.1/hello_mod-package.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF61416D3B94CC\"",
@@ -1037,6 +1037,12 @@
 "h": "4edda5d858544b4c14d28254dc2971600ec85ebadee355d2bb55a014f61a43fb",
 "s": "ok"
 },
+"https://github.com/CRPlanner/Leonida-Garages/releases/download/v1.1.0/leonida-garages-v1.1.0-clean.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF685F19EC7D78\"",
+"h": "f23a32677f8619e83d118d2152e3dd9a064c17dec9bad99d31df77c84d82eaac",
+"s": "ok"
+},
 "https://github.com/CapraCoding/PawsAndFound/releases/download/v0.10.2/PawsAndFound-v0.10.2-release.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF663B28337B09\"",
@@ -1051,8 +1057,8 @@
 },
 "https://github.com/ChampionTyrant/gta-6-vodka-pc/archive/HEAD.zip": {
 "d": "2027-01-02",
-"e": "\"166b17fafd6f6efb5fb2b7ece829289c3201ef33977f88f9a255e82c2cd97a74\"",
-"h": "3c9d611cbbc433c1cd4c5449ade3ca4e96af7db45ee50ef6027245c8e85258dd",
+"e": "\"92a230a21f904327099affa8b921742cc2403d9c9386da387c654c05cb2deb4e\"",
+"h": "f6cf809ae4049304904c5ee09aef456d4eecd03f576f7798bba4cd7196352e72",
 "s": "ok"
 },
 "https://github.com/Chaneklaus/Mandys-ReLove/releases/download/v1.5.1/Mandys-ReLove-1.5.1-Windows.zip": {
@@ -1115,10 +1121,22 @@
 "h": "09c5fc28429882cbd22f1347ffbd24d6a6e49e5d95c89d70450f4591a152203e",
 "s": "ok"
 },
+"https://github.com/CluckinDev/animations-gta6/releases/download/v1.3.0/animations-1.3.0-pengvin.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF6691D43AA232\"",
+"h": "55a6f213ec47d90f4d5e43ec0ada73d4264074515e342ee41fc2b69bb3af3805",
+"s": "ok"
+},
 "https://github.com/CluckinDev/undercover-gta6/releases/download/v0.5.18/undercover-0.5.18-pengvin.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF669CC41A506F\"",
 "h": "1ca2a1eb722800a8e6e7db1a48420ec16a38573e4a95549026de614aedae0061",
+"s": "ok"
+},
+"https://github.com/CluckinDev/waink-it-2.0-gta6/releases/download/v2.0.29/waink-it-2.0-v2.0.29-pengvin.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF669CC705B78A\"",
+"h": "9cd9b410602a49f052818218d3c11bf5556e4d1bd80a896e5d338f4e9887c7c6",
 "s": "ok"
 },
 "https://github.com/CodeOfTheRing/Pull-Over-Rest/archive/HEAD.zip": {
@@ -1375,8 +1393,8 @@
 },
 "https://github.com/FreemoV/gta-vi-save-vault/archive/HEAD.zip": {
 "d": "2027-01-02",
-"e": "\"4e0bf2db3c3cc1533e180b229d0f4d45f1c7d0b39e82e681c8b203714afc431a\"",
-"h": "1d7f0b53b1c68b03bfb6de96e7011ffb4d71f085b6cc84d8db753532a268e543",
+"e": "\"ac24f53771a861e7080832994e383d0adf253f36f8cc86bbc01cf7f386df8d59\"",
+"h": "db89478b2ae6f616e874affb4831b784207f8bcfb4afae0f5d90cf6df5b38133",
 "s": "ok"
 },
 "https://github.com/Fritix8477/leonida-dispatch/releases/download/v1.1.12-fr.3.52/LeonidaDispatchLauncher-1.1.12-FR.3.52.exe": {
@@ -1661,6 +1679,12 @@
 "h": "ac12dfaf6f3fe92fb8bed89dd8cc892cf82ae3079f74e168013ad2d376d9645d",
 "s": "ok"
 },
+"https://github.com/Joune61/Nitro-Button/releases/download/v1.0.0/Nitro_Button-1.0.0.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF65D539BB2AE8\"",
+"h": "a4a97ddfea0610c218568de3f4bd7aa96256442d845414af1d88846451998db4",
+"s": "ok"
+},
 "https://github.com/Kainey/GTA6-Mods/archive/HEAD.zip": {
 "d": "2027-01-02",
 "e": "\"c8c1c83da33f3a40aaeb7c674aed4b6481db4de4aea6546a4e53951601387d01\"",
@@ -1824,6 +1848,12 @@
 "h": "e4b5acd146ab82e319068ea6c009e2575e0ce07dc685f5ff9c29dda82163e48d",
 "s": "ok"
 },
+"https://github.com/Kr1mX06/krm-streetwear/releases/download/V1/KRM_Streetwear_by_Rim-K06510_V1.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF65D4ED02A352\"",
+"h": "46a3f727c43bc81be0c38e2bb5030bba01834fd09c5f6e8725f58c0ddee60f25",
+"s": "ok"
+},
 "https://github.com/Kuroosh/vice-mod-menu-ps5/releases/download/1.0.0.1/Vice_Mod_Menu.elf": {
 "d": "2027-01-02",
 "e": "\"0x8DF4E3B15A028F8\"",
@@ -1960,6 +1990,12 @@
 "d": "2027-01-02",
 "e": "\"0x8DF67E6B8C6039B\"",
 "h": "06fa4571330cfe6a1e3ce2788c3c109af9eb8cb1c19ba98fb1b0a6041331cb55",
+"s": "ok"
+},
+"https://github.com/MART1NVNNNN/RAIN-LENS-/releases/download/v1.1.1/RainLens_1.1.1.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF67F5EE12B20B\"",
+"h": "6a6800cf0c1ebb21d6f07654c133e4d9875cc9ddfaf699ea7e07894d22c4da8f",
 "s": "ok"
 },
 "https://github.com/Marayco/GTA6-Director/releases/download/v0.3.2/GTA6-Director-0.3.2-win-x64.zip": {
@@ -2136,6 +2172,12 @@
 "h": "2f5a004d593d4716d3678f4c7a060b2d6fb9d8ff2f6d627ab540b8e0b80c33a5",
 "s": "ok"
 },
+"https://github.com/P1nkmanVI/P1nkMenu/releases/download/v2026.12.15/P1nkMenu-2026.12.15.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF5AEBBA017254\"",
+"h": "414d4386d998b3443749e6529d00d413de25c74adf3b6e4c7a9586e9c2061f5c",
+"s": "ok"
+},
 "https://github.com/PEVsufferer/VImenu/releases/download/v1.2.2/VImenu-v1.2.2-win64.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF60230771F104\"",
@@ -2248,6 +2290,12 @@
 "d": "2027-01-02",
 "e": "\"0x8DF5E9BA1E5ADC8\"",
 "h": "edc24d148e3fe94e4ded4d342ab831c5e22de7dc30016b6b9e344034c1a59424",
+"s": "ok"
+},
+"https://github.com/PureDark/PD-GTA6VR/releases/download/v0.2.84/GTA6VR-v0.2.84.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF68C70553C888\"",
+"h": "af2f7ed58c1d1f2ec83870142346721ca6498fc819753514d590277c22924693",
 "s": "ok"
 },
 "https://github.com/Rakanrkk/LeonidaSub/releases/download/v1.2.3/LeonidaSub-windows-x64.zip": {
@@ -2536,6 +2584,12 @@
 "d": "2027-01-02",
 "e": "\"0x8DF5EEBF68D1796\"",
 "h": "56191c18455e85740d97068e5d7280d9ce00933c62d96f5599e6a59109f99818",
+"s": "ok"
+},
+"https://github.com/TheSushi22/GTA-6-SushiGPS/releases/download/Version/SushiGPS.dll": {
+"d": "2027-01-02",
+"e": "\"0x8DF678DDE36E90B\"",
+"h": "65c764f5d99f286ed3846fcc6999ec114bf8f4f4f59640b4e8e020e876629719",
 "s": "ok"
 },
 "https://github.com/ThiagoTodeschini/radio-swap-vi/releases/download/v0.4.1/RadioSwap-update.zip": {
@@ -3066,6 +3120,18 @@
 "h": "db6981f325a402ae32ddc1e3dd281b13fbb8eac1ed4e1f46e62da2b8570d07ad",
 "s": "ok"
 },
+"https://github.com/berkeflz-real/tattoo-unlocked/releases/download/v1.0.1/Tattoo-Unlocked-1.0.1.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF68E60FB97369\"",
+"h": "b78427074e00cbff0b17846b7c24ee03fa07772a490b49c9b8ee3d6732bb4711",
+"s": "ok"
+},
+"https://github.com/big-dutchy/lockon-range/releases/download/1.3.1/LockOnRange-1.3.1.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF65ECCBED198B\"",
+"h": "55953c972b645e6244b226aff887e90d030cb077cbfc28d3941bd87ea75a60bf",
+"s": "ok"
+},
 "https://github.com/bigFloofster/completionistVI/releases/download/v1.6.0/CompletionistVI-v1.6.0.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF5ECAFC7F201A\"",
@@ -3546,6 +3612,12 @@
 "h": "3fd2367e61fcdf6105b40c746c349d84d84276a60d6ec59868a6eea5ce13bbdb",
 "s": "ok"
 },
+"https://github.com/eyedeuh/SELECTOR/releases/download/1.1.0/Selector-1.1.0.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF61D38640ED1D\"",
+"h": "e1a451093529c2c2636e0fd67443197eeef658e29b201d46bc5e5abfb69ff08e",
+"s": "ok"
+},
 "https://github.com/eyedeuh/SOUTHPAW/releases/download/0.2.1/Southpaw-0.2.1.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF61D48E91AA72\"",
@@ -3592,6 +3664,12 @@
 "d": "2027-01-02",
 "e": "\"0x8DF5A437CF882C1\"",
 "h": "b3fdcbec9191726bdc274277b543cb093a57419c2dea47c2b5f1d86b411bc443",
+"s": "ok"
+},
+"https://github.com/fbxx0/DriVIng-Realistic-Vehicle-Control/releases/download/1.0/DriVIng-1.0-public-windowed-hotfix.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF68BA9D0304C7\"",
+"h": "27e44e51ef20ce24c15136bda340a6fb52033ea1e3d9ae633fa9ae8677cbf655",
 "s": "ok"
 },
 "https://github.com/femurfracture/Kickback/releases/download/v1.8.2/Kickback-1.8.2.zip": {
@@ -3792,6 +3870,12 @@
 "h": "e7c04fc7d87a0bdcd4e3a977f1f83d070dfd71b382f5460e8db85bb5269b0e05",
 "s": "ok"
 },
+"https://github.com/itskudasai/GTA6-Greek/releases/download/v0.8.2/GTA6-Greek-AutoSetup-0.8.2.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF67F7707B3A9F\"",
+"h": "6e5df3ef07f90d8fa3c6be79636b00deec7e5b596845204db0e21e5c1a3ea387",
+"s": "ok"
+},
 "https://github.com/itzdaimy/DiamondCasino/releases/download/v0.4.0/DiamondCasino-0.4.0-windows-x64.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF61FCDC57C354\"",
@@ -3892,6 +3976,12 @@
 "d": "2027-01-02",
 "e": "\"0x8DF5BB43FC7D2D2\"",
 "h": "4595cb0f6489832d02c0560e857a1729d0fdd4ac023724fb92949726a5fa5913",
+"s": "ok"
+},
+"https://github.com/justr4mzi/gta-vi-vice-city-moods/releases/download/v1.0/Vice-City-Moods-1.0.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF6734C9BD9820\"",
+"h": "f812b9ac6ffad0fa18e5f9842096de049f86191765adb5c3f268fc0559d15dfe",
 "s": "ok"
 },
 "https://github.com/kAly-59/auto-jacket-restore/releases/download/v1.2.1/AutoJacketRestore.dll": {
@@ -4050,6 +4140,12 @@
 "h": "40c90cd7512cb6eda2b24b96edb0ef3bf75f797a41aab85c091d4731039295de",
 "s": "ok"
 },
+"https://github.com/lyrio4148-code/Smoking-Overhaul/releases/download/1.0.0/smoking-overhaul-1.0.0.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF685C3DD1EB58\"",
+"h": "c0d8b900d8a44afb878f60ed76ad58b7ee053f7b5ea7ec3f81ef37f61f9a09ba",
+"s": "ok"
+},
 "https://github.com/maddenaims/Apple-Music-VI/releases/download/v1.1.3/AppleMusicVI-1.1.3.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF5FEAC6A40641\"",
@@ -4204,6 +4300,12 @@
 "d": "2027-01-02",
 "e": "\"0x8DF67D898FC1010\"",
 "h": "d6133a8ec6718d942dee1699a209ec8c873a51b0c768ecbc5a2cb507a48073f1",
+"s": "ok"
+},
+"https://github.com/mybugga/OpenSix/releases/download/v0.10.4/OpenSix-0.10.4-win-x64.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF6880FEC5E7CC\"",
+"h": "81b634a370cbdcb29bf8b4f951752850e943abf6fb3d27d1b5f7313eb157af1e",
 "s": "ok"
 },
 "https://github.com/myvoow/gta6-save-editor/releases/download/v0.1.0/gta6-save-editor.exe": {
@@ -4500,6 +4602,12 @@
 "h": "5420783b66111f07d281c6d627b4f78a05c7a4d83191f7217d5ddce7c9d2b22d",
 "s": "ok"
 },
+"https://github.com/rikyroky91-commits/TRUE-VR-mod-for-GTA-6/releases/download/v3.0.0-true-vr/ps5-vi-vr-eu.elf": {
+"d": "2027-01-02",
+"e": "\"0x8DF68EAAC48DB80\"",
+"h": "28be1d0e12c966045377f84a02234bfdda09e0458a7bffec1bfad749a84bc75b",
+"s": "ok"
+},
 "https://github.com/robin00795/gta6-real-car-logos/releases/download/v2.4/Vrais-Logos-Voitures-2.4.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF684EB911B367\"",
@@ -4542,12 +4650,6 @@
 "h": "a2e624930c4f2ab92fd86eb6023460b6492caa5bd7a4c2669678502f544e6f13",
 "s": "ok"
 },
-"https://github.com/s4mmydev/the-black-chicken/releases/download/v0.8.1-tbc/TheBlackChicken-0.8.1-win64.zip.001": {
-"d": "2027-01-02",
-"e": "\"0x8DF60D315C951AA\"",
-"h": "9ea47a6743a72ff04f07dd469990041bb9e972e74b7525eef1e2bc3fafa27a7a",
-"s": "ok"
-},
 "https://github.com/sadykov-maksim/gtavi_save_editor/releases/download/v1.0.0/VICE-SAVE-v1.0.0-source.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF5996221F3BC3\"",
@@ -4588,6 +4690,18 @@
 "d": "2027-01-02",
 "e": "\"0x8DF665F88C84C9C\"",
 "h": "98f8cd14bb52cc0e6ac51c99143bfd5c1fe65dee65fca1086058c0711e1df0f1",
+"s": "ok"
+},
+"https://github.com/shapowed/GTA-6-BMW-M2/releases/download/v1.3.0/GTA-6-BMW-M2.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF655AD3E8D002\"",
+"h": "1ee7662c735de7fc61cb4c1245028a6146567b835bcabb6e07cf69085ebfc794",
+"s": "ok"
+},
+"https://github.com/shapowed/GTA-6-BMW-M5/releases/download/v1.3.0/GTA-6-BMW-M5.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF655AD60CB2D7\"",
+"h": "5fec66d3d82fba927804cdd2dd48f6375be692823551796309afa64f4e126741",
 "s": "ok"
 },
 "https://github.com/sherkovpt/Prospero-SK-LSFG/releases/download/v0.1.11/prospero-sk-lsfg-dll-converter.zip": {
@@ -4752,6 +4866,12 @@
 "h": "cc20e7c6c9f100a705ba686c2de5b994757d7dc0adcb2771648c3c09b0a43c21",
 "s": "ok"
 },
+"https://github.com/srkoliveira/car-transport/releases/download/v2.0/CarTransport-2.0.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF6486F12271B5\"",
+"h": "08481a0a0187c963c7f9e6f6871c209bb049261072bd0ffa273cb73b20ee5029",
+"s": "ok"
+},
 "https://github.com/ssyst3mfr/leonida-undead/releases/download/v2.6.0/LeonidaUndead-v2.6.0.zip": {
 "d": "2027-01-02",
 "e": "\"0x8DF66CD050045AA\"",
@@ -4804,6 +4924,12 @@
 "d": "2027-01-02",
 "e": "\"0x8DF679962130D1A\"",
 "h": "8cd6dadf13b4f4532f7538643f7d53cb7cd0a63d55195be776547cf0a5a852a4",
+"s": "ok"
+},
+"https://github.com/t12lve/Kiffeurs/releases/download/v1.3.0/Kiffeurs.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF68CD8F3055EF\"",
+"h": "f68193190724f31e1654879c71405da6709de35814af615065d0775dce66df07",
 "s": "ok"
 },
 "https://github.com/t12lve/ShutterSix/releases/download/v0.11.2/ShutterSix-v0.11.2-Core.zip": {
@@ -5086,6 +5212,12 @@
 "d": "2027-01-02",
 "e": "\"0x8DF67E90905DED6\"",
 "h": "224638b0f8704ceb2f747e40b4efe243dcb9386c05901f8c766422040dee5b55",
+"s": "ok"
+},
+"https://github.com/wnonymoux-rgb/leonida-account/releases/download/1.1.2/Leonida-Account-1.1.2.zip": {
+"d": "2027-01-02",
+"e": "\"0x8DF68C56659E1E1\"",
+"h": "80b847de856c42cbfb52cd0fde678744c7fa99344c9e136936260cdbb026bc4c",
 "s": "ok"
 },
 "https://github.com/woovie/vicehook-mod-menu/archive/HEAD.zip": {
