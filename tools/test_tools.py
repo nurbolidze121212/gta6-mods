@@ -8,7 +8,9 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_site as b  # noqa: E402
+import find_on_gtahub as h  # noqa: E402
 import github_releases as g  # noqa: E402
+import source_gta6repo as r6  # noqa: E402
 
 
 def mod(mid, name, author, site=""):
@@ -35,6 +37,8 @@ assert g.is_own(mod("x1-abc", "Abc", "Someone", "https://github.com/a/zzz"), "a/
 assert g.score("VICEHUSTLING-1.7.1.zip") > g.score("VICEHUSTLING-1.7.1-source.zip")
 assert g.score("Resource-Pack.zip") == g.score("Pack.zip")
 
+assert g.pick("a/b", "v1", [{"name": n, "url": n, "date": ""} for n in ("Home-1-pengvin.zip", "Home-1.zip")])["main"] == "Home-1.zip"
+
 # архив с одним README — не мод
 assert g.hollow(archive("r/README.md", "r/.gitattributes"), 65536)
 assert not g.hollow(archive("r/README.md", "r/main.luau"), 65536)
@@ -57,4 +61,17 @@ gh = {"main": "https://x/a.zip"}
 kept, moved = b.dedupe([{"id": "ag-a", "site": "allgta6mods", "downloads": 9, "gh": gh}, {"id": "lc1-a", "site": "libertycity", "gh": gh},
                         {"id": "lc2-b", "site": "libertycity"}])
 assert [x["id"] for x in kept] == ["lc1-a", "lc2-b"] and moved == {"ag-a": "lc1-a"}
+
+# GTAHub: только тот же мод (целые слова в названии, один автор), а не похожий кусок слова
+assert h.matches(mod("lc250348-homestead", "Homestead — 13 homes", "seven"), "seven/homestead")
+assert not h.matches(mod("lc250348-homestead", "Homestead — 13 homes", "seven"), "other/homestead")
+assert not h.matches(mod("lc250589-auto-turn-signal", "Auto Turn Signal — indicators", "x"), "PoeticInsanity/Indica")
+assert not h.matches(mod("lc1-vice-city-map", "Vice City Map", "Bob"), "Michel/ViceCity")
+assert h.matches(mod("lc250561-jf", "JF PC Native Controls & Phone", "=jF="), "jfmmm/jf-pc-native-controls")
+
+# gta6repo: из ссылок страницы берётся репозиторий мода, а не загрузчика
+page = ('<script type="application/ld+json">{"@graph":[{"@type":"SoftwareApplication","name":"Bigger Wallet [VISE]","author":{"name":"OpenSource"}}]}</script>'
+        "https://github.com/ACDevkit/Kerosene https://github.com/ACDevkit/Kerosene https://github.com/huarata/BiggerWallet.")
+assert r6.parse("https://gta6repo.com/mods/bigger-wallet", page)["repo"] == "huarata/BiggerWallet"
+assert r6.parse("https://gta6repo.com/mods/x", "<html></html>")["repo"] == ""
 print("ok")

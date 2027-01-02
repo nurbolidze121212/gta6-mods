@@ -373,7 +373,7 @@
             <tr><td>${esc(T("mod.uploaded"))}</td><td>${esc(date(m.date))}</td></tr>
             <tr><td>${esc(T("mod.size"))}</td><td>${esc(m.size || sizeFirst || "—")}</td></tr>
             ${m.deps.length ? `<tr><td>${esc(T("mod.requires"))}</td><td>${depLinks}</td></tr>` : ""}
-            ${m.gh ? `<tr><td>GitHub</td><td><a href="https://github.com/${esc(m.gh.repo)}" target="_blank" rel="noopener noreferrer">${esc(m.gh.repo)} ${I("external")}</a></td></tr>` : ""}
+            ${m.gh ? `<tr><td>${m.gh.page ? "GTAHub" : "GitHub"}</td><td><a href="${esc(m.gh.page || "https://github.com/" + m.gh.repo)}" target="_blank" rel="noopener noreferrer">${esc(m.gh.repo)} ${I("external")}</a></td></tr>` : ""}
             ${m.url ? `<tr><td>${esc(T("mod.catalog"))}</td><td><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.site)} ${I("external")}</a></td></tr>` : `<tr><td>${esc(T("mod.source"))}</td><td>${esc(m.exclusive ? T("mod.source_excl") : T("mod.source_vm"))}</td></tr>`}</table>
             <label class="chk"><input type="checkbox" data-inst="${m.id}" ${inst()[m.id] ? "checked" : ""}> ${esc(T("mod.installed"))}</label></div>
           ${more.length ? `<div class="box"><h4>${I("user")} ${esc(T("mod.more_by", { author: m.author }))}</h4><div class="more-list">${more.map(card).join("")}</div></div>` : ""}

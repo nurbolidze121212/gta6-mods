@@ -66,7 +66,7 @@ def sharpness(im):
 def github_preview(m, folder):
     """Нет ни одного нормального фото — берём превью репозитория GitHub (картинка-карточка репозитория)."""
     repo = (m.get("gh") or {}).get("repo")
-    if not repo:
+    if not repo or m["gh"].get("page"):  # page — репозиторий не на GitHub
         return None
     path = os.path.join(folder, "og.webp")
     if not os.path.exists(path):
@@ -264,7 +264,7 @@ def split_catalog(mods):
             l["fs"] = files[0].get("size", "")
         gh = m.get("gh")
         if gh:
-            l["gh"] = {"repo": gh["repo"]}
+            l["gh"] = {k: gh[k] for k in ("repo", "page") if gh.get(k)}
             if gh.get("main"):
                 a = next((x for x in gh["assets"] if x["url"] == gh["main"]), {})
                 l["gh"].update({"main": gh["main"], "name": a.get("name", ""), "size": a.get("size", "")})

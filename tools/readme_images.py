@@ -23,6 +23,8 @@ SKIP = re.compile(r"shields\.io|badge|\.svg(\?|$)|gravatar|avatars\.githubuserco
 
 
 def repo_of(m):
+    if (m.get("gh") or {}).get("page"):
+        return ""  # репозиторий не на GitHub
     for u in [(m.get("gh") or {}).get("repo", ""), m.get("authorSite") or "", m.get("repo") or ""]:
         r = re.search(r"(?:github\.com/)?([\w.-]+/[\w.-]+)$", u.rstrip("/")) if u else None
         if r and "/" in r.group(1):

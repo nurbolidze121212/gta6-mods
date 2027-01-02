@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 sys.stdout.reconfigure(encoding="utf-8")
-SKIP_ASSET = re.compile(r"sha256|sha1|md5|checksum|\.sig$|\.asc$|\.txt$|\.json$|\.pdb$|symbols|source code"
+SKIP_ASSET = re.compile(r"sha256|sha1|md5|checksum|\.sig$|\.asc$|\.txt$|\.json$|\.pdb$|\.jpe?g$|\.png$|symbols|source code"
                         r"|do[-_ ]?n[o']?t[-_ ]?download", re.I)  # «DONT-DOWNLOAD-ME.zip» — автор просит не качать (CptnTrainer)
 
 
@@ -35,18 +35,25 @@ GENERIC = set("gta gta6 gtavi gta5 gtav mod mods menu trainer the and for with f
 NOT_OWN = {"lc249921": "gr33k/Leonida-MP3-Builder"}  # тот же автор, но другой мод
 
 
+def flat(s):
+    return re.sub(r"[\W_]", "", s.lower())
+
+
+def same_author(m, repo):
+    owner = flat(repo.split("/", 1)[0])
+    authors = [flat(a) for a in [m.get("author") or ""] + re.split(r"[,&/]", m.get("author") or "")]
+    return any(len(a) > 2 and (a in owner or owner in a) for a in authors)
+
+
 def is_own(m, repo):
     """Репозиторий самого мода, а не загрузчика, на который ссылается описание (иначе «Скачать» отдаёт чужой файл)."""
-    def flat(s):
-        return re.sub(r"[\W_]", "", s.lower())
     if NOT_OWN.get(m["id"].split("-")[0]) == repo:
         return False
     if ("github.com/" + repo).lower() in (m.get("authorSite") or "").lower():
         return True
-    owner, name = repo.split("/", 1)
-    authors = [flat(a) for a in [m.get("author") or ""] + re.split(r"[,&/]", m.get("author") or "")]
-    if any(len(a) > 2 and (a in flat(owner) or flat(owner) in a) for a in authors):
+    if same_author(m, repo):
         return True
+    name = repo.split("/", 1)[1]
     title = flat((m.get("name") or "") + (m.get("ru") or "") + m["id"].split("-", 1)[-1])
     if len(flat(name)) > 4 and flat(name) in title:
         return True
@@ -116,7 +123,7 @@ def release(repo):
 def pick(repo, tag, assets):
     if not assets:
         return {"repo": repo, "tag": tag, "assets": [], "main": None}
-    main = max(assets, key=lambda x: score(x["name"]))
+    main = max(assets, key=lambda x: (score(x["name"]), -len(x["name"])))  # при равенстве — короткое имя: длинные обычно варианты
     return {"repo": repo, "tag": tag, "date": main["date"], "assets": assets, "main": main["url"]}
 
 
@@ -131,7 +138,7 @@ def hollow(head, limit):
 def due(m, now):
     """Новые моды — сразу, уже проверенные — не чаще раза в сутки (метка ghChecked)."""
     gh = m.get("gh") or {}
-    if gh.get("source") or (gh and gh["repo"] not in repos_of(m)):
+    if gh.get("source") or (gh and not gh.get("page") and gh["repo"] not in repos_of(m)):
         return True  # исходники — запасной вариант, каждый запуск ищем готовый релиз; чужой репозиторий меняем сразу
     t = m.get("ghChecked")
     if not t:
@@ -193,8 +200,9 @@ def main():
     path = os.path.join(ROOT, "data", "catalog-full.json")
     mods = json.load(open(path, encoding="utf-8"))
     now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None, microsecond=0)
-    todo = [m for m in mods if repos_of(m) and due(m, now)]
-    for m in mods:
+    ours = [m for m in mods if not (m.get("gh") or {}).get("page")]  # page — файл не с GitHub, его ведёт find_on_gtahub.py
+    todo = [m for m in ours if repos_of(m) and due(m, now)]
+    for m in ours:
         if not repos_of(m):
             m.pop("gh", None)
     print("GitHub-релизы: проверяю %d модов (остальные проверены за последние сутки)" % len(todo))

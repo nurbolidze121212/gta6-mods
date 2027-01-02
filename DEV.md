@@ -29,6 +29,9 @@
 скачивания, рейтинг, проверка VirusTotal. Нужен Python 3. Моды 18+ и обои пропускаются.
 Быстро (только свежие): `python tools\update_catalog.py --quick`.
 
+Источники: libertycity и vgtimes (`update_catalog.py`), allgta6mods (`source_allgta6mods.py`), поиск GitHub и gta6repo.com (`discover_github.py`),
+готовые файлы с git.gtahub.st для модов без GitHub (`find_on_gtahub.py`). На сайт попадают только моды с прямым файлом.
+
 Проверка правил выбора файла и дублей (без сети): `python tools\test_tools.py`.
 Два мода с одним и тем же файлом GitHub на сайте — одна страница, адрес второго ведёт на неё (`dedupe` в `tools\build_site.py`).
 

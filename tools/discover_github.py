@@ -1,13 +1,13 @@
 """Источник: сам GitHub — новые моды GTA 6, которых ещё нет ни на одном сайте-каталоге.
 
-Запуск:  python tools/discover_github.py          (автосборка; ищет не чаще раза в сутки)
-         python tools/discover_github.py --force  (искать сейчас)
+Запуск:  python tools/discover_github.py          (автосборка, каждый запуск)
          python tools/discover_github.py владелец/репозиторий  (добавить конкретный мод)
 Ищет репозитории по запросам вроде «gta6 mod», «vicehook», «gta vi luau» и берёт только похожие на настоящий мод:
   - не форк, не архив, создан больше 2 дней назад, звёзд не меньше 5;
   - в названии/описании есть GTA 6 И слово про мод (plugin, asi, luau, trainer, menu, payload…);
   - есть релиз с файлом или звёзд не меньше 20 (тогда качается архив исходников);
   - без признаков мусора и подделок: «скачать GTA 6 бесплатно», crack, apk, generator, куча эмодзи и т. п.
+Ещё берёт репозитории авторов из каталога gta6repo.com (tools/source_gta6repo.py): для них нужен релиз с файлом, звёзды не важны.
 Новые моды пишутся в data/catalog-full.json с site="github"; прямую ссылку на файл находит github_releases.py.
 Описание — README репозитория, фото — картинки из README (иначе превью репозитория, см. build_site.py).
 """
@@ -29,6 +29,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 spec = importlib.util.spec_from_file_location("uc", os.path.join(ROOT, "tools", "update_catalog.py"))
 uc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(uc)
+
+import github_releases as gr  # noqa: E402
+import source_gta6repo  # noqa: E402
 
 QUERIES = ["gta6 mod", "gta vi mod", "gta6 vicehook", "gta6 vise", "gta vi luau", "gta6 asi plugin", "gta6 trainer",
            "gta6 ps5 payload", "gta vi plugin", "leonida mod"]
@@ -82,12 +85,8 @@ def readme_images(html, repo):
 
 
 def main():
-    force = "--force" in sys.argv[1:]
     today = datetime.date.today().isoformat()
     state = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else {}
-    if state.get("last") == today and not force and not [a for a in sys.argv[1:] if "/" in a]:
-        print("GitHub-поиск модов: уже был сегодня — пропускаю")
-        return
     mods = json.load(open(FULL, encoding="utf-8"))
     have_repo, have_name = set(), set()
     for m in mods:
@@ -124,7 +123,29 @@ def main():
             if uc.norm(pretty(it["name"])) in have_name:
                 continue
             found.append(it)
-    print("GitHub-поиск модов: кандидатов %d" % len(found))
+    # репозитории авторов из gta6repo.com; без готового файла — пробуем снова через неделю (tried)
+    tried = {r: d for r, d in state.get("tried", {}).items() if (datetime.date.today() - datetime.date.fromisoformat(d)).days < 7}
+    visible = {uc.norm(m["name"]) for m in mods if (m.get("gh") or {}).get("main")}
+    linked = 0
+    for g6 in ([] if manual else source_gta6repo.new_mods()):
+        repo, name = g6["repo"], uc.norm(g6["name"])
+        if repo.lower() in have_repo | seen or repo in tried or name in visible:
+            continue
+        seen.add(repo.lower())
+        # мод уже в каталоге без файла и автор тот же — даём ему репозиторий, новую страницу не заводим
+        same = next((m for m in mods if uc.norm(m["name"]) == name and gr.same_author(m, repo)), None)
+        if same:
+            same["authorSite"] = "https://github.com/" + repo
+            linked += 1
+            continue
+        it = api("/repos/" + repo)
+        if not it:
+            continue  # не ответил или удалён — в следующий запуск
+        tried[repo] = today
+        if not it.get("archived") and it["full_name"].lower() not in have_repo and not SPAM.search(it["name"] + " " + (it.get("description") or "")):
+            found.append(it)
+    state["tried"] = tried
+    print("GitHub-поиск модов: кандидатов %d, репозиторий найден для скрытых: %d" % (len(found), linked))
     added = 0
     for it in found:
         repo = it["full_name"]
@@ -174,7 +195,7 @@ def main():
         have_repo.add(repo.lower())
         added += 1
         print("  + %-40s ★%-4d %s" % (repo[:40], it["stargazers_count"], "релиз " + rel["tag_name"] if assets else "исходники"))
-    if added:
+    if added or linked:
         mods.sort(key=lambda m: m.get("date", ""), reverse=True)
         json.dump(mods, open(FULL, "w", encoding="utf-8"), ensure_ascii=False)
     state["last"] = today
